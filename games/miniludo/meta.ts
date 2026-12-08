@@ -4,11 +4,11 @@ import type { GameMeta } from "../catalog";
 export const meta: GameMeta = {
   id: "miniludo",
   name: "Mini Ludo",
-  tagline: "Ludo in 15 minutes: two tokens each, shortcuts and power-ups.",
+  tagline: "Ludo in 10 minutes: two tokens each, shortcuts and power-ups.",
   category: "board",
   minPlayers: 2,
   maxPlayers: 4,
-  minutes: 15,
+  minutes: 10,
   emoji: "🎲",
   accent: "#facc15",
   how: [
