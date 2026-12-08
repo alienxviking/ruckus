@@ -15,6 +15,8 @@ import { meta as codewordMeta } from "./codeword/meta";
 import { meta as wordwheelMeta } from "./wordwheel/meta";
 import { meta as nineboxMeta } from "./ninebox/meta";
 import { meta as groupupMeta } from "./groupup/meta";
+import { meta as deepcutMeta } from "./deepcut/meta";
+import { meta as linkupMeta } from "./linkup/meta";
 
 export type GameCategory = "party" | "board" | "arena" | "brain";
 
@@ -484,6 +486,8 @@ export const CATALOG: GameMeta[] = [
   wordwheelMeta,
   nineboxMeta,
   groupupMeta,
+  deepcutMeta,
+  linkupMeta,
 ];
 
 export const CATALOG_BY_ID: Record<string, GameMeta> = Object.fromEntries(

@@ -2,6 +2,8 @@
 // with the same stroke, so the whole set reads as one family. Keyed by catalog id.
 import {
   ALargeSmall,
+  Gem,
+  Link2,
   AudioLines,
   Biohazard,
   Bomb,
@@ -160,6 +162,8 @@ const GLYPHS: Record<string, Glyph> = {
   seeds: Sprout,
   flip: CircleDot,
   ladder: ListTree,
+  deepcut: Gem,
+  linkup: Link2,
   stack: Layers,
   pairs: Copy,
   codeword: SpellCheck,

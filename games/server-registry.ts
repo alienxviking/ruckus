@@ -34,6 +34,8 @@ import salvo from "./salvo/server";
 import seeds from "./seeds/server";
 import flip from "./flip/server";
 import ladder from "./ladder/server";
+import deepcut from "./deepcut/server";
+import linkup from "./linkup/server";
 import stack from "./stack/server";
 import pairs from "./pairs/server";
 import codeword from "./codeword/server";
@@ -76,6 +78,8 @@ export const GAME_DEFS: Record<string, GameDef> = {
   seeds,
   flip,
   ladder,
+  deepcut,
+  linkup,
   stack,
   pairs,
   codeword,
