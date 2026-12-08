@@ -41,6 +41,7 @@ export const RULES: Record<string, Loader> = {
   ladder: () => import("./ladder/rules"),
   deepcut: () => import("./deepcut/rules"),
   linkup: () => import("./linkup/rules"),
+  miniludo: () => import("./miniludo/rules"),
   stack: () => import("./stack/rules"),
   pairs: () => import("./pairs/rules"),
   codeword: () => import("./codeword/rules"),
