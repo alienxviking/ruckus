@@ -12,9 +12,9 @@ export const meta: GameMeta = {
   emoji: "💎",
   accent: "#22d3ee",
   how: [
-    "A category appears: name one thing that fits.",
-    "Common answers score a little. Rare ones score big. The rarest gem is the Deep Cut.",
-    "Same answer as someone else? You split the glory. Most points wins.",
+    "A category appears: type one thing that fits.",
+    "Common answers score 1, rare ones up to 6, and the rarest gem (the Deep Cut) scores 10.",
+    "Same answer as someone else? You both get just 1. Most points after 5 rounds wins.",
   ],
   original: true,
   isNew: true,
