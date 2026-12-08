@@ -17,6 +17,9 @@ import {
   type RoomWire,
   type ServerMsg,
   type Wish,
+  type NightView,
+  NIGHT_PLACES,
+  NIGHT_PLAYED,
 } from "../shared/types";
 import { CATALOG, CATALOG_BY_ID } from "../games/catalog";
 import { GAME_DEFS } from "../games/server-registry";
@@ -40,6 +43,7 @@ const RESTART_WAIT_MS = 25_000;
 /** A pause in a game that's just you vs bots lasts until you resume (capped, so a forgotten tab can't hold a room forever). */
 const SOLO_PAUSE_MS = 60 * 60_000;
 const AUTO_NEXT_MS = 12_000; // quick play: pause between a result and the next game
+const NIGHT_NEXT_MS = 15_000; // Game Night: time on the results (and standings) before the next game
 const CHAT_LIMIT = 80;
 const CHAT_BURST = 6; // chat messages allowed per window, per player
 const CHAT_WINDOW_MS = 5_000;
@@ -124,6 +128,7 @@ interface RoomSnapshot {
   memory?: Record<string, Record<string, unknown>>;
   /** A solo-vs-bots game was paused and everyone left: it's parked, waiting for its player. */
   parked?: boolean;
+  night?: NightView | null;
 }
 
 /** A running game, saved so it carries on after a restart (its state is plain JSON: shared/resume.test.ts). */
@@ -191,6 +196,8 @@ export class RuckusRoom extends Server<Env> {
   settings: Record<string, Settings> = {};
   /** On the result screen: what each player would like next. Cleared when a game starts. */
   wishes = new Map<string, Wish>();
+  /** Game Night: a lineup of games with season points (see handleNight). */
+  night: NightView | null = null;
   /** Rule-reading pause: who holds it (until when), since when, and total paused time. */
   pauseHolders = new Map<string, number>();
   pauseAt: number | null = null;
@@ -247,6 +254,7 @@ export class RuckusRoom extends Server<Env> {
     this.chatSeq = snap.chatSeq;
     this.chat = snap.chat;
     if (snap.memory) this.memory = snap.memory;
+    if (snap.night) this.night = snap.night;
     this.emptySince = now;
     if (snap.playing) {
       const raw = await this.ctx.storage.get<string>(GAME_KEY).catch(() => undefined);
@@ -258,6 +266,8 @@ export class RuckusRoom extends Server<Env> {
       }
       if (!restored) this.system("Sorry, the server restarted and the game in progress was lost. Pick it again to carry on!");
     }
+    // Restarted between two games of a night: lose the night (simplest, and rare) rather than stall it.
+    if (this.night && !this.night.done && !this.game) this.night = null;
     this.ensureHousekeeping();
   }
 
@@ -342,6 +352,7 @@ export class RuckusRoom extends Server<Env> {
         chat: this.chat.slice(-30),
         playing: (!!this.game && !this.result) || !!this.parkedJson,
         parked: !this.game && !!this.parkedJson,
+        night: this.night,
       };
       try {
         if (JSON.stringify(this.memory).length < 40_000) snap.memory = this.memory;
@@ -517,6 +528,8 @@ export class RuckusRoom extends Server<Env> {
         return this.handleStart(player, sender, msg.gameId, msg.surprise);
       case "wish":
         return this.handleWish(player, msg.w);
+      case "night":
+        return this.handleNight(player, sender, msg);
       case "lobby":
         return this.handleLobby(player);
       case "auto":
@@ -635,6 +648,8 @@ export class RuckusRoom extends Server<Env> {
 
   handleStart(player: Player, conn: Conn, gameId?: unknown, surprise?: unknown) {
     if (player.id !== this.hostId) return;
+    // A finished night stays on screen until the host moves on; then it's gone.
+    if (this.night?.done) this.night = null;
     if (surprise === true) {
       const pick = this.pickFitting();
       if (!pick) return this.sendTo(conn, { t: "err", msg: "No game fits this many players right now.", now: Date.now() });
@@ -754,6 +769,8 @@ export class RuckusRoom extends Server<Env> {
     this.participants = [];
     this.wishes.clear();
     this.parkedJson = null;
+    if (this.night && !this.night.done) this.system("🌙 Game Night ended early");
+    this.night = null;
     this.pruneDeparted();
     this.broadcastRoom();
   }
@@ -762,8 +779,9 @@ export class RuckusRoom extends Server<Env> {
     if (player.id !== this.hostId || typeof on !== "boolean" || on === this.autoNext) return;
     this.autoNext = on;
     this.system(on ? "⏭️ Quick play on: the next game starts by itself" : "⏸️ Quick play off");
-    if (!on) this.clearNext();
-    else if (this.result) this.scheduleNext();
+    // Game Night keeps its own "up next": quick play never touches it.
+    if (!on && !(this.night && !this.night.done)) this.clearNext();
+    else if (this.result && !(this.night && !this.night.done)) this.scheduleNext();
     this.broadcastRoom();
   }
 
@@ -804,6 +822,103 @@ export class RuckusRoom extends Server<Env> {
     const pool = fresh.length ? fresh : others.length ? others : fits;
     if (!pool.length) return null;
     return pool[Math.floor(Math.random() * pool.length)].id;
+  }
+
+  // ---------- Game Night ----------
+
+  /** Host starts a night (a lineup of games) or ends the running one. */
+  handleNight(player: Player, conn: Conn, msg: { games?: unknown; end?: unknown }) {
+    if (player.id !== this.hostId) return;
+    if (msg.end === true) {
+      if (!this.night || this.night.done) return;
+      this.clearNext();
+      this.night.done = true;
+      this.announceChampion(true);
+      this.broadcastRoom();
+      return;
+    }
+    if (this.game && !this.result) return; // not in the middle of a game
+    const games = Array.isArray(msg.games) ? msg.games : [];
+    const lineup = games.filter((g): g is string => typeof g === "string" && !!CATALOG_BY_ID[g] && !!GAME_DEFS[g]);
+    if (lineup.length !== games.length || lineup.length < 2 || lineup.length > 8 || new Set(lineup).size !== lineup.length) {
+      this.sendTo(conn, { t: "err", msg: "That lineup doesn't work: pick 2 to 8 different games.", now: Date.now() });
+      return;
+    }
+    this.night = { lineup, idx: 0, points: {}, last: null, played: [], done: false };
+    this.gameId = lineup[0];
+    this.system(`🌙 Game Night! ${lineup.length} games: ${lineup.map((g) => CATALOG_BY_ID[g].name).join(" → ")}`);
+    if (!this.startGame(conn)) this.night = null;
+    this.broadcastRoom();
+  }
+
+  /** A night's game ended: season points by place, then the next game (or the podium). */
+  scoreNight(result: GameResult) {
+    const night = this.night!;
+    const ids = this.participants.filter((id) => this.players.has(id));
+    const scores = result.scores ?? {};
+    // Places with ties: winners share 1st; the rest by score (equal scores share a place).
+    const ranked = [...ids].sort(
+      (a, b) => Number(result.winners.includes(b)) - Number(result.winners.includes(a)) || (scores[b] ?? 0) - (scores[a] ?? 0),
+    );
+    const got: Record<string, number> = {};
+    const everyoneWon = ids.length > 1 && ids.every((id) => result.winners.includes(id));
+    const anyResult = result.winners.length > 0 || Object.keys(scores).length > 0;
+    for (const id of ranked) {
+      let place: number;
+      if (everyoneWon) place = 0;
+      else if (!anyResult) place = -1;
+      else if (result.winners.includes(id)) place = 0;
+      else {
+        const above = ranked.filter((o) => result.winners.includes(o) || (scores[o] ?? 0) > (scores[id] ?? 0)).length;
+        place = above;
+      }
+      got[id] = place >= 0 && place < NIGHT_PLACES.length ? NIGHT_PLACES[place] : NIGHT_PLAYED;
+      night.points[id] = (night.points[id] ?? 0) + got[id];
+    }
+    night.last = got;
+    night.played.push({ gameId: this.gameId, points: got });
+    night.idx += 1;
+    if (night.idx >= night.lineup.length) {
+      night.done = true;
+      this.announceChampion(false);
+    } else this.scheduleNightNext();
+  }
+
+  /** The next game of the night starts by itself after a short look at the standings. */
+  scheduleNightNext() {
+    this.clearNext();
+    const night = this.night;
+    if (!night || night.done) return;
+    const id = night.lineup[night.idx];
+    this.next = { gameId: id, at: Date.now() + NIGHT_NEXT_MS };
+    const seq = this.gameSeq;
+    this.nextTimer = setTimeout(() => {
+      this.nextTimer = null;
+      if (this.night !== night || night.done || this.gameSeq !== seq || !this.result || this.next?.gameId !== id) return;
+      this.gameId = id;
+      if (this.startGame()) return;
+      // Doesn't fit who's here any more (someone left): skip it.
+      this.system(`⏭️ Skipped ${CATALOG_BY_ID[id]?.name ?? id}: not enough players for it now`);
+      night.idx += 1;
+      if (night.idx >= night.lineup.length) {
+        night.done = true;
+        this.next = null;
+        this.announceChampion(false);
+      } else this.scheduleNightNext();
+      this.broadcastRoom();
+    }, NIGHT_NEXT_MS);
+  }
+
+  announceChampion(early: boolean) {
+    const pts = this.night?.points ?? {};
+    const best = Math.max(0, ...Object.values(pts));
+    const champs = Object.keys(pts).filter((id) => pts[id] === best && best > 0);
+    const names = champs.map((id) => this.players.get(id)?.name ?? "Someone");
+    this.system(
+      champs.length
+        ? `👑 ${names.join(" & ")} ${champs.length > 1 ? "share" : "wins"} Game Night with ${best} points${early ? " (ended early)" : ""}!`
+        : "🌙 Game Night over",
+    );
   }
 
   clearNext() {
@@ -860,7 +975,8 @@ export class RuckusRoom extends Server<Env> {
           { gameId: this.gameId, winners: result.winners, headline: result.headline, players: [...this.participants], at: Date.now() },
         ].slice(-HISTORY_LIMIT);
         this.system(`🏆 ${result.headline}`);
-        if (this.autoNext) this.scheduleNext();
+        if (this.night && !this.night.done) this.scoreNight(result);
+        else if (this.autoNext) this.scheduleNext();
         // Keep ticking briefly so final animations settle, then stop.
         const g = this.game;
         setTimeout(() => {
@@ -952,6 +1068,7 @@ export class RuckusRoom extends Server<Env> {
       pauseUses: this.pauseUses,
       history: this.history,
       wishes: Object.fromEntries([...this.wishes].filter(([id]) => this.players.get(id)?.connected)),
+      night: this.night,
     };
   }
 

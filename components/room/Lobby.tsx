@@ -12,6 +12,7 @@ import { Rux } from "../Rux";
 import { HowToPlay } from "./HowToPlay";
 import { FirstTimeTips, markRoomTipsSeen } from "./FirstTimeTips";
 import { InviteCard } from "./InviteCard";
+import { GameNightCard } from "./GameNight";
 import { Dices } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -169,6 +170,8 @@ export function Lobby({
       </div>
 
       {humans < 3 && <InviteCard code={room.code} gameId={game.id} name={myName} humans={humans} isHost={isHost} botsPlay={botsPlay} />}
+
+      {isHost && <GameNightCard room={room} send={send} />}
 
       <GameSettings room={room} isHost={isHost} send={send} words={words} />
       <RecapCard room={room} />

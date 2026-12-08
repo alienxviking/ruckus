@@ -5,6 +5,7 @@ import { GAME_CLIENTS } from "@/games/client-registry";
 import { MAX_PAUSES, type Player, type RoomView, type Wish } from "@/shared/types";
 import { Avatar } from "../Avatar";
 import { Pause } from "lucide-react";
+import { NightChip, NightFinal, NightStandings } from "./GameNight";
 import type { useRoom } from "@/lib/useRoom";
 import { useSecondsLeft } from "../game-ui";
 import { QuickPlaySwitch } from "./Lobby";
@@ -124,6 +125,7 @@ export function GameStage({
           {!isPlayer && (
             <span className="label rounded-sm border border-line px-1.5 py-0.5 text-[10px]">watching</span>
           )}
+          {room.night && <NightChip night={room.night} between={!!room.result} />}
         </h1>
         <div className="flex shrink-0 items-center gap-2">
           <HowToPlay gameId={room.gameId} compact onOpenChange={onRulesOpen} note={rulesNote} />
@@ -160,8 +162,10 @@ export function GameStage({
         </div>
       </div>
 
+      {room.result && room.night?.done && <NightFinal night={room.night} byId={byId} me={me} />}
       {room.result && <ResultBanner room={room} byId={byId} me={me} isHost={isHost} r={r} accent={meta?.accent} />}
-      {room.result && (room.next || (isHost && room.autoNext)) && <UpNext room={room} isHost={isHost} r={r} />}
+      {room.result && (room.next || (isHost && room.autoNext && !room.night)) && <UpNext room={room} isHost={isHost} r={r} />}
+      {room.result && room.night && !room.night.done && <NightStandings night={room.night} byId={byId} me={me} isHost={isHost} send={send} />}
       {!isPlayer && !room.result && <SpectatorNote full={!!meta && room.participants.length >= meta.maxPlayers} max={meta?.maxPlayers} />}
 
       <div className="relative min-h-[60vh]">
@@ -213,6 +217,14 @@ function ResultBanner({
   const who = (w: Wish) => Object.keys(wishes).filter((id) => wishes[id] === w && byId[id]).map((id) => byId[id]);
   const mine = wishes[me] as Wish | undefined;
   const hostName = room.hostId ? byId[room.hostId]?.name : undefined;
+  // Mid Game Night the next game is already lined up: no picking, no votes.
+  if (room.night && !room.night.done) {
+    return (
+      <ResultPodium room={room} byId={byId} me={me} accent={a}>
+        <span className="text-sm font-semibold text-muted">Game Night rolls on: the next game starts in a moment.</span>
+      </ResultPodium>
+    );
+  }
   return (
     <ResultPodium room={room} byId={byId} me={me} accent={a}>
       {isHost ? (
@@ -304,9 +316,11 @@ function UpNext({ room, isHost, r }: { room: RoomView; isHost: boolean; r: Retur
               <button className="btn btn-primary px-3 py-1.5 text-sm" onClick={() => r.send({ t: "start", gameId: next.id })}>
                 Start now
               </button>
-              <button className="btn px-3 py-1.5 text-sm" onClick={() => r.send({ t: "auto", on: false })}>
-                Stop
-              </button>
+              {!room.night && (
+                <button className="btn px-3 py-1.5 text-sm" onClick={() => r.send({ t: "auto", on: false })}>
+                  Stop
+                </button>
+              )}
             </div>
           )}
         </>

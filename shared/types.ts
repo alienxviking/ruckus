@@ -72,7 +72,31 @@ export interface RoomView {
   history: HistoryEntry[];
   /** On the result screen: what players would like next (the host decides). */
   wishes: Record<string, Wish>;
+  /** Game Night: a tournament of several games with season points (null when not running). */
+  night: NightView | null;
 }
+
+/** Game Night as everyone sees it. */
+export interface NightView {
+  /** The games, in order. */
+  lineup: string[];
+  /** Games finished so far (the one playing now is lineup[idx]). */
+  idx: number;
+  /** Season points so far, by player id. */
+  points: Record<string, number>;
+  /** Points each player got from the game that just ended. */
+  last: Record<string, number> | null;
+  /** Every game played: who placed where (for the final recap). */
+  played: { gameId: string; points: Record<string, number> }[];
+  /** All games played (or the host called it): the podium is up. */
+  done: boolean;
+}
+
+/** Season points by place in each Game Night game; everyone else who played gets NIGHT_PLAYED. */
+export const NIGHT_PLACES = [10, 7, 5, 3, 2] as const;
+export const NIGHT_PLAYED = 1;
+/** Games in a night, and the default. */
+export const NIGHT_SIZES = [3, 5, 7] as const;
 
 /** A player's vote for what comes after a game: the same game again, or something new. */
 export type Wish = "again" | "new";
@@ -101,6 +125,9 @@ export type ClientMsg =
   /** Start the picked game, or `gameId` (the host skipping quick play's countdown), or
    * `surprise`: a random game that fits the group and wasn't played recently. */
   | { t: "start"; gameId?: string; surprise?: boolean }
+  /** Host: start a Game Night with these games in order, or end the running one. */
+  | { t: "night"; games: string[] }
+  | { t: "night"; end: true }
   /** On the result screen: vote for the same game again or something new (null takes it back). */
   | { t: "wish"; w: Wish | null }
   | { t: "lobby" }

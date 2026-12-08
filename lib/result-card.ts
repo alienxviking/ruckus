@@ -60,7 +60,7 @@ function alpha(hex: string, a: number): string {
 }
 
 export async function renderResultCard(
-  opts: { gameId: string; players: CardPlayer[]; me: string; allWon: boolean },
+  opts: { gameId: string; players: CardPlayer[]; me: string; allWon: boolean; label?: string; path?: string },
   fonts: { hero: string; marker: string; sans: string },
 ): Promise<Blob | null> {
   await Promise.all(
@@ -96,7 +96,7 @@ export async function renderResultCard(
   }
   g.fillStyle = accent;
   g.font = `800 40px ${fonts.hero}`;
-  spaced(g, (meta?.name ?? "Ruckus").toUpperCase(), W / 2, 410, 6);
+  spaced(g, (opts.label ?? meta?.name ?? "Ruckus").toUpperCase(), W / 2, 410, 6);
 
   // The moment: a trophy, the winner's name huge, a line underneath.
   g.font = `180px ${fonts.sans}`;
@@ -181,7 +181,7 @@ export async function renderResultCard(
   g.fillText("beat us if you can 👀", W / 2, dare);
   g.fillStyle = "#edf0f7";
   g.font = `700 38px ${fonts.sans}`;
-  g.fillText(`${window.location.host}/games/${opts.gameId}`, W / 2, dare + 62);
+  g.fillText(`${window.location.host}${opts.path ?? `/games/${opts.gameId}`}`, W / 2, dare + 62);
 
   return new Promise((res) => c.toBlob(res, "image/png"));
 }
