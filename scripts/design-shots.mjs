@@ -11,7 +11,7 @@ import { CATALOG } from "../games/catalog.ts";
 
 const OUT = process.argv[2] ?? ".shots/design";
 const ids = process.argv.slice(3);
-const games = (ids.length ? ids : ["sketch", "trivia", "market", "blitz", "sumo", "doublecross"]).map((id) =>
+const games = (ids.length ? ids : ["sketch", "trivia", "blitz", "snakes", "doublecross"]).map((id) =>
   CATALOG.find((g) => g.id === id),
 );
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";

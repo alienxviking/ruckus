@@ -10,14 +10,14 @@ import { Rux } from "@/components/Rux";
 // Rux plays the zero, a Hinglish shrug, and a few games to get people playing anyway.
 export const metadata: Metadata = {
   title: "Page not found · Ruckus",
-  description: "That page doesn't exist. Start a room, or jump into one of 50 party games.",
+  description: "That page doesn't exist. Start a room, or jump into a party game.",
 };
 
 // Stickers for "play one of these instead": [id, tilt].
 const PICKS: [string, string][] = [
   ["snakes", "-6deg"],
   ["sketch", "4deg"],
-  ["sumo", "-3deg"],
+  ["emojicharades", "-3deg"],
 ];
 
 export default function NotFound() {

@@ -19,7 +19,7 @@ const LOCAL_IDS = LOCAL_GAMES.map((g) => g.id);
 
 // Cover stickers slapped around Rux in the hero: [id, position, tilt, delay].
 const STAGE: [string, string, string, number][] = [
-  ["sumo", "left-0 top-6 w-40 xl:w-48", "-9deg", 520],
+  ["snakes", "left-0 top-6 w-40 xl:w-48", "-9deg", 520],
   ["smuggle", "right-0 top-0 w-36 xl:w-44", "8deg", 600],
   ["tug", "left-6 bottom-2 w-36 xl:w-44", "6deg", 680],
   ["hotseat", "right-2 bottom-8 w-40 xl:w-48", "-7deg", 760],

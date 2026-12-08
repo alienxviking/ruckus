@@ -8,26 +8,19 @@ import {
   Bot,
   BrainCircuit,
   Castle,
-  ChartCandlestick,
   Clapperboard,
-  Crosshair,
-  Dices,
   FlagTriangleRight,
   Flame,
   Gamepad2,
   Gauge,
-  Gavel,
   Ghost,
   Handshake,
   MessageCircleQuestion,
-  PaintRoller,
   PenTool,
-  Pickaxe,
   ScanFace,
   Scissors,
   Snowflake,
   Sparkles,
-  Vote,
   SpellCheck,
   Orbit,
   Grid3x3,
@@ -37,7 +30,6 @@ import {
   BadgeCheck,
   Cable,
   Flag,
-  Disc3,
   Anchor,
   Sprout,
   CircleDot,
@@ -121,15 +113,6 @@ const TicTacToeGlyph: Glyph = (p) => (
   </Svg>
 );
 
-/** Two wrestlers inside the ring. */
-const SumoGlyph: Glyph = (p) => (
-  <Svg {...p}>
-    <circle cx="12" cy="12" r="9.5" strokeDasharray="2.6 2.4" strokeOpacity={0.7} />
-    <circle cx="9" cy="13" r="3.2" fill="currentColor" fillOpacity={0.25} />
-    <circle cx="15.2" cy="10.6" r="2.6" />
-  </Svg>
-);
-
 const INVADER = ["..X.....X..", "...X...X...", "..XXXXXXX..", ".XX.XXX.XX.", "XXXXXXXXXXX", "X.XXXXXXX.X", "X.X.....X.X", "...XX.XX..."];
 /** A pixel invader, drawn from a bitmap. */
 const PixelsGlyph: Glyph = ({ className }) => (
@@ -142,21 +125,11 @@ const PixelsGlyph: Glyph = ({ className }) => (
   </svg>
 );
 
-/** A volcano mid-eruption. */
-const LavaGlyph: Glyph = (p) => (
-  <Svg {...p}>
-    <path d="M2.5 20.5 8 12h2.2l1.8 2 1.8-2H16l5.5 8.5z" fill="currentColor" fillOpacity={0.22} />
-    <path d="M12 9V3.5M8.6 7.6 7 5.2M15.4 7.6 17 5.2" />
-  </Svg>
-);
-
 const GLYPHS: Record<string, Glyph> = {
   sketch: PenTool,
   trivia: Zap,
   letters: ALargeSmall,
   snakes: SnakeGlyph,
-  turf: PaintRoller,
-  reflex: Crosshair,
   impostor: ScanFace,
   fib: MessageCircleQuestion,
   mindmeld: BrainCircuit,
@@ -165,24 +138,17 @@ const GLYPHS: Record<string, Glyph> = {
   fourrow: FourRowGlyph,
   tictactoe: TicTacToeGlyph,
   garble: AudioLines,
-  liars: Dices,
-  market: ChartCandlestick,
   barrage: Bomb,
   blitz: Gamepad2,
-  sumo: SumoGlyph,
   warlords: Castle,
   incognito: Bot,
-  minerush: Pickaxe,
-  auction: Gavel,
   potato: Flame,
   putt: FlagTriangleRight,
   pixels: PixelsGlyph,
   doublecross: Handshake,
   outbreak: Biohazard,
-  lava: LavaGlyph,
   snowball: Snowflake,
   defuse: Scissors,
-  poll: Vote,
   emojicharades: Clapperboard,
   mashup: Ghost,
   smuggle: MessageSquareOff,
@@ -190,7 +156,6 @@ const GLYPHS: Record<string, Glyph> = {
   truths: BadgeCheck,
   tug: Cable,
   flags: Flag,
-  puck: Disc3,
   salvo: Anchor,
   seeds: Sprout,
   flip: CircleDot,

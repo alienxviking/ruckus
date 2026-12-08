@@ -8,8 +8,6 @@ Real-time party games for 2–12 friends in the browser. Make a room, send the l
 | Trivia Rush | 1–12 | Same question for everyone, speed counts (1,080 fact-checked questions) |
 | Letter Rush | 2–12 | One letter, six categories, vote out bad answers |
 | Snake Brawl | 2–8 | Real-time snakes, best of three |
-| Turf War | 2–8 | Real-time painting; close a loop to capture everything inside |
-| Quick Draw | 2–12 | Reaction duel with fake-out signals |
 | Odd One Out | 3–12 | Everyone has the same word except one player, who doesn't know it |
 | Fib Finder | 3–10 | Write fake answers to strange true facts, then find the truth |
 | Mind Meld | 2–12 | Co-op: keep going until everyone types the same word |
@@ -18,24 +16,17 @@ Real-time party games for 2–12 friends in the browser. Make a room, send the l
 | Four in a Row | 2 | Classic, best of three |
 | Tic-Tac-Toe | 2 | First to three rounds |
 | Garble | 3–12 | Telephone with drawings: write, draw, describe, then watch every book unravel |
-| Liar's Dice | 2–8 | Hidden dice, rising bids, call Liar! or Spot on |
-| Market Maker | 2–8 | Live trading: everyone holds a secret card, the contract pays the sum of all cards |
 | Barrage | 2–8 | Artillery where everyone aims in secret and every shell flies at once; craters and wind |
 | Blitz | 1–12 | Twelve microgames, a few seconds each: odd emoji out, stop the clock, tap frenzy… |
-| Ice Sumo | 2–8 | Real-time physics: shove everyone off a shrinking ice rink |
 | Warlords | 2–12 | Split 100 troops over five castles; one hides a dragon. Past moves are public |
 | Incognito | 3–8 | You're one walker in a crowd of identical bots: blend in, light landmarks, snipe the humans |
-| Mine Rush | 1–8 | Competitive minesweeper: everyone digs one shared field at once |
-| Going, Going, Gone! | 3–8 | Live auction of mystery crates; you've secretly peeked inside a few, some are cursed |
 | Hot Potato | 3–12 | A bomb with a hidden fuse: solve a micro-puzzle to throw it, don't be holding it |
 | Putt Panic | 2–8 | Mini golf where everyone putts at once and balls collide |
 | Canvas Clash | 2–8 | Paint your secret pixel emblem on a shared canvas and wreck everyone else's |
 | Double Cross | 3–10 | Split or steal, with private chats to make (and break) promises |
 | Outbreak | 3–12 | Real-time zombie tag: bites convert, survivors cure and slip through zombie-proof doors |
-| Floor is Lava | 2–8 | Hex tiles crumble into lava behind you; jump gaps, bump rivals, last one standing |
 | Snowball Showdown | 2–8 | Real-time snowball fights with arcing throws and crumbling forts |
 | Defuse | 2–8 | Co-op: one player sees the bomb, everyone else holds different torn pages of the manual |
-| Poll Position | 3–12 | Vote on silly polls and score by predicting how the room voted |
 | Emoji Charades | 3–12 | Describe a secret phrase using only emoji |
 | Monster Mashup | 3–12 | Draw a head, body or legs seeing only a sliver of the part above, then meet the monsters |
 | Word Smuggler | 4–12 | Talk your team to the word without saying the banned ones (video-call game) |
@@ -43,7 +34,6 @@ Real-time party games for 2–12 friends in the browser. Make a room, send the l
 | Truth Bombs | 3–10 | Two truths, one lie: read it out, can they tell? (video-call game) |
 | Tug of War | 2–12 | Two teams, one rope: mash, type and solve to pull |
 | Flag Raid | 2–12 | Team capture the flag: steal theirs, guard your own |
-| Puck | 2–4 | Neon air hockey, 1v1 or 2v2 |
 | Salvo | 2 | Hide your fleet, fire three shots a turn |
 | Seeds | 2 | Sow and capture: an ancient counting-board classic |
 | Flip | 2 | Outflank to flip pieces and own the board |
@@ -81,7 +71,7 @@ browser ──websocket──▶ PartyServer room (one Cloudflare Durable Object
   every connection its own `view()` of the state, so secrets (hidden words, answers, other players' votes) never reach
   the wrong browser.
 - **Transient events** (`ctx.emit`) carry high-frequency data such as drawing strokes and live dial positions without
-  re-sending the whole state. Real-time games (Snake Brawl, Turf War) tick about 8 times a second and the browser
+  re-sending the whole state. Real-time games (Snake Brawl, Snowball Showdown) tick about 8 times a second and the browser
   interpolates between ticks, so motion is smooth at the display's refresh rate on roughly 5–11 KB/s per player.
 - **Spectators.** Anyone who joins mid-game watches; games can accept read-only requests from spectators through the
   optional `spectatorAction` hook (Sketch Storm uses it to send the drawing so far).
