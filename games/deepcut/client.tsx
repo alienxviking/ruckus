@@ -182,6 +182,24 @@ function ReadyPhase({ view, serverNow }: PhaseProps) {
 const DEBOUNCE_MS = 350;
 const FLUSH_BEFORE_MS = 900;
 
+/** Live spell-check under the input: the server says how the list spells your answer (rarity stays secret). */
+function AnswerCheck({ view, text }: { view: DeepCutView; text: string }) {
+  const synced = text.trim() !== "" && text.trim() === (view.mine ?? "").trim();
+  if (!synced || view.check === null)
+    return <p className="text-center text-xs text-muted">Skip the obvious one. Everyone else thought of it too. Typos are fine.</p>;
+  if (view.check)
+    return (
+      <p className="dc-in text-center text-sm font-semibold" style={{ color: CYAN }} aria-live="polite">
+        ✓ On the list{view.check.toLowerCase() !== text.trim().toLowerCase() ? <> as <b>{view.check}</b></> : null}
+      </p>
+    );
+  return (
+    <p className="dc-in text-center text-sm font-semibold text-amber-300" aria-live="polite">
+      {view.voting ? "Not on our list. Check the spelling, or the room can still allow it." : "Not on our list, so it won't score. Try another?"}
+    </p>
+  );
+}
+
 function AnswerPhase({ view, byId, act, serverNow, isPlayer }: PhaseProps) {
   const you = view.you;
   const playing = isPlayer && you >= 0;
@@ -255,7 +273,7 @@ function AnswerPhase({ view, byId, act, serverNow, isPlayer }: PhaseProps) {
             </span>
             <div className="min-w-0 flex-1">
               <div className="label">Locked</div>
-              <div className="dc-answer truncate text-xl">{view.mine || text}</div>
+              <div className="dc-answer truncate text-xl">{view.check || view.mine || text}</div>
             </div>
             <button type="button" className="btn shrink-0 px-4" onClick={unlock}>
               Edit
@@ -289,7 +307,7 @@ function AnswerPhase({ view, byId, act, serverNow, isPlayer }: PhaseProps) {
                 Lock in
               </button>
             </div>
-            <p className="text-center text-xs text-muted">Skip the obvious one. Everyone else thought of it too.</p>
+            <AnswerCheck view={view} text={text} />
           </form>
         )
       ) : (

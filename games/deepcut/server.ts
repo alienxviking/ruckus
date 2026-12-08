@@ -404,6 +404,7 @@ export const deepcut: GameDef<DeepCutState, unknown> = {
       locked: s.locked,
       ready: s.ready,
       mine: null,
+      check: null,
       scores: s.scores,
       deepCuts: s.deepCuts,
       reveal: null,
@@ -411,7 +412,13 @@ export const deepcut: GameDef<DeepCutState, unknown> = {
       voting: canVote(s, ctx),
     };
     // Answering: each player sees only their own answer. Everything is public from the reveal on.
-    if (s.phase === "answer") v.mine = you >= 0 ? s.answers[you] : null;
+    if (s.phase === "answer") {
+      v.mine = you >= 0 ? s.answers[you] : null;
+      if (v.mine) {
+        const m = matchAnswer(cat, v.mine);
+        v.check = m >= 0 ? display(cat.answers[m]) : "";
+      }
+    }
     else if (s.phase === "reveal") {
       const viewerHuman = you >= 0 && !isBot(ctx, viewerId);
       const picks: LivePick[] = judge(s, ctx).map((p, k) => ({

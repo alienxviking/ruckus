@@ -74,12 +74,26 @@ test("articles, plurals and accents are tolerated", () => {
   assert(entryOf(cat("pokemon"), "farfetchd") === "Farfetch'd");
 });
 
-test("fuzzy: 1 typo from 5 letters, 2 from 9, none below 5", () => {
+test("fuzzy: 1 typo from 4 letters, 2 from 8, sound-alikes, swaps", () => {
   assert(entryOf(cat("fruit"), "bananna") === "Banana", "banana +1");
   assert(entryOf(cat("fruit"), "pinaple") === "Pineapple", "pineapple -2 (9 letters)");
   assert(entryOf(cat("fruit"), "aple") === "Apple", "1 typo on a 5-letter answer");
   assert(entryOf(cat("fruit"), "fgi") === null, "3-letter answers: exact only");
-  assert(entryOf(cat("fruit"), "durain") === null || entryOf(cat("fruit"), "durain") === "Durian", "transposition is 2 edits on 6 letters");
+  assert(entryOf(cat("fruit"), "durain") === "Durian", "a swap is one typo");
+  assert(entryOf(cat("fruit"), "strawbery") === "Strawberry");
+  assert(entryOf(cat("fruit"), "watermellon") === "Watermelon");
+  assert(entryOf(cat("fruit"), "pinapple") === "Pineapple");
+  assert(entryOf(cat("fruit"), "papya") === "Papaya");
+  assert(entryOf(cat("vegetable"), "brocolli") === "Broccoli");
+  assert(entryOf(cat("vegetable"), "cauliflwer") === "Cauliflower");
+  assert(entryOf(cat("bollyactor"), "sharukh khan") === "Shah Rukh Khan");
+  assert(entryOf(cat("bollyactor"), "hritik roshan") === "Hrithik Roshan");
+  assert(entryOf(cat("europe"), "switzerlnd") === "Switzerland");
+  assert(entryOf(cat("zoo"), "girafe") === "Giraffe");
+  // Not too loose: different real things stay different.
+  assert(entryOf(cat("fruit"), "lime") === "Lime" && entryOf(cat("fruit"), "lemon") === "Lemon");
+  assert(entryOf(cat("fruit"), "pear") === "Pear" && entryOf(cat("fruit"), "peach") === "Peach");
+  assert(entryOf(cat("europe"), "australia") === null, "Australia isn't Austria");
   assert(entryOf(cat("fruit"), "duriann") === "Durian");
   assert(entryOf(cat("fruit"), "skateboard") === null, "nonsense");
   assert(matchAnswer(cat("fruit"), "") === -1 && matchAnswer(cat("fruit"), "   ") === -1, "blank");

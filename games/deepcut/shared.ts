@@ -86,6 +86,8 @@ export interface DeepCutView {
   ready: boolean[];
   /** The viewer's own answer during the answer phase (null for spectators). */
   mine: string | null;
+  /** Answering: how the list spells the viewer's answer, "" when it isn't on the list, null when blank. */
+  check: string | null;
   scores: number[];
   deepCuts: number[];
   reveal: RevealInfo | null;
@@ -138,42 +140,66 @@ function variants(k: string): string[] {
   return out;
 }
 
-/** Edit distance, giving up (returning max + 1) once it can't be within `max`. */
+/** Edit distance (a swap of two neighbours counts as one), giving up (returning max + 1) once it can't be within `max`. */
 export function levenshtein(a: string, b: string, max = 2): number {
   if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev2: number[] = [];
   let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
   for (let i = 1; i <= a.length; i++) {
     const cur = [i];
     let best = i;
     for (let j = 1; j <= b.length; j++) {
-      const v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
       cur.push(v);
       if (v < best) best = v;
     }
     if (best > max) return max + 1;
+    prev2 = prev;
     prev = cur;
   }
   return prev[b.length];
 }
 
+/**
+ * Sound-alike key: spellings people mix up collapse together, so "dhal" = "dal",
+ * "wada pav" = "vada pav", "chilli" = "chili", "pinapple" ~ "pineapple".
+ */
+export function sound(k: string): string {
+  return k
+    .replace(/ph/g, "f")
+    .replace(/ck/g, "k")
+    .replace(/q/g, "k")
+    .replace(/w/g, "v")
+    .replace(/z/g, "s")
+    .replace(/ee|ea/g, "i")
+    .replace(/oo/g, "u")
+    .replace(/y/g, "i")
+    .replace(/([bdgkpt])h/g, "$1")
+    .replace(/(.)\1+/g, "$1");
+}
+
 /** Typos allowed against a list answer of this (normalised) length. */
-const slack = (len: number) => (len >= 9 ? 2 : len >= 5 ? 1 : 0);
+const slack = (len: number) => (len >= 8 ? 2 : len >= 4 ? 1 : 0);
 
 interface Index {
   exact: Map<string, number>;
-  keys: { k: string; i: number }[];
+  sounds: Map<string, number>;
+  keys: { k: string; s: string; i: number }[];
 }
 const indexes = new Map<string, Index>();
 
 function indexOf(cat: Category): Index {
   let ix = indexes.get(cat.id);
   if (ix) return ix;
-  ix = { exact: new Map(), keys: [] };
+  ix = { exact: new Map(), sounds: new Map(), keys: [] };
   cat.answers.forEach((entry, i) => {
     for (const alias of entry.split("|")) {
       const k = norm(alias);
       if (!k) continue;
-      ix!.keys.push({ k, i });
+      const sk = sound(k);
+      ix!.keys.push({ k, s: sk, i });
+      if (!ix!.sounds.has(sk)) ix!.sounds.set(sk, i);
       // Earlier entries win a clash (exact key first, then the plural guesses).
       if (!ix!.exact.has(k)) ix!.exact.set(k, i);
     }
@@ -192,14 +218,21 @@ export function matchAnswer(cat: Category, text: string): number {
     const hit = ix.exact.get(v);
     if (hit !== undefined) return hit;
   }
-  // Typos: closest alias within the slack for that alias.
+  for (const v of variants(k)) {
+    const hit = ix.sounds.get(sound(v));
+    if (hit !== undefined) return hit;
+  }
+  // Typos: closest alias within the slack for that alias (compared both as typed and as it sounds).
   let best = -1;
   let bestD = Infinity;
   for (const cand of variants(k).slice(0, 2)) {
-    for (const { k: key, i } of ix.keys) {
+    const cs = sound(cand);
+    for (const { k: key, s: ks, i } of ix.keys) {
       const max = slack(key.length);
       if (max === 0) continue;
-      const d = levenshtein(cand, key, max);
+      // Sound-folding already forgives a lot, so allow at most one more slip on top of it.
+      const ds = levenshtein(cs, ks, 1);
+      const d = Math.min(levenshtein(cand, key, max), ds <= 1 ? ds : Infinity);
       if (d <= max && (d < bestD || (d === bestD && i < best))) {
         best = i;
         bestD = d;

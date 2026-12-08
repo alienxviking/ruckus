@@ -28,7 +28,8 @@ export const rules: GameRules = {
   ],
   tips: [
     "Skip the first thing that comes to mind: everyone else thought of it too.",
-    "Small typos, capitals, accents, a leading 'The' and plurals don't matter: 'mangoes' counts as Mango.",
+    "Watch the line under the box while you type: it tells you if your answer is on the list and how we spell it.",
+    "Typos, capitals, accents, a leading 'The' and plurals don't matter: 'mangoes' counts as Mango.",
     "Nicknames often work too, like SRK or Big B.",
   ],
 };
