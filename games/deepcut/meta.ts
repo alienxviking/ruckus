@@ -4,7 +4,7 @@ import type { GameMeta } from "../catalog";
 export const meta: GameMeta = {
   id: "deepcut",
   name: "Deep Cut",
-  tagline: "Name something nobody else will. Rarer answers score more.",
+  tagline: "Name up to 3 things nobody else will. Your rarest answer scores.",
   category: "party",
   minPlayers: 1,
   maxPlayers: 12,
@@ -12,8 +12,8 @@ export const meta: GameMeta = {
   emoji: "💎",
   accent: "#22d3ee",
   how: [
-    "A category appears: type one thing that fits.",
-    "Common answers score 1, rare ones up to 6, and the rarest gem (the Deep Cut) scores 10.",
+    "A category appears: add up to 3 things that fit.",
+    "Your rarest one counts: common 1, rare up to 6, the hidden gem (the Deep Cut) 10.",
     "Same answer as someone else? You both get just 1. Most points after 5 rounds wins.",
   ],
   original: true,

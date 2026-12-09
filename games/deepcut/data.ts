@@ -25,10 +25,10 @@ export const CATEGORIES: Category[] = [
     answers: L(`Apple|seb, Banana|kela, Mango|aam, Orange|santra, Grapes|grape|angoor, Strawberry, Pineapple|ananas, Watermelon|tarbooz,
       Papaya|papita, Guava|amrood, Cherry, Kiwi|kiwifruit, Pomegranate|anar, Peach, Pear|nashpati, Lemon|nimbu, Coconut|nariyal,
       Plum, Lychee|litchi, Blueberry, Chikoo|sapota|chiku|sapodilla, Muskmelon|cantaloupe|kharbooza, Apricot, Raspberry, Fig|anjeer, Avocado,
-      Custard apple|sitaphal|sugar apple, Jackfruit|kathal, Lime, Blackberry, Grapefruit, Dragon fruit|pitaya, Jamun|java plum, Dates|date|khajoor,
+      Custard apple|sitaphal|sugar apple, Lime, Blackberry, Grapefruit, Dragon fruit|pitaya, Jackfruit|kathal, Jamun|java plum, Dates|date|khajoor,
       Tangerine, Mandarin, Nectarine, Cranberry, Passion fruit, Gooseberry|amla, Mulberry|shahtoot, Persimmon, Starfruit|carambola|kamrakh,
       Quince, Jujube|ber, Kumquat, Mangosteen, Rambutan, Durian, Ackee, Salak|snake fruit, Feijoa, Longan, Loquat, Tamarillo, Cloudberry, Medlar, Bael|wood apple`),
-    gems: ["Durian", "Rambutan", "Mangosteen"],
+    gems: ["Jackfruit", "Dragon fruit", "Jamun"],
   },
   {
     id: "vegetable",
@@ -40,7 +40,7 @@ export const CATEGORIES: Category[] = [
       Turnip|shalgam, Leek, Artichoke, Brussels sprouts|brussel sprouts, Spring onion|scallion, Taro|arbi|colocasia, Yam|suran|jimikand, Raw banana|plantain,
       Pointed gourd|parwal, Tinda|apple gourd, Ivy gourd|tindora|kundru, Cluster beans|gawar, Bok choy|pak choi, Parsnip, Kohlrabi|knol khol, Swiss chard|chard,
       Fiddlehead fern, Romanesco, Jerusalem artichoke|sunchoke, Salsify, Lotus stem|kamal kakdi`),
-    gems: ["Romanesco", "Kohlrabi", "Lotus stem"],
+    gems: ["Drumstick", "Spring onion", "Raw banana"],
   },
   {
     id: "zoo",
@@ -50,7 +50,7 @@ export const CATEGORIES: Category[] = [
       Ostrich, Flamingo, Jaguar, Fox, Hyena, Koala, Orangutan, Polar bear, Alligator, Tortoise, Owl, Parrot, Seal, Sloth,
       Red panda, Lemur, Meerkat, Otter, Bison, Antelope, Llama, Emu, Baboon, Black panther|panther, Jackal, Porcupine,
       Tapir, Okapi, Komodo dragon, Gharial, Pangolin, Capybara, Binturong, Aardvark, Fossa, Snow leopard, Gaur|indian bison, Nilgai, Mandrill`),
-    gems: ["Okapi", "Binturong", "Fossa"],
+    gems: ["Red panda", "Meerkat", "Komodo dragon"],
   },
   {
     id: "africa",
@@ -60,7 +60,7 @@ export const CATEGORIES: Category[] = [
       Mozambique, Ivory Coast|cote divoire, Mali, Niger, Chad, Sierra Leone, Liberia, Malawi, Mauritius, Seychelles, Eritrea, South Sudan,
       Burkina Faso, Benin, Togo, Guinea, Gabon, Gambia|the gambia, Lesotho, Eswatini|swaziland, Burundi, Djibouti, Mauritania,
       Cape Verde|cabo verde, Central African Republic, Equatorial Guinea, Guinea-Bissau, Comoros, Sao Tome and Principe`),
-    gems: ["Sao Tome and Principe", "Comoros", "Eswatini"],
+    gems: ["Mauritius", "Seychelles", "Burkina Faso"],
   },
   {
     id: "europe",
@@ -70,7 +70,7 @@ export const CATEGORIES: Category[] = [
       Hungary, Croatia, Scotland, Romania, Serbia, Bulgaria, Wales, Luxembourg, Monaco, Vatican City|vatican|holy see, Slovakia,
       Slovenia, Estonia, Latvia, Lithuania, Belarus, Albania, Malta, Cyprus, Bosnia and Herzegovina|bosnia, Montenegro, North Macedonia|macedonia,
       Moldova, Kosovo, Andorra, San Marino, Liechtenstein`),
-    gems: ["Liechtenstein", "San Marino", "Andorra"],
+    gems: ["Monaco", "Vatican City", "Malta"],
   },
   {
     id: "asia",
@@ -79,7 +79,7 @@ export const CATEGORIES: Category[] = [
       Bhutan, Afghanistan, Vietnam, Philippines, Saudi Arabia, Iran, Iraq, Maldives, Myanmar|burma, United Arab Emirates|uae, Israel, North Korea,
       Qatar, Kuwait, Oman, Mongolia, Cambodia, Kazakhstan, Uzbekistan, Taiwan, Laos, Syria, Jordan, Lebanon, Yemen, Bahrain,
       Kyrgyzstan, Tajikistan, Turkmenistan, Brunei, Timor-Leste|east timor, Armenia, Azerbaijan, Georgia, Palestine`),
-    gems: ["Brunei", "Timor-Leste", "Turkmenistan"],
+    gems: ["Mongolia", "Taiwan", "Qatar"],
   },
   {
     id: "eurocapital",
@@ -88,7 +88,7 @@ export const CATEGORIES: Category[] = [
       Oslo, Copenhagen, Warsaw, Budapest, Helsinki, Bern, Kyiv|kiev, Edinburgh, Reykjavik, Belgrade, Bucharest, Zagreb, Sofia,
       Cardiff, Luxembourg, Monaco, Valletta, Ljubljana, Bratislava, Tallinn, Riga, Vilnius, Minsk, Tirana, Sarajevo, Skopje,
       Podgorica, Chisinau, Pristina, Andorra la Vella, Vaduz, San Marino, Nicosia, Vatican City`),
-    gems: ["Vaduz", "Andorra la Vella", "Podgorica"],
+    gems: ["Monaco", "Luxembourg", "Vatican City"],
   },
   {
     id: "colour",
@@ -97,7 +97,7 @@ export const CATEGORIES: Category[] = [
       Navy blue|navy, Sky blue, Indigo, Beige, Cyan, Magenta, Turquoise, Lavender, Peach, Cream, Olive, Teal, Mustard, Lilac,
       Coral, Burgundy, Khaki, Mauve, Aqua, Crimson, Scarlet, Off-white, Charcoal, Rust, Ivory, Tan, Lime, Mint, Fuchsia, Amber,
       Ochre, Cerulean, Vermilion, Chartreuse, Taupe, Periwinkle, Puce, Saffron, Celadon, Sepia, Heliotrope, Viridian, Gamboge, Coquelicot`),
-    gems: ["Gamboge", "Coquelicot", "Viridian"],
+    gems: ["Saffron", "Crimson", "Mint"],
   },
   {
     id: "sport",
@@ -108,7 +108,7 @@ export const CATEGORIES: Category[] = [
       Polo, Rowing, Weightlifting, Javelin, Marathon, Pickleball, Water polo, Softball, Diving, Taekwondo, Billiards, Bowling, Darts,
       Netball, Lacrosse, Triathlon, Equestrian|horse riding, Sailing, Canoeing, Kayaking, Mallakhamb, Sepak takraw, Curling, Hurling,
       Bobsleigh, Luge, Skeleton, Korfball, Underwater hockey, Jai alai`),
-    gems: ["Sepak takraw", "Mallakhamb", "Underwater hockey"],
+    gems: ["Darts", "Pickleball", "Fencing"],
   },
   {
     id: "carbrand",
@@ -118,7 +118,7 @@ export const CATEGORIES: Category[] = [
       Bentley, Chevrolet, Renault, MG|mg motor, Volvo, Bugatti, Mazda, Jeep, Aston Martin, Maserati, Fiat, McLaren, Lexus, Mitsubishi,
       Peugeot, Subaru, Citroen, Cadillac, Mini, Dodge, BYD, Alfa Romeo, Lotus, Genesis, Koenigsegg, Pagani, Datsun, Opel, Chrysler,
       Daewoo, Hindustan Motors|ambassador, Premier|premier padmini, Saab, Lancia, Rimac, Seat, Dacia, Tatra`),
-    gems: ["Koenigsegg", "Pagani", "Rimac"],
+    gems: ["Hindustan Motors", "Fiat", "McLaren"],
   },
   {
     id: "animated",
@@ -130,7 +130,7 @@ export const CATEGORIES: Category[] = [
       Pocahontas, Hercules, Tarzan, A Bug's Life|a bugs life, 101 Dalmatians|one hundred and one dalmatians, The Good Dinosaur, Onward, Wish, Raya and the Last Dragon|raya,
       Fantasia, Lady and the Tramp, The Aristocats|aristocats, Robin Hood, The Fox and the Hound, Bolt, Atlantis|atlantis the lost empire, Treasure Planet,
       The Emperor's New Groove|emperors new groove, Meet the Robinsons, Brother Bear, Home on the Range, Chicken Little, Oliver and Company, The Black Cauldron, The Rescuers`),
-    gems: ["The Black Cauldron", "Treasure Planet", "The Emperor's New Groove"],
+    gems: ["Tarzan", "Hercules", "A Bug's Life"],
   },
   {
     id: "pokemon",
@@ -141,7 +141,7 @@ export const CATEGORIES: Category[] = [
       Ho-Oh|ho oh, Celebi, Piplup, Torchic, Treecko, Mudkip, Totodile, Chikorita, Cyndaquil, Sudowoodo, Wobbuffet, Marill,
       Haunter, Gastly, Alakazam, Abra, Zubat, Golbat, Mimikyu, Sylveon, Umbreon, Espeon, Garchomp, Gardevoir, Dragapult,
       Farfetch'd|farfetchd, Kecleon, Spinda, Luvdisc, Bidoof, Stunfisk, Dunsparce, Klefki`),
-    gems: ["Stunfisk", "Klefki", "Luvdisc"],
+    gems: ["Wobbuffet", "Greninja", "Totodile"],
   },
   {
     id: "proglang",
@@ -150,7 +150,7 @@ export const CATEGORIES: Category[] = [
       Rust, R, Dart, MATLAB, Scala, Perl, Bash|shell, Assembly|asm, Objective-C|objective c, Visual Basic|vb|vb.net, Fortran, COBOL,
       Pascal, Haskell, Lua, Julia, Elixir, Erlang, Clojure, F#|f sharp, Groovy, Lisp, Prolog, Scratch, Zig, Solidity, Ada, OCaml,
       Smalltalk, Delphi, Nim, Crystal, Elm, Racket, Scheme, Forth, APL, LOLCODE, Whitespace, Befunge`),
-    gems: ["Befunge", "LOLCODE", "APL"],
+    gems: ["Scratch", "Solidity", "Lua"],
   },
   {
     id: "boardgame",
@@ -160,7 +160,7 @@ export const CATEGORIES: Category[] = [
       Go, Connect Four|connect 4, Guess Who|guess who?, The Game of Life|game of life, Mouse Trap, Operation, Stratego, Ticket to Ride, Pandemic,
       Codenames, Mahjong, Dominoes, Pachisi, Chaupar, Carcassonne, Azul, Splendor, Wingspan, Gloomhaven, Twilight Imperium, Terraforming Mars,
       Mancala|pallanguzhi, Nine Men's Morris|nine mens morris, Senet, Hnefatafl, Shogi, Xiangqi|chinese chess, Diplomacy, Agricola, Puerto Rico`),
-    gems: ["Senet", "Hnefatafl", "Nine Men's Morris"],
+    gems: ["Codenames", "Dominoes", "Mahjong"],
   },
   {
     id: "instrument",
@@ -170,7 +170,7 @@ export const CATEGORIES: Category[] = [
       Accordion, Trombone, Tuba, Banjo, Oboe, Sarod, Triangle, Cymbals, Bagpipes, Double bass, French horn, Viola, Bongo|bongos,
       Ghatam, Nadaswaram, Sarangi, Jaltarang, Didgeridoo, Bassoon, Mandolin, Organ, Synthesizer, Glockenspiel, Kazoo, Theremin,
       Ektara, Morsing, Kanjira, Rudra veena, Hang drum|handpan, Hurdy-gurdy, Ocarina, Sousaphone, Lute, Surbahar`),
-    gems: ["Theremin", "Hurdy-gurdy", "Morsing"],
+    gems: ["Triangle", "Bagpipes", "Ektara"],
   },
   {
     id: "bodypart",
@@ -181,7 +181,7 @@ export const CATEGORIES: Category[] = [
       Calf, Jaw, Intestine|gut, Bladder, Pancreas, Spleen, Gallbladder, Appendix, Tonsils|tonsil, Knuckle, Armpit, Nostril, Eardrum,
       Retina, Cornea, Diaphragm, Thyroid, Collarbone|clavicle, Kneecap|patella, Femur, Tibia, Uvula, Philtrum, Septum, Earlobe,
       Coccyx|tailbone, Hyoid, Pinky toe, Lunula, Glabella`),
-    gems: ["Philtrum", "Lunula", "Glabella"],
+    gems: ["Armpit", "Earlobe", "Knuckle"],
   },
   {
     id: "dogbreed",
@@ -193,7 +193,7 @@ export const CATEGORIES: Category[] = [
       Mastiff, Newfoundland, Jack Russell|jack russell terrier, Schnauzer, Weimaraner, Bloodhound, Basset Hound, Whippet, Afghan Hound,
       Rajapalayam, Mudhol Hound, Kombai, Chippiparai, Kanni, Bakharwal, Basenji, Shar Pei, Borzoi, Komondor, Puli, Xoloitzcuintli|xolo,
       Pumi, Lagotto Romagnolo, Otterhound`),
-    gems: ["Komondor", "Xoloitzcuintli", "Mudhol Hound"],
+    gems: ["Greyhound", "Lhasa Apso", "Bloodhound"],
   },
   {
     id: "solar",
@@ -202,7 +202,7 @@ export const CATEGORIES: Category[] = [
       Comet, Halley's Comet|halleys comet, Titan, Europa, Io, Ganymede, Callisto, Phobos, Deimos, Ceres, Saturn's rings|rings of saturn,
       Kuiper Belt, Oort Cloud, Triton, Enceladus, Charon, Eris, Haumea, Makemake, Vesta, Olympus Mons, Great Red Spot,
       Miranda, Titania, Oberon, Mimas, Iapetus, Hyperion, Sedna, Arrokoth, Valles Marineris, Phoebe, Nereid, Pallas`),
-    gems: ["Arrokoth", "Hyperion", "Valles Marineris"],
+    gems: ["Great Red Spot", "Olympus Mons", "Kuiper Belt"],
   },
   {
     id: "job",
@@ -214,7 +214,7 @@ export const CATEGORIES: Category[] = [
       Professor, Designer, Vet|veterinarian, Cashier, Security guard|guard, Librarian, Surgeon, Psychologist, Data scientist, Manager,
       YouTuber|influencer, Detective, Fisherman, Baker, Butcher, Cobbler, Potter, Blacksmith, Goldsmith, Tour guide, Translator,
       Sommelier, Actuary, Cartographer, Farrier, Taxidermist, Lexicographer, Chimney sweep, Glassblower, Luthier, Foley artist`),
-    gems: ["Foley artist", "Luthier", "Lexicographer"],
+    gems: ["Detective", "Cobbler", "Librarian"],
   },
   {
     id: "bird",
@@ -224,7 +224,7 @@ export const CATEGORIES: Category[] = [
       Crane, Turkey, Bulbul, Emu, Stork, Pelican, Toucan, Heron, Goose, Kiwi, Magpie, Canary, Lovebird, Macaw, Cockatoo, Quail, Swallow,
       Hornbill, Partridge, Nightingale, Albatross, Puffin, Weaver bird|weaver, Tailorbird, Hoopoe, Barbet, Drongo, Bee-eater,
       Great Indian Bustard, Shoebill, Kakapo, Cassowary, Secretary bird, Hoatzin, Lyrebird, Frogmouth, Oxpecker, Bowerbird`),
-    gems: ["Shoebill", "Kakapo", "Hoatzin"],
+    gems: ["Hornbill", "Kiwi", "Nightingale"],
   },
   {
     id: "sea",
@@ -234,7 +234,7 @@ export const CATEGORIES: Category[] = [
       Pufferfish, Manta ray, Hammerhead shark, Sea lion, Clam, Mussel, Tuna, Salmon, Sardine, Barracuda, Narwhal, Beluga, Sea cucumber,
       Anglerfish, Sea anemone, Manatee, Dugong, Cuttlefish, Nautilus, Hermit crab, Barnacle, Krill, Sea slug|nudibranch, Moray eel,
       Lionfish, Sunfish|mola, Blobfish, Sea pig, Vampire squid, Giant isopod, Mantis shrimp, Coelacanth, Oarfish, Leafy sea dragon|sea dragon, Sea butterfly, Siphonophore`),
-    gems: ["Mantis shrimp", "Coelacanth", "Siphonophore"],
+    gems: ["Narwhal", "Hermit crab", "Anglerfish"],
   },
   {
     id: "usstate",
@@ -244,7 +244,7 @@ export const CATEGORIES: Category[] = [
       Minnesota, Indiana, Wisconsin, Maryland, Missouri, Alabama, South Carolina, Connecticut, Kansas, Oklahoma, Iowa, Mississippi,
       Arkansas, New Mexico, Nebraska, Idaho, Montana, Maine, Vermont, New Hampshire, West Virginia, Rhode Island, Delaware,
       Wyoming, South Dakota, North Dakota`),
-    gems: ["Wyoming", "North Dakota", "Delaware"],
+    gems: ["Kansas", "Mississippi", "Alabama"],
   },
   {
     id: "flower",
@@ -254,7 +254,7 @@ export const CATEGORIES: Category[] = [
       Champa|frangipani|plumeria, Peony, Gerbera, Hydrangea, Petunia, Zinnia, Violet, Buttercup, Dandelion, Forget-me-not, Gardenia,
       Begonia, Morning glory, Camellia, Aster, Pansy, Snapdragon, Cosmos, Gladiolus, Anemone, Azalea, Rhododendron, Edelweiss,
       Parijat|night jasmine|harsingar, Brahma Kamal, Neelakurinji|kurinji, Bird of paradise, Corpse flower|rafflesia, Protea, Ranunculus, Foxglove, Hellebore`),
-    gems: ["Neelakurinji", "Brahma Kamal", "Corpse flower"],
+    gems: ["Dandelion", "Forget-me-not", "Parijat"],
   },
   {
     id: "hp",
@@ -269,7 +269,7 @@ export const CATEGORIES: Category[] = [
       Gellert Grindelwald|grindelwald, Aberforth Dumbledore|aberforth, Griphook, Peeves, Nearly Headless Nick, Seamus Finnigan|seamus, Dean Thomas,
       Oliver Wood, Lavender Brown, Ollivander, Madam Pomfrey, Madam Hooch, Xenophilius Lovegood|xenophilius, Mundungus Fletcher|mundungus, Firenze,
       Winky, Hokey, Arabella Figg|mrs figg, Ariana Dumbledore, Bathilda Bagshot, Professor Binns|binns`),
-    gems: ["Bathilda Bagshot", "Hokey", "Professor Binns"],
+    gems: ["Moaning Myrtle", "Ollivander", "Buckbeak"],
   },
   {
     id: "superhero",
@@ -280,7 +280,7 @@ export const CATEGORIES: Category[] = [
       Professor X, Storm, Cyclops, Jean Grey, Daredevil, Ghost Rider, Silver Surfer, Moon Knight, Ms Marvel|kamala khan, She-Hulk,
       Green Arrow, Supergirl, Batgirl, Robin, Nightwing, Martian Manhunter, Hawkman, Captain Planet, Nagraj, Super Commando Dhruv|dhruv, Doga,
       G.One|g one, Mr. India|mr india, Minnal Murali, Squirrel Girl, Blue Beetle, Booster Gold, Plastic Man, Swamp Thing, Howard the Duck`),
-    gems: ["Nagraj", "Squirrel Girl", "Swamp Thing"],
+    gems: ["Mr. India", "Robin", "Ghost Rider"],
   },
   {
     id: "app",
@@ -289,7 +289,7 @@ export const CATEGORIES: Category[] = [
       Discord, Threads, Messenger|facebook messenger, Signal, Quora, Tumblr, Moj, Josh, ShareChat, Koo, Clubhouse, BeReal, WeChat,
       Viber, Skype, Line, Hike, Twitch, Bluesky, Mastodon, VK, Tinder, Bumble, Orkut, MySpace, Vine, Google Plus|google+,
       Periscope, Yik Yak, Friendster, Path, Flickr, Weibo, KakaoTalk, Kik, Lemon8`),
-    gems: ["Orkut", "Friendster", "Hike"],
+    gems: ["Skype", "Hike", "Tinder"],
   },
   {
     id: "shape",
@@ -298,7 +298,7 @@ export const CATEGORIES: Category[] = [
       Pyramid, Octagon, Rhombus, Trapezium|trapezoid, Parallelogram, Semicircle, Crescent, Arrow, Cuboid, Ellipse, Heptagon, Kite,
       Prism, Decagon, Nonagon, Torus|doughnut, Cross, Spiral, Hemisphere, Dodecahedron, Icosahedron, Tetrahedron, Octahedron,
       Annulus, Lune, Hendecagon, Deltoid, Möbius strip|mobius strip, Reuleaux triangle, Trefoil, Gömböc|gomboc`),
-    gems: ["Reuleaux triangle", "Gömböc", "Annulus"],
+    gems: ["Kite", "Spiral", "Möbius strip"],
   },
   {
     id: "kitchen",
@@ -309,7 +309,7 @@ export const CATEGORIES: Category[] = [
       Peeler, Whisk, Apron, Tiffin|lunch box, Napkin, Dishwasher, Chimney|exhaust fan, Water purifier|ro, Induction|induction cooktop, Air fryer,
       Mortar and pestle|khal batta|okhli, Sil batta, Can opener, Bottle opener, Measuring cup, Colander, Mandoline, Zester, Mezzaluna, Idli stand,
       Puttu maker, Chakli maker|murukku press, Sev press, Cheese grater, Salad spinner, Pizza cutter, Garlic press, Egg timer, Thermometer, Trivet`),
-    gems: ["Mezzaluna", "Puttu maker", "Trivet"],
+    gems: ["Tiffin", "Idli stand", "Mortar and pestle"],
   },
   {
     id: "dinosaur",
@@ -319,7 +319,7 @@ export const CATEGORIES: Category[] = [
       Carnotaurus, Giganotosaurus, Gallimimus, Compsognathus, Mosasaurus, Argentinosaurus, Indominus rex, Baryonyx, Megalosaurus,
       Deinonychus, Oviraptor, Archaeopteryx, Therizinosaurus, Utahraptor, Plesiosaurus, Maiasaura, Edmontosaurus, Coelophysis,
       Rajasaurus, Microraptor, Troodon, Kentrosaurus, Styracosaurus, Amargasaurus, Nigersaurus, Pachyrhinosaurus, Dreadnoughtus, Irritator, Mamenchisaurus`),
-    gems: ["Rajasaurus", "Irritator", "Nigersaurus"],
+    gems: ["Archaeopteryx", "Therizinosaurus", "Baryonyx"],
   },
   {
     id: "pizza",
@@ -329,7 +329,7 @@ export const CATEGORIES: Category[] = [
       Spinach, Chilli flakes, Garlic, Beef, Salami, Red paprika|paprika, Babycorn|baby corn, Tuna, Anchovies|anchovy, Prawns|shrimp,
       Feta, Gorgonzola, Ricotta, Parmesan, Arugula|rocket, Artichoke, Sun-dried tomatoes|sundried tomato, Egg, Broccoli, Eggplant|brinjal,
       Prosciutto, Pesto, Truffle, Figs|fig, Burrata, Honey, Nduja, Capers, Clams, Pickled onion, Kimchi, Butter chicken`),
-    gems: ["Nduja", "Figs", "Kimchi"],
+    gems: ["Babycorn", "Butter chicken", "Egg"],
   },
   {
     id: "greekgod",
@@ -337,7 +337,7 @@ export const CATEGORIES: Category[] = [
     answers: L(`Zeus, Poseidon, Hades, Athena, Apollo, Aphrodite, Hera, Ares, Hermes, Artemis, Dionysus, Hephaestus, Demeter, Persephone,
       Eros|cupid, Nike, Hestia, Gaia, Kronos|cronus, Nemesis, Hecate, Pan, Helios, Selene, Eos, Iris, Hypnos, Thanatos, Nyx, Uranus,
       Rhea, Tyche, Morpheus, Hebe, Aeolus, Triton, Asclepius, Prometheus, Atlas, Chaos, Erebus, Eris, Themis, Mnemosyne, Harmonia, Momus, Hygieia`),
-    gems: ["Momus", "Mnemosyne", "Hygieia"],
+    gems: ["Prometheus", "Atlas", "Morpheus"],
   },
   {
     id: "cheese",
@@ -346,7 +346,7 @@ export const CATEGORIES: Category[] = [
       Blue cheese, Camembert, Ricotta, Mascarpone, Gruyère|gruyere, Halloumi, Provolone, Burrata, Edam, Monterey Jack, Pecorino, Gorgonzola,
       Roquefort, Stilton, Manchego, Colby, Havarti, Jarlsberg, Raclette, Muenster, Bandel, Kalari|kalimpong cheese, Chhurpi, Wensleydale,
       Taleggio, Comté|comte, Limburger, Chhena, Queso fresco, Labneh, Casu marzu, Epoisses, Mimolette`),
-    gems: ["Casu marzu", "Bandel", "Chhurpi"],
+    gems: ["Chhena", "Gorgonzola", "Chhurpi"],
   },
   {
     id: "insect",
@@ -355,7 +355,7 @@ export const CATEGORIES: Category[] = [
       Termite, Moth, Wasp, Cricket, Firefly|glow worm|jugnu, Caterpillar, Bumblebee, Praying mantis|mantis, Flea, Louse|lice, Bedbug,
       Locust, Stick insect, Hornet, Cicada, Silverfish, Earwig, Aphid, Weevil, Silkworm, Stag beetle, Dung beetle, Water strider|pond skater,
       Mayfly, Lacewing, Leaf insect, Damselfly, Firebrat, Thrips, Antlion, Scarab, Katydid, Hercules beetle, Goliath beetle, Bombardier beetle`),
-    gems: ["Bombardier beetle", "Antlion", "Firebrat"],
+    gems: ["Silkworm", "Silverfish", "Dung beetle"],
   },
   {
     id: "tree",
@@ -365,7 +365,7 @@ export const CATEGORIES: Category[] = [
       Sal, Cedar, Redwood, Sequoia, Cherry tree|cherry, Baobab, Spruce, Cypress, Elm, Ash, Mahogany, Rosewood|sheesham, Jackfruit tree, Rubber tree,
       Arjun|arjuna, Palash|flame of the forest, Amaltas|golden shower, Kadamba, Khejri, Ginkgo, Yew, Sycamore, Magnolia,
       Dragon blood tree, Monkey puzzle tree, Joshua tree, Rainbow eucalyptus, Bristlecone pine, Talipot palm`),
-    gems: ["Dragon blood tree", "Khejri", "Bristlecone pine"],
+    gems: ["Baobab", "Rubber tree", "Mahogany"],
   },
   {
     id: "language",
@@ -375,7 +375,7 @@ export const CATEGORIES: Category[] = [
       Turkish, Persian|farsi, Bhojpuri, Konkani, Sindhi, Kashmiri, Dutch, Swahili, Thai, Vietnamese, Indonesian, Hebrew, Polish,
       Tulu, Maithili, Santali, Manipuri|meitei, Dogri, Bodo, Sinhala, Tagalog|filipino, Swedish, Norwegian, Finnish, Danish, Hungarian,
       Albanian, Esperanto, Klingon, Welsh, Irish|gaelic, Basque, Icelandic, Zulu, Yoruba, Amharic, Quechua, Pali, Prakrit`),
-    gems: ["Basque", "Klingon", "Quechua"],
+    gems: ["Swahili", "Hebrew", "Tulu"],
   },
   {
     id: "currency",
@@ -384,7 +384,7 @@ export const CATEGORIES: Category[] = [
       Bitcoin, Taka, Won, Peso, Franc|swiss franc, Australian dollar, Canadian dollar, Lira, Rand, Ringgit, Baht, Rupiah, Real, Krona,
       Krone, Shekel, Dong, Naira, Shilling, Kwacha, Peseta, Drachma, Mark|deutsche mark, Ngultrum, Afghani, Rufiyaa, Tugrik, Lek, Kip,
       Zloty, Forint, Hryvnia, Lari, Dram, Manat, Som, Tenge, Kyat, Riel, Cedi, Birr, Pula, Quetzal, Balboa, Bolivar, Guarani, Lempira`),
-    gems: ["Tugrik", "Quetzal", "Ngultrum"],
+    gems: ["Afghani", "Drachma", "Mark"],
   },
   {
     id: "gem",
@@ -393,7 +393,7 @@ export const CATEGORIES: Category[] = [
       Blue sapphire|neelam, Cat's eye|cats eye|lehsunia, Moonstone, Peridot, Lapis lazuli, Citrine, Tourmaline, Tanzanite, Agate, Amber,
       Jasper, Zircon, Alexandrite, Tiger's eye|tigers eye, Malachite, Spinel, Hessonite|gomed, Rose quartz, Obsidian, Morganite,
       Kunzite, Iolite, Bloodstone, Labradorite, Chrysoberyl, Benitoite, Painite, Taaffeite, Musgravite`),
-    gems: ["Painite", "Taaffeite", "Benitoite"],
+    gems: ["Rose quartz", "Obsidian", "Tiger's eye"],
   },
   {
     id: "element",
@@ -404,7 +404,7 @@ export const CATEGORIES: Category[] = [
       Bromine, Beryllium, Cadmium, Caesium|cesium, Polonium, Thorium, Bismuth, Gallium, Germanium, Strontium, Palladium, Selenium,
       Vanadium, Molybdenum, Antimony, Osmium, Iridium, Rubidium, Scandium, Zirconium, Neodymium, Francium, Astatine, Einsteinium,
       Nobelium, Rhodium, Ruthenium, Technetium, Promethium, Ytterbium, Yttrium, Terbium, Erbium, Hafnium, Rhenium, Oganesson, Tennessine, Nihonium, Moscovium`),
-    gems: ["Ytterbium", "Oganesson", "Nihonium"],
+    gems: ["Arsenic", "Polonium", "Einsteinium"],
   },
   {
     id: "painter",
@@ -416,16 +416,16 @@ export const CATEGORIES: Category[] = [
       Bob Ross, Banksy, Georgia O'Keeffe|okeeffe|o keeffe, Botticelli|sandro botticelli, Caravaggio, Goya|francisco goya, Turner|jmw turner, Hokusai,
       René Magritte|magritte, Wassily Kandinsky|kandinsky, Joan Miró|miro, Edward Hopper|hopper, Mark Rothko|rothko, Hieronymus Bosch|bosch, Jan van Eyck|van eyck,
       Artemisia Gentileschi|artemisia, Egon Schiele|schiele, Bhupen Khakhar, Arpita Singh, Ganesh Pyne, Hilma af Klint, Pieter Bruegel|bruegel|brueghel`),
-    gems: ["Hilma af Klint", "Hieronymus Bosch", "Ganesh Pyne"],
+    gems: ["Bob Ross", "Banksy", "Botticelli"],
   },
   {
     id: "pasta",
     prompt: "A type of pasta",
     answers: L(`Spaghetti, Penne, Macaroni, Fusilli, Lasagne|lasagna, Ravioli, Farfalle|bow tie|bowtie, Fettuccine, Linguine,
-      Tagliatelle, Rigatoni, Tortellini, Gnocchi, Cannelloni, Vermicelli, Orzo, Conchiglie|shells|shell pasta, Ziti, Pappardelle,
-      Rotini, Bucatini, Capellini|angel hair, Orecchiette, Ditalini, Cavatappi, Gemelli, Radiatori, Paccheri, Campanelle, Strozzapreti,
+      Tagliatelle, Rigatoni, Tortellini, Gnocchi, Cannelloni, Orzo, Conchiglie|shells|shell pasta, Ziti, Pappardelle,
+      Rotini, Bucatini, Orecchiette, Capellini|angel hair, Vermicelli, Ditalini, Cavatappi, Gemelli, Radiatori, Paccheri, Campanelle, Strozzapreti,
       Trofie, Casarecce, Mafaldine, Pici, Cavatelli, Agnolotti, Lumache, Fregola, Corzetti, Sorprese, Lorighittas`),
-    gems: ["Strozzapreti", "Lorighittas", "Corzetti"],
+    gems: ["Vermicelli", "Capellini"],
   },
   {
     id: "dessert",
@@ -436,7 +436,7 @@ export const CATEGORIES: Category[] = [
       Banoffee pie|banoffee, Swiss roll, Fudge, Macaroon, Lemon tart|tart, Flan|creme caramel|caramel custard, Profiteroles, Mochi, Baked Alaska,
       Strudel|apple strudel, Kunafa|knafeh|kunefe, Tres leches, Brigadeiro, Pastel de nata|pasteis de nata, Sticky toffee pudding, Eton mess,
       Bingsu, Halo-halo, Mont Blanc, Kouign-amann, Basbousa, Lamington, Dango, Croquembouche, Sachertorte`),
-    gems: ["Kouign-amann", "Croquembouche", "Halo-halo"],
+    gems: ["Swiss roll", "Kunafa", "Fudge"],
   },
   {
     id: "bread",
@@ -446,7 +446,7 @@ export const CATEGORIES: Category[] = [
       Sourdough, Bagel, Focaccia, Ciabatta, Brioche, Multigrain bread|multigrain, Tortilla, Rye bread|rye, Pretzel, Sheermal, Bakarkhani,
       Kuboos|khubz, Lavash, Pumpernickel, Challah, Injera, Grissini|breadsticks,
       Soda bread, Babka, Arepa, Luchi, Taftan, Lachha paratha, Kaak, Pandesal, Pão de queijo|pao de queijo, Matzo|matzah`),
-    gems: ["Injera", "Taftan", "Pão de queijo"],
+    gems: ["Luchi", "Lachha paratha", "Pretzel"],
   },
   {
     id: "mythic",
@@ -456,7 +456,7 @@ export const CATEGORIES: Category[] = [
       Garuda, Naga, Kamdhenu|kamadhenu, Airavata, Makara, Yali, Chudail|churail, Vetal|betaal|vetala, Rakshasa, Gandharva, Kinnara,
       Basilisk, Leprechaun, Banshee, Gorgon, Harpy, Chimera, Manticore, Kitsune, Wendigo, Kelpie, Selkie, Golem, Cerberus, Bunyip,
       Tanuki, Kappa, Jackalope, Thunderbird, Qilin, Sharabha, Gandaberunda`),
-    gems: ["Gandaberunda", "Yali", "Bunyip"],
+    gems: ["Vetal", "Basilisk", "Cerberus"],
   },
   {
     id: "ocean",
@@ -466,7 +466,7 @@ export const CATEGORIES: Category[] = [
       Baltic Sea, Andaman Sea, Laccadive Sea, Gulf of Mexico, Persian Gulf, Sea of Japan, Yellow Sea, Bering Sea, Coral Sea,
       Tasman Sea, Aegean Sea, Adriatic Sea, Ionian Sea, Irish Sea, Sea of Okhotsk, Sargasso Sea, East China Sea, Philippine Sea,
       Weddell Sea, Ross Sea, Barents Sea, Kara Sea, Laptev Sea, Sea of Azov, Aral Sea, Celebes Sea, Sulu Sea, Ligurian Sea, Tyrrhenian Sea, White Sea`),
-    gems: ["Sargasso Sea", "Celebes Sea", "Sulu Sea"],
+    gems: ["Aral Sea", "Aegean Sea", "Coral Sea"],
   },
   {
     id: "spice",
@@ -477,7 +477,7 @@ export const CATEGORIES: Category[] = [
       Amchur|dry mango powder, Chaat masala, Kalonji|nigella|onion seeds, Black salt|kala namak, Sambar powder|sambar masala, Curry leaves|kadi patta,
       Poppy seeds|khus khus, Sesame|til, Tamarind|imli, Kashmiri chilli, Dry ginger|saunth, Pomegranate seeds|anardana, Stone flower|dagad phool|kalpasi,
       Long pepper|pippali, Kokum, Marathi moggu, Shahi jeera|black cumin, Kabab chini|cubeb, Radhuni, Panch phoron, Ratan jot`),
-    gems: ["Stone flower", "Marathi moggu", "Radhuni"],
+    gems: ["Curry leaves", "Kalonji", "Amchur"],
   },
 
   // ---------------- India ----------------
@@ -492,7 +492,7 @@ export const CATEGORIES: Category[] = [
       Jackie Shroff, Naseeruddin Shah, Om Puri, Paresh Rawal, Boman Irani, Anupam Kher, Vinod Khanna, Shashi Kapoor, Sanjeev Kumar, Farhan Akhtar,
       Emraan Hashmi, Aditya Roy Kapur, Ishaan Khatter, Vikrant Massey, Jaideep Ahlawat, Rajpal Yadav, Johnny Lever, Kader Khan, Amrish Puri, Pran,
       Balraj Sahni, Guru Dutt, Ashok Kumar, Utpal Dutt, Farooq Shaikh, Amol Palekar, Pankaj Kapur, Raghubir Yadav, Sanjay Mishra, Deepak Dobriyal`),
-    gems: ["Farooq Shaikh", "Utpal Dutt", "Deepak Dobriyal"],
+    gems: ["Johnny Lever", "Rajpal Yadav", "Amrish Puri"],
   },
   {
     id: "bollyactress",
@@ -504,7 +504,7 @@ export const CATEGORIES: Category[] = [
       Tabu, Raveena Tandon, Urmila Matondkar, Bipasha Basu, Lara Dutta, Sushmita Sen, Madhubala, Meena Kumari, Nargis, Waheeda Rehman, Nutan,
       Sharmila Tagore, Zeenat Aman, Parveen Babi, Jaya Bachchan, Smita Patil, Shabana Azmi, Mumtaz, Dimple Kapadia, Neena Gupta, Konkona Sen Sharma,
       Radhika Apte, Tripti Dimri, Mrunal Thakur, Huma Qureshi, Richa Chadha, Sanya Malhotra, Fatima Sana Shaikh, Shefali Shah, Deepti Naval, Suchitra Sen, Nanda`),
-    gems: ["Deepti Naval", "Suchitra Sen", "Shefali Shah"],
+    gems: ["Tabu", "Radhika Apte", "Neena Gupta"],
   },
   {
     id: "bollyfilm",
@@ -517,7 +517,7 @@ export const CATEGORIES: Category[] = [
       Rockstar, Swades, Dil Se, Devdas, Kahaani, Tumbbad, Drishyam, Pyaasa, Guide, Anand, Golmaal (1979)|golmaal 1979, Chupke Chupke,
       Jaane Bhi Do Yaaro, Masoom, Mr. India|mr india, Ijaazat, Masaan, Udaan, The Lunchbox|lunchbox, Ship of Theseus, Court, Haider, Maqbool,
       Ankur, Mirch Masala, Shatranj Ke Khilari, Kaagaz Ke Phool, Do Bigha Zamin, Bhuvan Shome, Ardh Satya, Jagte Raho, Paar, Garam Hawa`),
-    gems: ["Jaane Bhi Do Yaaro", "Ship of Theseus", "Kaagaz Ke Phool"],
+    gems: ["Welcome", "Tumbbad", "Bhool Bhulaiyaa"],
   },
   {
     id: "srkfilm",
@@ -528,7 +528,7 @@ export const CATEGORIES: Category[] = [
       Jab Tak Hai Jaan, Ra.One|raone, Fan, Dear Zindagi, Zero, Jab Harry Met Sejal, Pardes, Yes Boss, Koyla, Duplicate, Baadshah, Josh, Asoka,
       Paheli, Deewana, Raju Ban Gaya Gentleman, Kabhi Haan Kabhi Naa, Chamatkar, Phir Bhi Dil Hai Hindustani, Billu, Anjaam, Ram Jaane,
       Trimurti, Guddu, Zamaana Deewana, Dil Aashna Hai, King Uncle, Oh Darling Yeh Hai India, English Babu Desi Mem, Army, Gudgudee, Hey Ram`),
-    gems: ["Kabhi Haan Kabhi Naa", "Oh Darling Yeh Hai India", "Chamatkar"],
+    gems: ["Dear Zindagi", "Baadshah", "Paheli"],
   },
   {
     id: "streetfood",
@@ -539,7 +539,7 @@ export const CATEGORIES: Category[] = [
       Kebab|seekh kebab, Shawarma, Vada|medu vada, Poha, Sabudana vada, Mirchi bajji|mirchi vada, Jhalmuri, Ghugni, Bun maska, Bhutta|roasted corn,
       Chicken 65, Kothu parotta, Akki roti, Churmuri, Kulle chaat, Daulat ki chaat, Tunday kebab|galouti kebab, Moong dal chilla,
       Keema pav, Bombay sandwich, Pyaaz kachori, Sattu paratha, Aloo chaat, Matar kulcha, Choila, Bun samosa, Taash kebab, Shingara`),
-    gems: ["Daulat ki chaat", "Kulle chaat", "Jhalmuri"],
+    gems: ["Bhutta", "Bun maska", "Bombay sandwich"],
   },
   {
     id: "sweet",
@@ -549,7 +549,7 @@ export const CATEGORIES: Category[] = [
       Ghewar, Petha, Balushahi, Motichoor ladoo, Besan ladoo, Phirni, Basundi, Chikki, Anarsa, Puran poli, Kaju roll, Badam halwa,
       Dharwad peda, Bal mithai, Chhena poda, Kozhukattai, Ada pradhaman, Unniyappam, Pootharekulu, Khaja, Mohanthal, Adhirasam,
       Singori, Langcha, Shor bhaja|sar bhaja, Thekua, Malai chop, Mawa kachori, Dodha barfi, Kharvas, Narkel naru, Patishapta, Gavvalu`),
-    gems: ["Pootharekulu", "Bal mithai", "Chhena poda"],
+    gems: ["Chikki", "Puran poli", "Phirni"],
   },
   {
     id: "indiancity",
@@ -562,7 +562,7 @@ export const CATEGORIES: Category[] = [
       Jabalpur, Vijayawada, Tiruchirappalli|trichy, Kozhikode|calicut, Hubli, Belagavi|belgaum, Aizawl, Kohima, Imphal, Itanagar, Agartala,
       Leh, Darjeeling, Ooty|udhagamandalam, Hampi, Jaisalmer, Bikaner, Pushkar, Bhuj, Port Blair|sri vijaya puram, Kavaratti, Silvassa, Daman, Diu,
       Tawang, Ziro, Cherrapunji|sohra, Mawlynnong, Dholavira`),
-    gems: ["Mawlynnong", "Ziro", "Dholavira"],
+    gems: ["Ooty", "Darjeeling", "Jaisalmer"],
   },
   {
     id: "indianstate",
@@ -571,7 +571,7 @@ export const CATEGORIES: Category[] = [
       Goa, Andhra Pradesh, Telangana, Madhya Pradesh|mp, Jammu and Kashmir|kashmir|j&k, Himachal Pradesh|himachal, Haryana, Odisha|orissa, Assam,
       Uttarakhand, Jharkhand, Chhattisgarh, Sikkim, Meghalaya, Manipur, Nagaland, Mizoram, Tripura, Arunachal Pradesh, Ladakh,
       Puducherry|pondicherry, Chandigarh, Andaman and Nicobar Islands|andaman and nicobar|andaman, Lakshadweep, Dadra and Nagar Haveli and Daman and Diu|dadra and nagar haveli|daman and diu`),
-    gems: ["Lakshadweep", "Dadra and Nagar Haveli and Daman and Diu"],
+    gems: ["Lakshadweep", "Mizoram", "Tripura"],
   },
   {
     id: "cricketer",
@@ -586,7 +586,7 @@ export const CATEGORIES: Category[] = [
       Robin Uthappa, Dinesh Karthik, Parthiv Patel, Mohinder Amarnath, Lala Amarnath, Bishan Singh Bedi|bishan bedi, Erapalli Prasanna|prasanna,
       Bhagwat Chandrasekhar|chandrasekhar, Gundappa Viswanath|viswanath, Dilip Vengsarkar, Kris Srikkanth|srikkanth, Syed Kirmani|kirmani, Polly Umrigar, Vinoo Mankad|mankad,
       Ranjitsinhji|ranji, Duleepsinhji, Palwankar Baloo, Mansur Ali Khan Pataudi|tiger pataudi|pataudi, Narendra Hirwani, Venkatesh Prasad, Ajit Agarkar`),
-    gems: ["Palwankar Baloo", "Narendra Hirwani", "Vinoo Mankad"],
+    gems: ["Irfan Pathan", "Mithali Raj", "Robin Uthappa"],
   },
   {
     id: "cricketterm",
@@ -597,7 +597,7 @@ export const CATEGORIES: Category[] = [
       Super over, DRS|decision review system, Hit wicket, Nightwatchman, Golden duck, Silly point, Third man, Fine leg, Gully, Mid-on|mid on, Slip,
       Leg bye, Bye, Dead ball, Beamer, Chinaman|left-arm wrist spin, Carrom ball, Flipper, Teesra, Mankad|mankading, Dilscoop|scoop, Nelson, Jaffa,
       Pair, King pair, Cow corner, Dibbly-dobbly, Corridor of uncertainty, Chin music, Zooter`),
-    gems: ["Zooter", "Teesra", "Nelson"],
+    gems: ["Golden duck", "Nightwatchman", "Silly point"],
   },
   {
     id: "brand",
@@ -608,7 +608,7 @@ export const CATEGORIES: Category[] = [
       Thums Up|thumbs up, Frooti, Bisleri, Mother Dairy, Nirma, Vicco, Boroline, Fevicol, MRF, TVS, Hide & Seek|hide and seek,
       Rasna, Gold Spot, Campa Cola|campa, Vadilal, Bournvita|cadbury bournvita, Lijjat Papad|lijjat, Nataraj, Camlin, Cinthol, Liril, Moov, Iodex,
       Hamdard|rooh afza, Bikaji, Paper Boat, Chumbak, Onida, Videocon, BPL, Bajaj Chetak|chetak, Kinetic, Dalda`),
-    gems: ["Boroline", "Onida", "Gold Spot"],
+    gems: ["Fevicol", "Nataraj", "Frooti"],
   },
   {
     id: "festival",
@@ -618,7 +618,7 @@ export const CATEGORIES: Category[] = [
       Gurpurab|guru nanak jayanti, Bihu, Ugadi, Gudi Padwa, Eid al-Adha|bakrid|bakri eid, Muharram, Maha Shivratri|shivratri, Ram Navami, Hanuman Jayanti,
       Mahavir Jayanti, Buddha Purnima, Easter, Teej, Vishu, Dhanteras, Kumbh Mela|kumbh, Rath Yatra, Hornbill Festival, Hemis Festival, Losar,
       Puthandu, Thrissur Pooram, Hareli, Nuakhai, Wangala, Bathukamma, Bonalu, Karam, Sarhul, Sekrenyi, Chapchar Kut, Kambala, Attukal Pongal`),
-    gems: ["Nuakhai", "Wangala", "Chapchar Kut"],
+    gems: ["Dhanteras", "Kumbh Mela", "Rath Yatra"],
   },
   {
     id: "indiandish",
@@ -631,7 +631,7 @@ export const CATEGORIES: Category[] = [
       Goan fish curry, Xacuti, Sorpotel, Avial, Kootu, Chettinad chicken, Pesarattu, Gongura mutton, Thukpa,
       Eromba, Smoked pork with bamboo shoot|pork bamboo shoot, Dal pitha, Saoji chicken, Kolhapuri mutton, Patra|patrode|alu vadi, Khandvi, Sev tamatar,
       Chak hao kheer, Jadoh, Bamboo chicken|bongu chicken, Kanji vada, Rista, Gushtaba, Yakhni, Dalma`),
-    gems: ["Eromba", "Jadoh", "Gushtaba"],
+    gems: ["Litti chokha", "Dal baati churma", "Thukpa"],
   },
   {
     id: "river",
@@ -640,7 +640,7 @@ export const CATEGORIES: Category[] = [
       Saraswati, Chambal, Beas, Ravi, Chenab, Jhelum, Son, Gomti, Ghaghara|ghaghra, Kosi, Gandak, Teesta, Damodar, Tungabhadra, Periyar,
       Sabarmati, Mahi, Hooghly, Betwa, Ken, Alaknanda, Bhagirathi, Mandakini, Pennar|penna, Vaigai, Bhima, Luni, Subarnarekha, Brahmani,
       Barak, Sharavathi, Netravati, Kabini, Pamba, Bharathapuzha|nila, Thamirabarani, Zuari, Mandovi, Dihing, Siang, Lohit, Zanskar, Shyok, Nubra, Umngot`),
-    gems: ["Umngot", "Thamirabarani", "Shyok"],
+    gems: ["Hooghly", "Alaknanda", "Mandovi"],
   },
   {
     id: "southstar",
@@ -653,7 +653,7 @@ export const CATEGORIES: Category[] = [
       Shruti Haasan, Pooja Hegde, Kajal Aggarwal, Silambarasan|simbu|str, Raghava Lawrence, Prakash Raj, Nassar, Brahmanandam, Vadivelu, Santhanam, Yogi Babu,
       N. T. Rama Rao|sr ntr|senior ntr, MGR|m g ramachandran, Sivaji Ganesan, Dr. Rajkumar|rajkumar, Akkineni Nageswara Rao|anr, Prem Nazir, Sathyan, Savitri, Soundarya, Kalpana,
       Shobana, Urvashi, Manju Warrier, Parvathy Thiruvothu|parvathy, Indrans, Jagathy Sreekumar, Sreenivasan, Nedumudi Venu, Bharath Gopi, Ananth Nag, Sripriya`),
-    gems: ["Prem Nazir", "Jagathy Sreekumar", "Nedumudi Venu"],
+    gems: ["Brahmanandam", "Vadivelu", "Prakash Raj"],
   },
   {
     id: "statecapital",
@@ -661,6 +661,6 @@ export const CATEGORIES: Category[] = [
     answers: L(`Mumbai, Kolkata, Chennai, Bengaluru|bangalore, Hyderabad, Lucknow, Jaipur, Bhopal, Patna, Chandigarh, Thiruvananthapuram|trivandrum, Gandhinagar,
       Dehradun, Shimla, Ranchi, Raipur, Bhubaneswar, Panaji|panjim, Dispur, Guwahati, Shillong, Gangtok, Imphal, Kohima, Aizawl, Agartala, Itanagar,
       Amaravati, Srinagar, Jammu, Leh, New Delhi|delhi, Puducherry|pondicherry, Port Blair|sri vijaya puram, Dharamshala, Daman, Kavaratti, Gairsain`),
-    gems: ["Kavaratti", "Gairsain"],
+    gems: ["Gangtok", "Shillong", "Port Blair"],
   },
 ];

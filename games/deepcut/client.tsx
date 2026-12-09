@@ -6,7 +6,7 @@ import type { Player } from "@/shared/types";
 import { Note, PlayerChip, TimerBar, useSecondsLeft } from "@/components/game-ui";
 import { Confetti } from "@/components/Confetti";
 import { feedback, sfx } from "@/lib/feedback";
-import { MAX_ANSWER, POINTS, TIER_LABEL, type DeepCutAction, type DeepCutView, type LivePick, type Pick as AnswerPick, type Tier } from "./shared";
+import { MAX_ANSWER, POINTS, TIER_LABEL, type Try, type DeepCutAction, type DeepCutView, type LivePick, type Pick as AnswerPick, type Tier } from "./shared";
 
 type Props = GameClientProps<DeepCutView, DeepCutAction>;
 
@@ -186,7 +186,13 @@ const FLUSH_BEFORE_MS = 900;
 function AnswerCheck({ view, text }: { view: DeepCutView; text: string }) {
   const synced = text.trim() !== "" && text.trim() === (view.mine ?? "").trim();
   if (!synced || view.check === null)
-    return <p className="text-center text-xs text-muted">Skip the obvious one. Everyone else thought of it too. Typos are fine.</p>;
+    return (
+      <p className="text-center text-xs text-muted">
+        {view.maxTries > 1
+          ? `Up to ${view.maxTries} answers. Your rarest one on the list is the one that scores. Typos are fine.`
+          : "Skip the obvious one. Everyone else thought of it too. Typos are fine."}
+      </p>
+    );
   if (view.check)
     return (
       <p className="dc-in text-center text-sm font-semibold" style={{ color: CYAN }} aria-live="polite">
@@ -197,6 +203,38 @@ function AnswerCheck({ view, text }: { view: DeepCutView; text: string }) {
     <p className="dc-in text-center text-sm font-semibold text-amber-300" aria-live="polite">
       {view.voting ? "Not on our list. Check the spelling, or the room can still allow it." : "Not on our list, so it won't score. Try another?"}
     </p>
+  );
+}
+
+/** The viewer's banked tries, each marked on / not on the list. */
+function TryList({ tries, onRemove }: { tries: Try[]; onRemove?: (i: number) => void }) {
+  if (!tries.length) return null;
+  return (
+    <ul className="flex flex-wrap justify-center gap-1.5" aria-label="Your answers">
+      {tries.map((t, i) => (
+        <li
+          key={`${i}-${t.text}`}
+          className="dc-in flex items-center gap-1.5 rounded-full border py-1 pl-3 pr-1.5 text-sm font-bold"
+          style={t.check ? { borderColor: `${CYAN}80`, background: `${CYAN}14` } : { borderColor: "rgb(252 211 77 / .5)", background: "rgb(252 211 77 / .08)" }}
+        >
+          <span aria-hidden style={{ color: t.check ? CYAN : "rgb(252 211 77)" }}>{t.check ? "✓" : "?"}</span>
+          <span className="max-w-[14ch] truncate">{t.check || t.text}</span>
+          {!t.check && <span className="sr-only">(not on our list)</span>}
+          {onRemove ? (
+            <button
+              type="button"
+              className="grid size-6 place-items-center rounded-full text-muted hover:bg-white/10 hover:text-white"
+              aria-label={`Remove ${t.text}`}
+              onClick={() => onRemove(i)}
+            >
+              ×
+            </button>
+          ) : (
+            <span className="w-1" />
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -242,14 +280,39 @@ function AnswerPhase({ view, byId, act, serverNow, isPlayer }: PhaseProps) {
     timer.current = setTimeout(send, DEBOUNCE_MS);
   };
 
-  const lockIn = () => {
-    const t = text.trim();
-    if (!t || locked) return;
+  const tries = view.tries ?? [];
+  const multi = view.maxTries > 1;
+
+  const clearInput = () => {
     clearTimeout(timer.current);
     timer.current = undefined;
-    sent.current = t;
-    act({ type: "lock", text: t });
+    setText("");
+    latest.current = "";
+    sent.current = "";
+  };
+
+  const lockIn = () => {
+    const t = text.trim();
+    if (locked || (!t && !tries.length)) return;
+    if (multi) clearInput();
+    else {
+      clearTimeout(timer.current);
+      timer.current = undefined;
+      sent.current = t;
+    }
+    act(t ? { type: "lock", text: t } : { type: "lock" });
     feedback("pop");
+  };
+
+  /** Enter / the main button: bank another try (3-try mode) or lock the only one. */
+  const submit = () => {
+    const t = text.trim();
+    if (!multi) return lockIn();
+    if (!t || locked) return;
+    clearInput();
+    act({ type: "add", text: t });
+    feedback("pop");
+    queueMicrotask(() => inputRef.current?.focus());
   };
 
   const unlock = () => {
@@ -263,37 +326,45 @@ function AnswerPhase({ view, byId, act, serverNow, isPlayer }: PhaseProps) {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
       <Hud view={view} serverNow={serverNow} />
-      <CategoryCard prompt={view.prompt ?? ""} sub={`Round ${view.round} · name one`} />
+      <CategoryCard prompt={view.prompt ?? ""} sub={`Round ${view.round} · ${multi ? `name up to ${view.maxTries}` : "name one"}`} />
 
       {playing ? (
         locked ? (
-          <div className="card dc-in flex items-center gap-3 p-3 @md:p-4" style={{ borderColor: `${CYAN}80` }} aria-live="polite">
-            <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full text-lg font-black" style={{ background: CYAN, color: INK }}>
-              ✓
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="label">Locked</div>
-              <div className="dc-answer truncate text-xl">{view.check || view.mine || text}</div>
+          <div className="card dc-in flex flex-col gap-3 p-3 @md:p-4" style={{ borderColor: `${CYAN}80` }} aria-live="polite">
+            <div className="flex items-center gap-3">
+              <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full text-lg font-black" style={{ background: CYAN, color: INK }}>
+                ✓
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="label">Locked</div>
+                {multi ? (
+                  <div className="text-sm text-muted">Your rarest answer on the list scores.</div>
+                ) : (
+                  <div className="dc-answer truncate text-xl">{tries[0]?.check || tries[0]?.text || view.mine || text}</div>
+                )}
+              </div>
+              <button type="button" className="btn shrink-0 px-4" onClick={unlock}>
+                Edit
+              </button>
             </div>
-            <button type="button" className="btn shrink-0 px-4" onClick={unlock}>
-              Edit
-            </button>
+            {multi && <TryList tries={tries} />}
           </div>
         ) : (
           <form
             className="flex flex-col gap-2"
             onSubmit={(e) => {
               e.preventDefault();
-              lockIn();
+              submit();
             }}
           >
+            {multi && <TryList tries={tries} onRemove={(i) => act({ type: "remove", i })} />}
             <div className="flex gap-2">
               <input
                 ref={inputRef}
                 className="input min-w-0 flex-1 text-lg font-semibold"
                 value={text}
                 maxLength={MAX_ANSWER}
-                placeholder="Your answer…"
+                placeholder={multi && tries.length ? `Answer ${tries.length + 1} of ${view.maxTries}…` : "Your answer…"}
                 aria-label={`Your answer: ${view.prompt ?? ""}`}
                 autoComplete="off"
                 autoCorrect="off"
@@ -304,10 +375,15 @@ function AnswerPhase({ view, byId, act, serverNow, isPlayer }: PhaseProps) {
                 onBlur={send}
               />
               <button type="submit" className="btn btn-primary shrink-0 px-4 @md:px-6" disabled={!text.trim()}>
-                Lock in
+                {multi ? (tries.length + 1 >= view.maxTries ? "Add & lock" : "Add") : "Lock in"}
               </button>
             </div>
             <AnswerCheck view={view} text={text} />
+            {multi && tries.length > 0 && !(text.trim() && tries.length + 1 >= view.maxTries) && (
+              <button type="button" className="btn mx-auto px-5" onClick={lockIn}>
+                {text.trim() ? "Add this & lock in" : `Lock in ${tries.length === 1 ? "my answer" : `these ${tries.length}`}`}
+              </button>
+            )}
           </form>
         )
       ) : (
@@ -449,6 +525,7 @@ function PickCard({ i, player, pick, me, onAllow }: { i: number; player: Player;
       <div className="min-w-0">
         <div className={`dc-answer text-xl @md:text-2xl ${pick.tier === "blank" ? "text-muted italic" : ""}`}>{pick.text || "No answer"}</div>
         {showCanon && <div className="text-xs font-semibold text-muted">counted as {pick.canon}</div>}
+        {!!pick.alts?.length && <div className="truncate text-xs text-muted">also said {pick.alts.join(" · ")}</div>}
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
         {pick.tier !== "blank" && <TierBadge tier={pick.tier} />}

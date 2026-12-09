@@ -137,7 +137,7 @@ test("tiers: first 20% common, next 30% solid, rest rare, gems are Deep Cuts", (
   assert(tierOf(c, 0) === "common" && tierOf(c, commonEnd - 1) === "common");
   assert(tierOf(c, commonEnd) === "solid" && tierOf(c, solidEnd - 1) === "solid");
   assert(tierOf(c, solidEnd) === "rare");
-  assert(tierOf(c, matchAnswer(c, "durian")) === "gem");
+  assert(tierOf(c, matchAnswer(c, "jackfruit")) === "gem");
   assert(tierOf(c, -1) === "unknown");
 });
 
@@ -152,7 +152,7 @@ test("scoring: tier points, shared answers score 1 each", () => {
   act(g, "p0", { type: "lock", text: "apple" });
   act(g, "p1", { type: "lock", text: "Apples" });
   act(g, "p2", { type: "lock", text: entry(c, commonEnd) });
-  act(g, "p3", { type: "lock", text: "durian" });
+  act(g, "p3", { type: "lock", text: "jackfruit" });
   assert(phase(g) === "reveal", "all locked -> reveal early");
   const v = view(g, "p0");
   const [a, b, solid, gem] = v.reveal!.picks;
@@ -160,7 +160,7 @@ test("scoring: tier points, shared answers score 1 each", () => {
   assert(solid.tier === "solid" && solid.points === POINTS.solid, "solid");
   assert(gem.tier === "gem" && gem.points === POINTS.gem, "gem");
   assert(v.reveal!.common.length === 3 && v.reveal!.common[0] === "Apple");
-  assert(v.reveal!.gems.includes("Durian"));
+  assert(v.reveal!.gems.includes("Jackfruit"));
   assert(v.reveal!.could.length === 3, "three could-have-saids");
   for (const name of v.reveal!.could) assert(matchAnswer(c, name) >= solidEnd && !c.gems.includes(name), `${name} is rare, not a gem`);
   g.t.advance(REVEAL_MS);
@@ -232,8 +232,8 @@ test("solo: no voting, unknown = 0, game ends with a score", () => {
   assert(view(g, "p0").history!.length === 5);
 });
 
-test("lock, edit, drafts and early end", () => {
-  const g = start(2);
+test("lock, edit, drafts and early end (1 try)", () => {
+  const g = start(2, { settings: { tries: 1 } });
   assert(act(g, "p0", { type: "lock", text: "apple" }) === false, "no answers during the countdown");
   begin(g);
   useCat(g, "fruit");
@@ -337,7 +337,44 @@ test("bad actions are ignored", () => {
     assert(act(g, "p0", a) === false, `rejected ${JSON.stringify(a)}`);
   assert(act(g, "stranger", { type: "lock", text: "apple" }) === false, "non-participant");
   act(g, "p0", { type: "lock", text: "a".repeat(60) });
-  assert(g.s.answers[0].length === 40, "capped at 40");
+  assert(g.s.tries[0][0].length === 40, "capped at 40");
+});
+
+test("3 tries: add, remove, auto-lock at 3, rarest one scores", () => {
+  const g = start(2);
+  begin(g);
+  useCat(g, "fruit");
+  const c = cat("fruit");
+  assert(view(g, "p0").maxTries === 3, "3 tries by default");
+  assert(act(g, "p0", { type: "add", text: "apple" }) && act(g, "p0", { type: "add", text: "  durian " }), "add two");
+  assert(act(g, "p0", { type: "add", text: "Apples" }) === false, "same answer twice");
+  const tries = view(g, "p0").tries!;
+  assert(tries.length === 2 && tries[0].check === "Apple" && tries[1].check === "Durian", "each try is spell-checked");
+  assert(view(g, "p1").tries!.length === 0 && view(g, "spec").tries === null, "tries are private");
+  assert(act(g, "p0", { type: "remove", i: 0 }) && view(g, "p0").tries!.length === 1, "remove");
+  act(g, "p0", { type: "add", text: "banana" });
+  assert(!view(g, "p0").locked[0], "2 tries: still open");
+  act(g, "p0", { type: "add", text: "zzqx fruit" });
+  assert(view(g, "p0").locked[0], "3rd try locks in");
+  assert(act(g, "p0", { type: "add", text: "kiwi" }) === false, "no 4th");
+  act(g, "p1", { type: "draft", text: "mango" });
+  act(g, "p1", { type: "lock" });
+  assert(phase(g) === "reveal");
+  const picks = view(g, "spec").reveal!.picks;
+  const durian = tierOf(c, matchAnswer(c, "durian"));
+  assert(picks[0].canon === "Durian" && picks[0].points === POINTS[durian === "gem" ? "gem" : durian === "rare" ? "rare" : durian === "solid" ? "solid" : "common"], "rarest try scores");
+  assert(picks[0].alts!.join() === "banana,zzqx fruit", "other tries shown");
+  assert(picks[1].canon === "Mango", "a lone draft counts on lock");
+});
+
+test("easy mix leaves the hard categories out; Everything brings them back", () => {
+  for (let seed = 1; seed < 40; seed++) {
+    const g = start(1, { seed, settings: { rounds: 10 } });
+    for (const id of g.s.plan) assert(!["element", "greekgod", "painter", "eurocapital", "usstate"].includes(id), `easy mix picked ${id}`);
+  }
+  let hard = false;
+  for (let seed = 1; seed < 40 && !hard; seed++) hard = start(1, { seed, settings: { rounds: 10, mix: "all" } }).s.plan.some((id) => ["element", "greekgod", "painter"].includes(id));
+  assert(hard, "Everything includes hard ones");
 });
 
 console.log(`${process.exitCode ? "✗" : "✓"} deepcut: ${passed} tests passed`);

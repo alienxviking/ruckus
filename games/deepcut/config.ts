@@ -25,6 +25,28 @@ export const config: GameConfig = {
       ],
       default: 30,
     },
+    {
+      kind: "choice",
+      key: "tries",
+      label: "Answers each",
+      options: [
+        { value: 3, label: "3 tries" },
+        { value: 1, label: "Just 1" },
+      ],
+      default: 3,
+      hint: "With 3 tries, your rarest answer on the list is the one that scores.",
+    },
+    {
+      kind: "choice",
+      key: "mix",
+      label: "Categories",
+      options: [
+        { value: "easy", label: "Easy mix" },
+        { value: "all", label: "Everything" },
+      ],
+      default: "easy",
+      hint: "Everything adds the hard ones: Greek gods, elements, painters, capitals…",
+    },
   ],
   bots: true,
 };

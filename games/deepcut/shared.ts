@@ -12,7 +12,13 @@ export const AWAY_MS = 30_000;
 export const MAX_ANSWER = 40;
 export const MEMORY_CAP = 40;
 
-export const POINTS = { common: 1, solid: 3, rare: 6, gem: 10, shared: 1, allowed: 3 } as const;
+/** Categories only in the "Everything" mix: too niche for a casual round. */
+export const HARD_CATEGORIES: readonly string[] = [
+  "eurocapital", "proglang", "usstate", "dinosaur", "greekgod", "currency", "gem",
+  "element", "painter", "statecapital", "africa", "tree", "bread", "cheese", "southstar",
+];
+
+export const POINTS ={ common: 1, solid: 3, rare: 6, gem: 10, shared: 1, allowed: 3 } as const;
 
 export type Tier = "common" | "solid" | "rare" | "gem" | "unknown" | "blank";
 export type Phase = "ready" | "answer" | "reveal" | "final";
@@ -40,6 +46,15 @@ export interface Pick {
   /** Allow votes so far / needed (unknown answers in rooms with 2+ humans). */
   votes: number;
   need: number;
+  /** The player's other tries this round (not scored). */
+  alts?: string[];
+}
+
+/** One banked try as its author sees it while answering. */
+export interface Try {
+  text: string;
+  /** How the list spells it, "" when it isn't on the list. */
+  check: string;
 }
 
 /** A pick as one viewer sees it during the reveal. */
@@ -88,6 +103,10 @@ export interface DeepCutView {
   mine: string | null;
   /** Answering: how the list spells the viewer's answer, "" when it isn't on the list, null when blank. */
   check: string | null;
+  /** Answering: the viewer's banked tries (null for spectators). */
+  tries: Try[] | null;
+  /** Answers each player may bank per round (1 or 3). */
+  maxTries: number;
   scores: number[];
   deepCuts: number[];
   reveal: RevealInfo | null;
@@ -100,6 +119,8 @@ export interface DeepCutView {
 export type DeepCutAction =
   | { type: "draft"; text: string }
   | { type: "lock"; text?: string }
+  | { type: "add"; text: string }
+  | { type: "remove"; i: number }
   | { type: "unlock" }
   | { type: "allow"; player: string }
   | { type: "next" };
