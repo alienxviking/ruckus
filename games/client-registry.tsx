@@ -60,6 +60,7 @@ const LOADERS: Record<string, () => Promise<{ default: AnyGameClient }>> = {
   deepcut: () => import("./deepcut/client"),
   linkup: () => import("./linkup/client"),
   miniludo: () => import("./miniludo/client"),
+  casefiles: () => import("./casefiles/client"),
   stack: () => import("./stack/client"),
   pairs: () => import("./pairs/client"),
   codeword: () => import("./codeword/client"),

@@ -37,6 +37,7 @@ import ladder from "./ladder/server";
 import deepcut from "./deepcut/server";
 import linkup from "./linkup/server";
 import miniludo from "./miniludo/server";
+import casefiles from "./casefiles/server";
 import stack from "./stack/server";
 import pairs from "./pairs/server";
 import codeword from "./codeword/server";
@@ -82,6 +83,7 @@ export const GAME_DEFS: Record<string, GameDef> = {
   deepcut,
   linkup,
   miniludo,
+  casefiles,
   stack,
   pairs,
   codeword,

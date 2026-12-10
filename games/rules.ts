@@ -42,6 +42,7 @@ export const RULES: Record<string, Loader> = {
   deepcut: () => import("./deepcut/rules"),
   linkup: () => import("./linkup/rules"),
   miniludo: () => import("./miniludo/rules"),
+  casefiles: () => import("./casefiles/rules"),
   stack: () => import("./stack/rules"),
   pairs: () => import("./pairs/rules"),
   codeword: () => import("./codeword/rules"),
