@@ -93,7 +93,8 @@ interface ActiveGame {
  * so a connection only counts as that player once it proves it holds the
  * player's secret key in "hello". Unverified sockets get nothing and can do nothing.
  */
-type ConnState = { verified: true };
+/** tv: a shared big screen (TV mode) that watches the room without a seat. */
+type ConnState = { verified: true; tv?: true };
 type Conn = Connection<ConnState>;
 
 /**
@@ -459,6 +460,10 @@ export class RuckusRoom extends Server<Env> {
       if (this.sockets.size === 0 && this.emptySince === null) this.emptySince = Date.now();
       return;
     }
+    if (conn.state.tv) {
+      this.broadcastRoom(conn.id);
+      return;
+    }
     const left = (this.sockets.get(pid(conn)) ?? 1) - 1;
     if (left > 0) {
       this.sockets.set(pid(conn), left);
@@ -515,6 +520,7 @@ export class RuckusRoom extends Server<Env> {
       if (typeof msg.c === "number" && Number.isFinite(msg.c)) this.sendTo(sender, { t: "pong", c: msg.c, now: Date.now() });
       return;
     }
+    if (sender.state.tv) return; // a TV screen only watches
 
     const player = this.players.get(pid(sender));
     if (!player) return;
@@ -555,7 +561,26 @@ export class RuckusRoom extends Server<Env> {
 
   // ---------- handlers ----------
 
+  /**
+   * TV mode: a laptop or TV joins as a big shared screen. It takes no seat, isn't a player and
+   * doesn't keep an empty room awake; it sees what spectators see (no secrets).
+   */
+  handleTvHello(conn: Conn) {
+    if (!this.created && this.players.size === 0) {
+      return this.reject(conn, `There's no room with the code ${this.name.toUpperCase()}.`);
+    }
+    if (conn.state?.verified && !conn.state.tv) return; // a player socket can't turn into a TV
+    const first = !conn.state?.verified;
+    if (first) conn.setState({ verified: true, tv: true });
+    this.ensureHousekeeping();
+    if (first) this.broadcastRoom();
+    this.sendTo(conn, { t: "room", room: this.roomView(true), now: Date.now() });
+    if (this.game) conn.send(gamePayload(JSON.stringify(this.viewFor(this.game, pid(conn)) ?? null), Date.now()));
+  }
+
   handleHello(conn: Conn, msg: Extract<ClientMsg, { t: "hello" }>) {
+    if (msg.tv === true) return this.handleTvHello(conn);
+    if (conn.state?.tv) return;
     const key = typeof msg.key === "string" && msg.key.length >= 16 && msg.key.length <= 64 ? msg.key : null;
     if (!key) return this.reject(conn, "Please refresh the page to join.");
     const known = this.keys.get(pid(conn));
@@ -1031,8 +1056,8 @@ export class RuckusRoom extends Server<Env> {
   }
 
   /** Room state for everyone (without the chat history, which travels as "chat" deltas). */
-  broadcastRoom() {
-    const payload = JSON.stringify({ t: "room", room: this.roomView(false), now: Date.now() } satisfies ServerMsg);
+  broadcastRoom(closing?: string) {
+    const payload = JSON.stringify({ t: "room", room: this.roomView(false, closing), now: Date.now() } satisfies ServerMsg);
     for (const conn of this.verifiedConnections()) conn.send(payload);
     this.scheduleSave();
     this.scheduleGameSave();
@@ -1044,8 +1069,16 @@ export class RuckusRoom extends Server<Env> {
     }
   }
 
-  roomView(withChat: boolean): RoomWire {
+  /** TV screens watching right now (minus one that is closing). */
+  screenCount(closing?: string): number {
+    let n = 0;
+    for (const conn of this.verifiedConnections()) if (conn.state?.tv && conn.id !== closing) n++;
+    return n;
+  }
+
+  roomView(withChat: boolean, closing?: string): RoomWire {
     return {
+      screens: this.screenCount(closing),
       code: this.name,
       hostId: this.hostId,
       players: [...this.players.values()],

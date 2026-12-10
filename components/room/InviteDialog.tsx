@@ -10,29 +10,9 @@ import {
   DialogPortal,
   DialogTitle,
 } from "@animate-ui/react/primitives/radix-ui/dialog";
-import { Check, Copy, X } from "lucide-react";
-import { useMemo, useState } from "react";
-import { encode } from "uqr";
-
-/** The QR as one SVG path (one square per dark module), so it stays crisp at any size. */
-function QrSvg({ text }: { text: string }) {
-  const { path, size } = useMemo(() => {
-    const qr = encode(text, { ecc: "M", border: 2 });
-    let d = "";
-    qr.data.forEach((row, y) =>
-      row.forEach((on, x) => {
-        if (on) d += `M${x} ${y}h1v1h-1z`;
-      }),
-    );
-    return { path: d, size: qr.size };
-  }, [text]);
-  return (
-    <svg viewBox={`0 0 ${size} ${size}`} className="block size-full" shapeRendering="crispEdges" role="img" aria-label="QR code for the room link">
-      <rect width={size} height={size} fill="#fff" />
-      <path d={path} fill="#0b0a12" />
-    </svg>
-  );
-}
+import { Check, Copy, Tv, X } from "lucide-react";
+import { useState } from "react";
+import { QrSvg } from "../QrSvg";
 
 export default function InviteDialog({
   open,
@@ -44,6 +24,7 @@ export default function InviteDialog({
   code: string;
 }) {
   const url = typeof window === "undefined" ? "" : `${window.location.origin}/r/${code}`;
+  const tvUrl = typeof window === "undefined" ? "" : `${window.location.host}/tv/${code}`;
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -91,6 +72,20 @@ export default function InviteDialog({
             )}
             <span className="truncate font-mono text-xs">{copied ? "Copied!" : url.replace(/^https?:\/\//, "")}</span>
           </button>
+          <a
+            className="mt-3 flex items-center gap-3 rounded-xl border border-line px-3 py-2.5 text-left text-sm transition-colors hover:border-brand-2/60 hover:bg-white/5"
+            href={`/tv/${code}`}
+            target="_blank"
+            rel="noopener"
+          >
+            <Tv aria-hidden className="size-5 shrink-0 text-brand-2" strokeWidth={2} />
+            <span className="min-w-0">
+              <b className="block">Got a laptop or TV?</b>
+              <span className="text-muted">
+                Open <span className="font-mono text-text">{tvUrl}</span> on it for a big shared screen.
+              </span>
+            </span>
+          </a>
         </DialogContent>
       </DialogPortal>
     </DialogRoot>

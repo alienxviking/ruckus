@@ -20,9 +20,9 @@ function localNow(): number {
   return Date.now();
 }
 
-function hello(identity: Identity): string {
+function hello(identity: Identity, tv?: boolean): string {
   const { name, color, avatar, key } = identity;
-  return JSON.stringify({ t: "hello", name, color, avatar, key } satisfies ClientMsg);
+  return JSON.stringify({ t: "hello", name, color, avatar, key, ...(tv ? { tv: true } : {}) } satisfies ClientMsg);
 }
 
 /** A tiny external store for the measured round trip, so ping updates re-render only the indicator. */
@@ -80,7 +80,8 @@ function createClock() {
   };
 }
 
-export function useRoom(code: string, identity: Identity) {
+/** `tv`: join as a TV-mode screen (watches the room, takes no seat). */
+export function useRoom(code: string, identity: Identity, tv = false) {
   const [roomWire, setRoomWire] = useState<RoomWire | null>(null);
   const [chat, setChat] = useState<ChatMsg[]>([]);
   const [view, setView] = useState<unknown>(null);
@@ -113,7 +114,7 @@ export function useRoom(code: string, identity: Identity) {
     connectionTimeout: 4_000,
     onOpen() {
       setStatus("open");
-      socket.send(hello(identityRef.current));
+      socket.send(hello(identityRef.current, tv));
       // Measure the round trip a few times straight away, then keep it fresh.
       stopPings();
       clock.reset();
@@ -210,8 +211,8 @@ export function useRoom(code: string, identity: Identity) {
   // Re-introduce ourselves when the player edits their name/look mid-session.
   useEffect(() => {
     identityRef.current = identity;
-    if (socket.readyState === WebSocket.OPEN) socket.send(hello(identity));
-  }, [identity, socket]);
+    if (socket.readyState === WebSocket.OPEN) socket.send(hello(identity, tv));
+  }, [identity, socket, tv]);
 
   const room = useMemo<RoomView | null>(() => (roomWire ? { ...roomWire, chat } : null), [roomWire, chat]);
   const act = useCallback((a: unknown) => send({ t: "act", a }), [send]);

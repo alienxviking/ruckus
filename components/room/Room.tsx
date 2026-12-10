@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquare, X } from "lucide-react";
+import { MessageSquare, Tv, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -124,6 +124,15 @@ export function Room({
         </span>
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <ConnDot status={r.status} ping={r.ping} />
+          {!!room?.screens && (
+            <span
+              className="animate-pop flex items-center gap-1 rounded-full border border-brand-2/40 px-2 py-1 text-xs font-bold text-brand-2"
+              title="This room is showing on a TV (TV mode)"
+            >
+              <Tv aria-hidden className="size-3.5" strokeWidth={2.4} />
+              <span className="hidden sm:inline">On TV</span>
+            </span>
+          )}
           <InviteButton code={code} gameId={room?.gameId} name={identity.name} />
           <SoundToggle />
           <button

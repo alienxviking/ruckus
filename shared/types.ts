@@ -74,6 +74,8 @@ export interface RoomView {
   wishes: Record<string, Wish>;
   /** Game Night: a tournament of several games with season points (null when not running). */
   night: NightView | null;
+  /** TV-mode screens watching the room. */
+  screens?: number;
 }
 
 /** Game Night as everyone sees it. */
@@ -119,7 +121,7 @@ export const REACTIONS = ["😂", "🔥", "😱", "👏", "💀", "❤️"] as c
 
 export type ClientMsg =
   /** `key` is a per-browser secret proving this socket really is player `id`. */
-  | { t: "hello"; name: string; color: string; avatar: string; key: string }
+  | { t: "hello"; name: string; color: string; avatar: string; key: string; tv?: boolean }
   | { t: "chat"; text: string }
   | { t: "pick"; gameId: string }
   /** Start the picked game, or `gameId` (the host skipping quick play's countdown), or

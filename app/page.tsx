@@ -91,6 +91,19 @@ export default function Home() {
                 </span>
               </Link>
               <DailySticker />
+              <Link
+                href="/tv"
+                className="stk lift slap hidden items-center gap-3 px-4 py-3 md:flex"
+                style={{ "--stk-bg": "var(--color-pink)", "--stk-fg": "#fff", "--tilt": "1.5deg", "--lift-tilt": "2.5deg", animationDelay: "420ms" } as React.CSSProperties}
+              >
+                <span aria-hidden className="text-3xl leading-none">
+                  📺
+                </span>
+                <span>
+                  <span className="block font-hero text-lg leading-tight font-extrabold">TV mode</span>
+                  <span className="block text-sm font-semibold opacity-85">Big screen, phones as controllers</span>
+                </span>
+              </Link>
             </div>
           </div>
 

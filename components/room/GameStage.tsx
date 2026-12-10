@@ -354,7 +354,7 @@ function SpectatorNote({ full, max }: { full: boolean; max?: number }) {
   );
 }
 
-class GameErrorBoundary extends Component<{ children: ReactNode; game: string }, { error: Error | null }> {
+export class GameErrorBoundary extends Component<{ children: ReactNode; game: string }, { error: Error | null }> {
   state = { error: null as Error | null };
   static getDerivedStateFromError(error: Error) {
     return { error };
