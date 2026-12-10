@@ -19,6 +19,7 @@ import { meta as deepcutMeta } from "./deepcut/meta";
 import { meta as linkupMeta } from "./linkup/meta";
 import { meta as miniludoMeta } from "./miniludo/meta";
 import { meta as casefilesMeta } from "./casefiles/meta";
+import { meta as lockedroomMeta } from "./lockedroom/meta";
 
 export type GameCategory = "party" | "board" | "arena" | "brain";
 
@@ -492,6 +493,7 @@ export const CATALOG: GameMeta[] = [
   linkupMeta,
   miniludoMeta,
   casefilesMeta,
+  lockedroomMeta,
 ];
 
 export const CATALOG_BY_ID: Record<string, GameMeta> = Object.fromEntries(

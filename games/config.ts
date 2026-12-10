@@ -39,6 +39,7 @@ import { config as deepcut } from "./deepcut/config";
 import { config as linkup } from "./linkup/config";
 import { config as miniludo } from "./miniludo/config";
 import { config as casefiles } from "./casefiles/config";
+import { config as lockedroom } from "./lockedroom/config";
 import { config as stack } from "./stack/config";
 import { config as pairs } from "./pairs/config";
 import { config as codeword } from "./codeword/config";
@@ -85,6 +86,7 @@ export const GAME_CONFIG: Record<string, GameConfig> = {
   linkup,
   miniludo,
   casefiles,
+  lockedroom,
   stack,
   pairs,
   codeword,

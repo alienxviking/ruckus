@@ -61,6 +61,7 @@ const LOADERS: Record<string, () => Promise<{ default: AnyGameClient }>> = {
   linkup: () => import("./linkup/client"),
   miniludo: () => import("./miniludo/client"),
   casefiles: () => import("./casefiles/client"),
+  lockedroom: () => import("./lockedroom/client"),
   stack: () => import("./stack/client"),
   pairs: () => import("./pairs/client"),
   codeword: () => import("./codeword/client"),
