@@ -323,6 +323,79 @@ toy train, roll number, roll call, smart phone, smart watch, smart card, machine
 report card, dress code, full stop, full moon, full time, full form, part time, long jump, long drive, long distance
 drawing room, drawing board, living room, waiting room, waiting list, sleeping bag, boarding pass, boarding school, parking lot
 driving licence, driving test, shooting star, walking stick, cooking oil, cooking gas, gas cylinder, gas stove
+account number, account holder, age group, age limit, age gap, app store, balance sheet, beat box, bee hive, bee sting
+bell boy, bell pepper, bell tower, belt buckle, bin bag, block buster, block chain, block party, bomb shell, bomb squad, bomb blast
+bone marrow, bone china, bone dry, bottom line, bow tie, brake light, brake pedal, brake fluid, brother hood, brush stroke
+bug fix, bug report, bug spray, building block, building site, burger bun, burn out, call centre, call back, call log, call sign
+cane sugar, care taker, care package, care home, carpet area, cart wheel, chart paper, chart buster, chat room, chat box, chat show, chat bot
+child hood, child care, child labour, child star, chilli paneer, chilli chicken, chilli powder, chilli flakes, chip set, cloth bag
+coat hanger, coin toss, coin box, collar bone, colour blind, colour code, colour scheme, colour pencil
+contact lens, contact number, contact list, counter attack, counter part, course work, course book, distance learning, distance education
+donor card, drain pipe, drill bit, drill machine, driver seat, drop box, drop down, end game, end point, end user, end result, end credits
+entry fee, entry pass, entry gate, entry level, exam hall, exam paper, exam centre, exam fever, exam season, exit gate, exit poll, exit door
+fall back, fall guy, father figure, father land, father hood, festival season, fight club, fight scene, fighter jet, fighter pilot
+file name, file size, file manager, flood light, flood gate, flood water, floor plan, floor mat, floor lamp, force field
+forest fire, forest ranger, fry pan, graph paper, guard rail, guard dog, guard room, hero worship
+hit list, hit man, hit song, hit wicket, holiday home, holiday season, holiday homework, hour hand, hour glass, jacket potato, jam session
+job offer, job interview, job market, juice box, language barrier, language lab, leader board, leader ship
+learning curve, lights out, line up, line judge, line manager, line drawing, load shedding, loan shark, loan amount
+lock down, lock screen, lock smith, log book, log in, log out, magic trick, magic show, magic wand, magic number, mall road
+marriage hall, marriage proposal, medal tally, media house, media coverage, mill stone, mine field, monitor lizard
+mug shot, nap time, noise pollution, off day, off side, off season, off line, opera house, order form, order number, over time
+pad lock, page number, pain killer, pain relief, party hall, party time, party mood, party animal, path finder
+pick up, pick pocket, pick axe, pie chart, pilot project, pilot episode, pit stop, place holder, plane ticket, plane crash, plant pot
+plug point, powder room, press release, press club, press card, print out, print shop, proof reading
+quality time, quality check, quality control, rate card, rate list, reaction time, record player, record label, record holder, record book
+rest house, rest room, rest day, rice cooker, rice bowl, rice field, rice plate, rickshaw puller, rickshaw ride, route map
+salad bowl, salad dressing, saw dust, saw mill, score board, score card, set back, set piece, sheep dog, sheet music, shelf life, shell fish
+shift key, shoot out, shore line, shower gel, shower head, shower cap, sick leave, sick bay, sick note, sight seeing, signal strength
+site map, site visit, skating rink, ski resort, ski lift, slam dunk, slam book, soup kitchen, soup bowl, soup spoon, spirit level
+split screen, split second, split ends, spoon feed, spray paint, spray bottle, stage fright, stage show, stage name, stage door
+stand up, stand point, stand by, stick figure, storage space, storage room, storm cloud, storm drain, storm water, stove top
+strike rate, strike force, style statement, tag line, tax payer, tax return, tax free, tax bracket, teacher training
+theatre group, theatre artist, tone deaf, tour guide, tour package, tour bus, trap door, type writer, union territory, union budget, union leader
+value addition, value pack, walk way, wave length, wax museum, wax paper, way out, well being, well wisher, whale shark
+wine glass, wine shop, witness box, witness stand, worm hole, writing desk, writing pad, writing skills, yard stick
+hot air, fresh air, open air, mid air, pine apple, custard apple, big apple, fire arm, cry baby, sun bath, bubble bath, steam bath, blood bath
+child birth, pitch black, jet black, bad blood, cold blood, fresh blood, bird brain, garlic bread, brown bread, white bread
+peanut butter, garlic butter, white butter, fat cat, wild cat, copy cat, tom cat, prison cell, fuel cell, solar cell, jail cell
+rain cloud, dark cloud, word cloud, tender coconut, common cold, ice cold, stone cold, junior college, medical college
+super computer, home cooking, extra credit, tax credit, gully cricket, street cricket, test cricket, box cricket, red cross
+rain dance, belly dance, folk dance, war dance, tap dance, break dance, street dance, pitch dark, brain dead, drop dead, fine dining
+drink driving, rash driving, gold dust, star dust, house dust, inner ear, planet earth, easter egg, boiled egg, golden egg, nest egg
+black eye, private eye, red eye, evil eye, naked eye, third eye, poker face, baby face, straight face, brave face, smiley face, clock face
+joint family, royal family, host family, nuclear family, wind farm, fish farm, solar farm, dairy farm, poultry farm
+fish finger, lady finger, butter finger, middle finger, index finger, ring finger, fly fishing, news flash, camera flash
+big foot, bare foot, flat foot, dragon fruit, star fruit, passion fruit, jack fruit, dry fruit, house full, hand full
+cover girl, flower girl, birthday girl, school girl, cow girl, own goal, field goal, life goal, end goal
+white gold, rose gold, black gold, solid gold, sea green, bottle green, ever green, body hair, horse hair
+sky high, knee high, junior high, nursing home, mobile home, second home, wild honey, boys hostel, girls hostel, youth hostel
+red hot, black ice, dry ice, thin ice, net income, extra income, passive income, private jet, water jet, jumbo jet
+open kitchen, cloud kitchen, victory lap, last lap, by law, family law, martial law, in law, guest lecture
+upper lip, lower lip, city living, life long, day long, year long, week long, true love, puppy love, first love, self love, tough love
+packed lunch, working lunch, free lunch, school lunch, water main, raw mango, good morning, early morning, sunday morning, monday morning
+electric motor, field mouse, computer mouse, church mouse, wireless mouse, big mouth, loud mouth, river mouth, dry mouth
+horror movie, action movie, home movie, bad news, good news, fake news, breaking news, local news, blood orange
+face paint, oil paint, wall paint, war paint, free parking, paid parking, valet parking, spare part, body part
+sick pay, back pay, equal pay, fountain pen, ball pen, gel pen, sketch pen, felt pen, pig pen, lead pencil, eyebrow pencil
+neck pillow, travel pillow, back pocket, hip pocket, air pocket, side pocket, soda pop, paper rocket
+acid rain, heavy rain, monsoon rain, blood red, cherry red, brick red, paint roller, high roller, steam roller, hair roller
+red rose, desert rose, wild rose, all round, year round, first round, final round
+road safety, fire safety, child safety, food safety, rock salt, sea salt, black salt, table salt, bath salt
+quick sand, white sand, beach sand, deep sea, open sea, red sea, dead sea, black sea, arabian sea, nano second
+sterling silver, quick silver, fresh snow, first snow, bath soap, liquid soap, hand soap, washing soap, anti social
+outer space, open space, parking space, head space, work space, breathing space, hot spring
+high street, main street, wall street, side street, food street, mid summer, morning sun, rising sun, setting sun, bitter sweet
+big toe, tip toe, little toe, heavy traffic, air traffic, road traffic, web traffic, sleep walking, power walking, brisk walking
+car washing, hand washing, bad weather, fair weather, cold weather, court wedding, white wedding, beach wedding
+fashion week, work week, last week, next week, steering wheel, big wheel, fifth wheel, spare wheel, ferris wheel
+snow white, off white, egg white, pearl white, sticky wicket, tail wind, head wind, trade wind, second wind, cross wind
+shop window, rear window, side window, french window, bay window, time window, car window, lemon yellow, mustard yellow, canary yellow
+masala chai, masala dosa, garam masala, tikka masala, chicken tikka, paneer tikka, butter naan, garlic naan
+paper dosa, pani puri, bhel puri, sev puri, vada pav, pav bhaji, dal makhani, dal rice, dal fry, chai break, chai time, chai wala
+filter coffee, aloo paratha, aloo tikki, gulab jamun
+leg spin, off spin, spin bowler, no ball, leg bye
+super over, last over, maiden over, run rate, run chase, master card, master chef
 `;
 
 /** Every phrase, "first second", in list order. */

@@ -315,4 +315,32 @@ assert(limitFor(4) === 135_000, "chain clock");
   assert(result(g)!.scores![id] === 2 * (7 + 30), `scored ${result(g)!.scores![id]}`);
 }
 
+
+{
+  // Back-to-back games in one room steer away from the last games' words.
+  const memory: Record<string, unknown> = {};
+  const seen: string[][] = [];
+  for (let k = 0; k < 4; k++) {
+    const t = makeTestCtx(2, 100 + k, {}, 0, memory);
+    const s: LinkState = game.setup(t.ctx);
+    seen.push(s.chains.flat());
+    assert(s.chains.every((c) => c.length === LENGTHS.normal), "memory never shortens a chain");
+  }
+  for (let k = 1; k < seen.length; k++) {
+    const repeats = seen[k].filter((w) => seen[k - 1].includes(w));
+    assert(repeats.length === 0, `game ${k + 1} repeats last game's words: ${repeats}`);
+  }
+  assert(Array.isArray(memory.recent) && (memory.recent as string[]).length <= 120, "memory capped");
+}
+
+{
+  // Every phrase is two words, no duplicates; a big variety of hidden words over many chains.
+  assert(PAIRS.every((p) => p.split(" ").length === 2), "two words each");
+  let x = 1;
+  const rnd = () => ((x = (Math.imul(x, 1103515245) + 12345) >>> 0) / 4294967296);
+  const hidden = new Set<string>();
+  for (let i = 0; i < 400; i++) for (const w of generateChain(rnd, 6).slice(1, -1)) hidden.add(w);
+  assert(hidden.size >= 250, `variety: ${hidden.size} different hidden words in 400 chains`);
+}
+
 console.log("✓ linkup");

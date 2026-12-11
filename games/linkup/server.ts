@@ -220,6 +220,9 @@ function botMove(s: LinkState, botId: string, ctx: GameCtx) {
   return { type: "guess", c, p, w: target };
 }
 
+/** How many words from earlier games in the room to steer away from. */
+const RECENT_WORDS = 120;
+
 // ---------- the game ----------
 
 export const linkup: GameDef<LinkState, unknown> = {
@@ -229,13 +232,18 @@ export const linkup: GameDef<LinkState, unknown> = {
     const set = readSettings(config.settings, ctx.settings);
     const level = (["easy", "normal", "hard"].includes(String(set.level)) ? set.level : "normal") as Level;
     const count = Number(set.chains) === 5 ? 5 : 3;
+    // Words from this room's last few games are skipped too, as long as a full-length chain
+    // can still be made without them.
+    const recent = Array.isArray(ctx.memory.recent) ? (ctx.memory.recent as unknown[]).filter((w): w is string => typeof w === "string") : [];
     const avoid = new Set<string>();
     const chains: string[][] = [];
     for (let i = 0; i < count; i++) {
-      const chain = generateChain(ctx.random, LENGTHS[level], avoid);
+      let chain = generateChain(ctx.random, LENGTHS[level], new Set([...avoid, ...recent]));
+      if (chain.length < LENGTHS[level]) chain = generateChain(ctx.random, LENGTHS[level], avoid);
       for (const w of chain) avoid.add(w);
       chains.push(chain);
     }
+    ctx.memory.recent = [...recent.filter((w) => !avoid.has(w)), ...avoid].slice(-RECENT_WORDS);
     const startsAt = ctx.now() + READY_MS;
     const ids = ctx.players.map((p) => p.id);
     const runs: Record<string, Run> = {};
