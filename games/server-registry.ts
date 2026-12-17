@@ -40,6 +40,7 @@ import miniludo from "./miniludo/server";
 import casefiles from "./casefiles/server";
 import lockedroom from "./lockedroom/server";
 import closest from "./closest/server";
+import pindrop from "./pindrop/server";
 import typerace from "./typerace/server";
 import stack from "./stack/server";
 import pairs from "./pairs/server";
@@ -89,6 +90,7 @@ export const GAME_DEFS: Record<string, GameDef> = {
   casefiles,
   lockedroom,
   closest,
+  pindrop,
   typerace,
   stack,
   pairs,

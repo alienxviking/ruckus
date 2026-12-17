@@ -63,6 +63,7 @@ const LOADERS: Record<string, () => Promise<{ default: AnyGameClient }>> = {
   casefiles: () => import("./casefiles/client"),
   lockedroom: () => import("./lockedroom/client"),
   closest: () => import("./closest/client"),
+  pindrop: () => import("./pindrop/client"),
   typerace: () => import("./typerace/client"),
   stack: () => import("./stack/client"),
   pairs: () => import("./pairs/client"),
