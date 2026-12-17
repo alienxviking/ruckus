@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { GameClientProps } from "@/shared/client-game";
 import type { Player } from "@/shared/types";
-import { Note, PlayerChip, Scoreboard, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, PlayerChip, Scoreboard, TimerBar, useSecondsLeft, SpectatorNote } from "@/components/game-ui";
 import { Avatar } from "@/components/Avatar";
 import { Confetti } from "@/components/Confetti";
 import { feedback, sfx } from "@/lib/feedback";
@@ -460,7 +460,7 @@ function Presenting({
       ) : null}
 
       {reveal ? <RevealFooter view={view} reveal={reveal} me={me} who={who} act={act} playing={playing} amP={amP} /> : null}
-      {!playing && view.phase === "vote" ? <Note>You&apos;re spectating. Votes are revealed after the bomb goes off.</Note> : null}
+      {!playing && view.phase === "vote" ? <SpectatorNote>You&apos;re spectating. Votes are revealed after the bomb goes off.</SpectatorNote> : null}
     </div>
   );
 }

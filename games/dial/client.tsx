@@ -14,7 +14,7 @@ import {
 import type { GameClientProps } from "@/shared/client-game";
 import type { Player } from "@/shared/types";
 import { feedback } from "@/lib/feedback";
-import { Note, PlayerChip, Scoreboard, StatusBanner, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, PlayerChip, Scoreboard, StatusBanner, TimerBar, useSecondsLeft, SpectatorNote } from "@/components/game-ui";
 import type { DialAction, DialRecap, DialReveal, DialRow, DialSeat, DialTeam, DialView } from "./server";
 import { CLUE_MAX, DIAL_START, cleanClue, clueProblem, isDialEvent, teamVerdict } from "./shared";
 import {
@@ -312,7 +312,7 @@ function Board({ view, me, byId, isPlayer, act, serverNow, onEvent, accent }: Pr
         </Note>
       )}
       {view.phase === "clue" && view.role === "spectator" && (
-        <Note>👀 You&apos;re watching. Everyone&apos;s needles will move live once the clue drops.</Note>
+        <SpectatorNote>👀 You&apos;re watching. Everyone&apos;s needles will move live once the clue drops.</SpectatorNote>
       )}
       {view.phase === "guess" && (
         <GuessControls
@@ -799,7 +799,7 @@ function GuessControls({
     return <Note>Only you can see the target wedge. Watch them squirm!</Note>;
   }
   if (view.role === "spectator") {
-    return <Note>👀 You&apos;re watching. Needles move live.</Note>;
+    return <SpectatorNote>👀 You&apos;re watching. Needles move live.</SpectatorNote>;
   }
   const waiting = view.seats.filter((s) => s.id !== view.giver && s.id !== me && !s.locked && !s.away).map((s) => s.id);
   if (!canDrag) {

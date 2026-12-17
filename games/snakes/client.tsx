@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { GameClientProps } from "@/shared/client-game";
 import { PLAYER_COLORS, type Player } from "@/shared/types";
-import { Note, StatusBanner, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, StatusBanner, TimerBar, useSecondsLeft, SpectatorNote } from "@/components/game-ui";
 import type { FeedItem, RoundResult, SnakeAction, SnakeDelta, SnakeView } from "./server";
 import {
   COUNTDOWN_MS,
@@ -365,7 +365,7 @@ function Brawl({
           </div>
         </>
       )}
-      {!isPlayer && <Note>👀 You&apos;re spectating. Snakes are steered by the players.</Note>}
+      {!isPlayer && <SpectatorNote>👀 You&apos;re spectating. Snakes are steered by the players.</SpectatorNote>}
 
       {phase !== "final" && <Roster view={view} players={players} me={me} colors={colors} longest={longest} />}
       {phase !== "final" && <KillFeed feed={view.feed} byId={byId} colors={colors} />}

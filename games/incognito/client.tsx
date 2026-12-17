@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { GameClientProps } from "@/shared/client-game";
 import { PLAYER_COLORS, type Player } from "@/shared/types";
-import { Note, StatusBanner, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, StatusBanner, TimerBar, useSecondsLeft, SpectatorNote } from "@/components/game-ui";
 import type { IncAction, IncView, RoundRec, SnipeRec } from "./server";
 import {
   DARTS,
@@ -417,7 +417,7 @@ function Game({ view, me, players, byId, isPlayer, act, serverNow, onEvent, acce
         <Overlay view={view} now={now} secs={secs} name={name} colors={colors} avatars={avatars} toast={toast} />
       </ParkView>
 
-      {!isPlayer && <Note>👀 You&apos;re spectating. Every walker looks the same to you too: can you spot the humans?</Note>}
+      {!isPlayer && <SpectatorNote>👀 You&apos;re spectating. Every walker looks the same to you too: can you spot the humans?</SpectatorNote>}
 
       {phase !== "final" && <ScoreRow view={view} players={players} me={me} colors={colors} outSet={outSet} />}
       {phase !== "final" && <Feed snipes={view.snipes} name={name} colors={colors} mySlot={mySlot} />}

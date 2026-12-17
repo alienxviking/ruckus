@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { GameClientProps } from "@/shared/client-game";
 import type { Player } from "@/shared/types";
-import { Note, PlayerChip, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, PlayerChip, TimerBar, useSecondsLeft, SpectatorNote, useTv } from "@/components/game-ui";
 import { Avatar } from "@/components/Avatar";
 import { Confetti } from "@/components/Confetti";
 import { feedback, sfx } from "@/lib/feedback";
@@ -196,6 +196,7 @@ function UpNext({
   isPlayer: boolean;
   left: number;
 }) {
+  const tv = useTv();
   const d = who(view.describer);
   const tc = teamColor(view.team);
   const mine = view.describer === me;
@@ -203,7 +204,7 @@ function UpNext({
   if (mine) role = "You're describing! Only you will see the word. Don't share your screen during your turn.";
   else if (myTeam === view.team) role = `You're guessing for ${teamName(view.team)}. Shout out answers on the call!`;
   else if (myTeam >= 0) role = "You're on watch: you'll see the word and its banned words. Buzz if they slip!";
-  else role = isPlayer ? "Get ready!" : "You're spectating.";
+  else role = isPlayer ? "Get ready!" : tv ? "Next round coming up!" : "You're spectating.";
 
   return (
     <div className="flex flex-col gap-3">
@@ -479,7 +480,7 @@ function GuesserScreen({ view, who, left }: { view: SmuggleView; who: Who; left:
         </div>
       </div>
       <LogChips log={view.log} who={who} />
-      {view.role === "watch" ? <Note>You&apos;re spectating, so the secret word stays hidden from you.</Note> : null}
+      {view.role === "watch" ? <SpectatorNote>You&apos;re spectating, so the secret word stays hidden from you.</SpectatorNote> : null}
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import type { GameClientProps } from "@/shared/client-game";
 import type { Player } from "@/shared/types";
-import { Note, PlayerChip, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, PlayerChip, TimerBar, useSecondsLeft, useTv } from "@/components/game-ui";
 import { Confetti } from "@/components/Confetti";
 import { feedback } from "@/lib/feedback";
 import {
@@ -268,6 +268,7 @@ function Who({ view, byId }: Pick<PhaseProps, "view" | "byId">) {
 
 function CaseScreen(props: PhaseProps) {
   const { view, act, isPlayer } = props;
+  const tv = useTv();
   const [crossed, setCrossed] = useState<number[]>([]);
   const [aiming, setAiming] = useState(false);
   const [aim, setAim] = useState<number | null>(null);
@@ -305,7 +306,7 @@ function CaseScreen(props: PhaseProps) {
                 <span className="text-xs font-semibold text-muted">{accusing ? "Tap who you're accusing" : "Tap to cross off (only you see this)"}</span>
               )}
             </div>
-            <div className="grid grid-cols-3 gap-2 @3xl/sus:grid-cols-6">
+            <div className={`grid gap-2 ${tv ? "grid-cols-6" : "grid-cols-3 @3xl/sus:grid-cols-6"}`}>
               {view.suspects.map((s, i) => (
                 <Mug
                   key={i}
@@ -347,14 +348,15 @@ function CaseScreen(props: PhaseProps) {
               </p>
             )}
           </section>
-          <Board view={view} byId={props.byId} result={result} />
+          {!tv && <Board view={view} byId={props.byId} result={result} />}
         </div>
         <aside className="flex min-w-0 flex-col gap-3 @max-4xl:order-first">
           <Who view={view} byId={props.byId} />
+          {tv && <Board view={view} byId={props.byId} result={result} />}
           {view.role === "insider" && <InsiderPanel {...props} view={view} />}
           {view.role === "detective" && <DetectivePanel {...props} view={view} />}
           {view.phase === "verdict" && view.insiderMode && isPlayer && <VotePanel {...props} view={view} />}
-          {!isPlayer && !result && (
+          {!isPlayer && !result && !tv && (
             <p className="card p-3 text-sm text-muted">
               {view.insiderMode ? "Detectives are pooling clues. One of them is the Insider, posting fakes." : "Detectives are pooling their clues."}
             </p>
@@ -368,6 +370,7 @@ function CaseScreen(props: PhaseProps) {
 function Board({ view, byId, result }: { view: CaseFilesView; byId: Record<string, Player>; result: CaseResult | null }) {
   const rounds = Array.from({ length: SHARE_ROUNDS }, (_, r) => r + 1).filter((r) => view.board.some((c) => c.round === r));
   const latest = Math.max(0, ...view.board.map((c) => c.round));
+  const tv = useTv();
   return (
     <section className="card flex flex-col gap-2 p-3 @md:p-4" aria-label="Evidence board">
       <h3 className="font-hero text-lg font-extrabold">Evidence board</h3>
@@ -381,7 +384,7 @@ function Board({ view, byId, result }: { view: CaseFilesView; byId: Record<strin
               Round {r}
               {r === latest && view.phase !== "reveal" && <span className="ml-2 rounded-full bg-[#f5b042] px-1.5 text-[#16110a]">new</span>}
             </div>
-            <div className="grid gap-1.5 @2xl:grid-cols-2">
+            <div className={`grid gap-1.5 ${tv ? "" : "@2xl:grid-cols-2"}`}>
               {view.board.map((c: Clue, idx) =>
                 c.round === r ? <ClueCard key={idx} i={idx} info={view.info} fact={c.fact} by={playerOf(byId, c.by)} fake={result?.fakes.includes(idx)} /> : null,
               )}

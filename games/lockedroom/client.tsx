@@ -3,7 +3,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import type { GameClientProps } from "@/shared/client-game";
 import type { Player } from "@/shared/types";
-import { Note, PlayerChip, useSecondsLeft } from "@/components/game-ui";
+import { Note, PlayerChip, useSecondsLeft, useTv } from "@/components/game-ui";
 import { Confetti } from "@/components/Confetti";
 import { feedback } from "@/lib/feedback";
 import { GRID, LEVER_WINDOW_MS, PENALTY_MS, SAFE_DIGITS, SHAPES, SYMBOL_LEN, type Kind, type LockView, type LockedRoomAction, type LockedRoomEvent, type LockedRoomView, type Piece } from "./shared";
@@ -164,12 +164,13 @@ function Pips({ view }: { view: LockedRoomView }) {
 }
 
 function Clock({ view, serverNow, pen }: Pick<PhaseProps, "view" | "serverNow"> & { pen: number | null }) {
+  const tv = useTv();
   const secs = useSecondsLeft(view.endsAt, serverNow);
   const intro = view.phase === "intro";
   const ms = intro ? view.totalMs : secs * 1000;
   return (
     <div className="relative flex items-center gap-2">
-      <span className="lr-clock text-4xl @md:text-5xl" data-low={!intro && secs <= 60 ? "true" : undefined} aria-label={`${clock(ms)} left`}>
+      <span className={`lr-clock ${tv ? "text-8xl" : "text-4xl @md:text-5xl"}`} data-low={!intro && secs <= 60 ? "true" : undefined} aria-label={`${clock(ms)} left`}>
         {clock(ms)}
       </span>
       {pen !== null && (
@@ -184,6 +185,7 @@ function Clock({ view, serverNow, pen }: Pick<PhaseProps, "view" | "serverNow"> 
 function PlayPhase(props: PhaseProps & { flash: { n: number; good: boolean } | null }) {
   const { view, serverNow, me, byId, isPlayer, flash } = props;
   const introLeft = useSecondsLeft(view.phase === "intro" ? view.startedAt : 0, serverNow);
+  const tv = useTv();
   const lock = view.lock;
   const holding = !!lock && lock.kind !== "levers" && lock.holders[0] === me;
   return (
@@ -221,7 +223,7 @@ function PlayPhase(props: PhaseProps & { flash: { n: number; good: boolean } | n
           </div>
         </section>
       ) : lock ? (
-        <div className="grid gap-4 @3xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className={tv ? "mx-auto flex w-full max-w-3xl flex-col gap-4" : "grid gap-4 @3xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"}>
           <LockCard {...props} lock={lock} holding={holding} shake={flash && !flash.good ? flash.n : 0} />
           <div className="flex min-w-0 flex-col gap-3">
             <Pieces {...props} lock={lock} holding={holding} />
@@ -237,7 +239,7 @@ function LockCard({ lock, holding, act, me, byId, isPlayer, shake }: PhaseProps 
   let line: string;
   if (lock.kind === "levers") line = "Everyone has a lever. Pull them all within the same second: count down out loud!";
   else if (holding) line = `You hold it, but you can't see the answer. ${names(lock.helpers, byId, me)} ${lock.helpers.length === 1 ? "has" : "have"} the pieces. Ask!`;
-  else line = `${playerOf(byId, holder).name} is working it. Tell them what your pieces say.`;
+  else line = isPlayer ? `${playerOf(byId, holder).name} is working it. Tell them what your pieces say.` : `${playerOf(byId, holder).name} is working it.`;
   return (
     <section key={shake} className={`lr-card flex flex-col gap-3 p-3 @md:p-4 ${shake ? "lr-shake" : ""}`} aria-label={lock.name}>
       <div className="flex items-center justify-between gap-2">
@@ -467,6 +469,7 @@ function PieceCard({ piece, i = 0 }: { piece: Piece; i?: number }) {
 }
 
 function Pieces({ view, lock, holding, byId, me, isPlayer }: PhaseProps & { lock: LockView; holding: boolean }) {
+  const tv = useTv();
   const mine = view.mine;
   return (
     <>
@@ -495,7 +498,12 @@ function Pieces({ view, lock, holding, byId, me, isPlayer }: PhaseProps & { lock
           🙉 Your screen has no answers this time. {names(lock.helpers, byId, me)} can see them. Each wrong try costs {PENALTY_MS / 1000} seconds.
         </p>
       )}
-      {!isPlayer && <p className="lr-card p-3 text-sm text-muted">The team sees different pieces on their phones. Watch them talk it out.</p>}
+      {!isPlayer && !tv && <p className="lr-card p-3 text-sm text-muted">The team sees different pieces on their phones. Watch them talk it out.</p>}
+      {tv && lock.kind !== "levers" && lock.helpers.length > 0 && (
+        <p className="text-center text-lg font-semibold text-muted">
+          📜 Pieces are on {names(lock.helpers, byId, me)}&apos;s phone{lock.helpers.length > 1 ? "s" : ""}. Talk it out!
+        </p>
+      )}
     </>
   );
 }

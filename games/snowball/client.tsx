@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect, useRef, useSyncExternalStore, type ReactN
 import type { GameClientProps } from "@/shared/client-game";
 import { PLAYER_COLORS, type Player } from "@/shared/types";
 import { TEAMS } from "@/shared/teams";
-import { Note, StatusBanner, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, StatusBanner, TimerBar, useSecondsLeft, SpectatorNote } from "@/components/game-ui";
 import type { OutRec, SnowAction, SnowView } from "./server";
 import {
   AMMO_PILE,
@@ -320,7 +320,7 @@ function Game({ view, me, players, byId, isPlayer, act, serverNow, onEvent, acce
         <Overlay view={view} me={me} secs={secs} fightMs={fightMs} byId={byId} colors={colors} team={team} />
       </Arena>
 
-      {!isPlayer && <Note>👀 You&apos;re spectating. Every snowball is thrown by a real player.</Note>}
+      {!isPlayer && <SpectatorNote>👀 You&apos;re spectating. Every snowball is thrown by a real player.</SpectatorNote>}
 
       {phase !== "final" && teams && <TeamScore view={view} players={players} me={me} team={team} outSet={outSet} />}
       {phase !== "final" && !teams && <ScoreRow view={view} players={players} me={me} colors={colors} outSet={outSet} />}

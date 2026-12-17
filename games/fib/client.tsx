@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { GameClientProps } from "@/shared/client-game";
-import { Note, StatusBanner, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, StatusBanner, TimerBar, useSecondsLeft, useTv } from "@/components/game-ui";
 import { feedback } from "@/lib/feedback";
 import type { FibAction, FibErrorEvent, FibView, RoundSummary } from "./server";
 import { HOLD_MS, MAX_LIE, PICK_MS, POINTS, REVEAL_CAP_MS, WRITE_MS, cleanLie, lieProblem } from "./shared";
@@ -190,6 +190,7 @@ function ShortWarning({ until, serverNow }: { until: number; serverNow: () => nu
 }
 
 function SpectatorNote() {
+  if (useTv()) return null;
   return (
     <div className="card px-4 py-3 text-sm text-muted">
       <span aria-hidden>👀 </span>You&apos;re watching. Fibs stay anonymous until the reveal.

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import type { GameClientProps } from "@/shared/client-game";
 import type { Player } from "@/shared/types";
 import { TEAMS } from "@/shared/teams";
-import { Note, StatusBanner, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, StatusBanner, TimerBar, useSecondsLeft, SpectatorNote } from "@/components/game-ui";
 import { Avatar } from "@/components/Avatar";
 import { feedback, sfx } from "@/lib/feedback";
 import type { FeedItem, FlagAction, FlagView } from "./server";
@@ -246,7 +246,7 @@ function Game({ view, me, players, byId, isPlayer, act, serverNow, onEvent, acce
         <Overlay view={view} secs={secs} myTeam={myTeam} teamColors={teamColors} teamNames={teamNames} name={name} />
       </Field>
 
-      {!isPlayer && <Note>👀 You&apos;re spectating. Cheer for your favourite team!</Note>}
+      {!isPlayer && <SpectatorNote>👀 You&apos;re spectating. Cheer for your favourite team!</SpectatorNote>}
 
       <div className="grid grid-cols-2 gap-2">
         {[0, 1].map((team) => (

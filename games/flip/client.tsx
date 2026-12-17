@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { GameClientProps } from "@/shared/client-game";
 import type { Player } from "@/shared/types";
-import { Note, StatusBanner, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, StatusBanner, TimerBar, useSecondsLeft, SpectatingPrefix } from "@/components/game-ui";
 import { Avatar } from "@/components/Avatar";
 import { feedback, sfx } from "@/lib/feedback";
 import type { FlipAction, FlipView, Seat } from "./server";
@@ -216,7 +216,7 @@ function Match({ view, byId, isPlayer, act, serverNow, accent }: Props & { view:
         <p className="mx-auto flex w-fit max-w-full items-center gap-1.5 rounded-full border border-line bg-panel px-3 py-1 text-xs text-muted">
           <span aria-hidden>👀</span>
           <span className="truncate">
-            Spectating · {people[0].name} vs {people[1].name}
+            <SpectatingPrefix />{people[0].name} vs {people[1].name}
           </span>
         </p>
       )}

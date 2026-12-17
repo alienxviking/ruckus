@@ -15,7 +15,7 @@ import { GameBadge } from "../GameBadge";
 import { Logo } from "../Logo";
 import { QrSvg } from "../QrSvg";
 import { Rux } from "../Rux";
-import { useSecondsLeft } from "../game-ui";
+import { TvContext, useSecondsLeft } from "../game-ui";
 import { GameErrorBoundary } from "../room/GameStage";
 import { GameStart } from "../room/GameStart";
 import { NightChip, NightFinal, NightStandings } from "../room/GameNight";
@@ -413,6 +413,7 @@ function TvStage({
           {room.pause && !room.result && <PauseOverlay pause={room.pause} byId={byId} me={me} isHost={false} serverNow={serverNow} send={noop} />}
           {GameClient ? (
             <GameErrorBoundary key={room.gameSeq} game={room.gameId}>
+              <TvContext value={true}>
               <GameClient
                 view={view}
                 me={me}
@@ -426,6 +427,7 @@ function TvStage({
                 onEvent={r.onEvent}
                 accent={accent}
               />
+              </TvContext>
             </GameErrorBoundary>
           ) : (
             <p className="text-muted">Unknown game.</p>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { GameClientProps } from "@/shared/client-game";
 import type { Player } from "@/shared/types";
-import { Note, PlayerChip, Scoreboard, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, PlayerChip, Scoreboard, TimerBar, useSecondsLeft, SpectatorNote } from "@/components/game-ui";
 import { Avatar } from "@/components/Avatar";
 import { Confetti } from "@/components/Confetti";
 import { feedback, sfx } from "@/lib/feedback";
@@ -195,7 +195,7 @@ function Board({ view, me, byId, isPlayer, act, serverNow, accent }: Props & { v
 
       {view.phase === "pick" || view.phase === "drum" ? <SeatStrip view={view} who={who} me={me} /> : null}
       {view.phase === "final" ? <Final view={view} me={me} who={who} byId={byId} /> : null}
-      {!isPlayer && view.phase !== "final" ? <Note>You&apos;re spectating. Picks stay secret until the reveal.</Note> : null}
+      {!isPlayer && view.phase !== "final" ? <SpectatorNote>You&apos;re spectating. Picks stay secret until the reveal.</SpectatorNote> : null}
     </div>
   );
 }

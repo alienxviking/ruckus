@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { GameClientProps } from "@/shared/client-game";
 import type { Player } from "@/shared/types";
-import { Note, StatusBanner, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, StatusBanner, TimerBar, useSecondsLeft, SpectatorNote } from "@/components/game-ui";
 import type { FeedRec, OBAction, OBView, RoundRec } from "./server";
 import {
   F_CURE,
@@ -294,7 +294,7 @@ function Game({ view, me, players, byId, isPlayer, act, serverNow, onEvent, acce
         <Overlay view={view} now={now} secs={secs} mySlot={mySlot} name={name} colors={colors} avatars={avatars} />
       </ArenaView>
 
-      {!isPlayer && <Note>👀 You&apos;re spectating. Cheer for the survivors… or the horde.</Note>}
+      {!isPlayer && <SpectatorNote>👀 You&apos;re spectating. Cheer for the survivors… or the horde.</SpectatorNote>}
 
       {phase !== "final" && <ScoreRow view={view} players={players} me={me} colors={colors} flags={flags} />}
       {phase !== "final" && <Feed feed={view.feed} name={name} colors={colors} />}

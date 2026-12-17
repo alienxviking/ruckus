@@ -2,7 +2,7 @@
 
 // Small building blocks shared by game clients so every game feels like one app.
 
-import { useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Player } from "@/shared/types";
 import { RollingNumber } from "./RollingNumber";
 import { Avatar } from "@/components/Avatar";
@@ -199,4 +199,23 @@ export function StatusBanner({ children, accent }: { children: ReactNode; accent
 /** Centered "waiting" / "you're spectating" note. */
 export function Note({ children }: { children: ReactNode }) {
   return <p className="text-center text-sm text-muted">{children}</p>;
+}
+
+/** True while the game is shown on a TV (the /tv big screen). Set by the TV page. */
+export const TvContext = createContext(false);
+
+/** Is this game on the TV big screen? Use it to drop phone-only lines such as "you're spectating". */
+export function useTv() {
+  return useContext(TvContext);
+}
+
+/** "You're spectating…" note for people watching on their phone. Hidden on the TV, where everyone is watching. */
+export function SpectatorNote({ children }: { children: ReactNode }) {
+  const tv = useTv();
+  return tv ? null : <Note>{children}</Note>;
+}
+
+/** "Spectating · " before a matchup line; left out on the TV. */
+export function SpectatingPrefix() {
+  return useTv() ? null : <>Spectating · </>;
 }
