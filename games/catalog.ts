@@ -20,6 +20,7 @@ import { meta as linkupMeta } from "./linkup/meta";
 import { meta as miniludoMeta } from "./miniludo/meta";
 import { meta as casefilesMeta } from "./casefiles/meta";
 import { meta as lockedroomMeta } from "./lockedroom/meta";
+import { meta as closestMeta } from "./closest/meta";
 
 export type GameCategory = "party" | "board" | "arena" | "brain";
 
@@ -494,6 +495,7 @@ export const CATALOG: GameMeta[] = [
   miniludoMeta,
   casefilesMeta,
   lockedroomMeta,
+  closestMeta,
 ];
 
 export const CATALOG_BY_ID: Record<string, GameMeta> = Object.fromEntries(

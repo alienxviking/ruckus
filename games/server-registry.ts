@@ -39,6 +39,7 @@ import linkup from "./linkup/server";
 import miniludo from "./miniludo/server";
 import casefiles from "./casefiles/server";
 import lockedroom from "./lockedroom/server";
+import closest from "./closest/server";
 import stack from "./stack/server";
 import pairs from "./pairs/server";
 import codeword from "./codeword/server";
@@ -86,6 +87,7 @@ export const GAME_DEFS: Record<string, GameDef> = {
   miniludo,
   casefiles,
   lockedroom,
+  closest,
   stack,
   pairs,
   codeword,

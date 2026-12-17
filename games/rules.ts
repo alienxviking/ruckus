@@ -44,6 +44,7 @@ export const RULES: Record<string, Loader> = {
   miniludo: () => import("./miniludo/rules"),
   casefiles: () => import("./casefiles/rules"),
   lockedroom: () => import("./lockedroom/rules"),
+  closest: () => import("./closest/rules"),
   stack: () => import("./stack/rules"),
   pairs: () => import("./pairs/rules"),
   codeword: () => import("./codeword/rules"),
