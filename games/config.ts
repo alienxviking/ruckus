@@ -41,6 +41,7 @@ import { config as miniludo } from "./miniludo/config";
 import { config as casefiles } from "./casefiles/config";
 import { config as lockedroom } from "./lockedroom/config";
 import { config as closest } from "./closest/config";
+import { config as typerace } from "./typerace/config";
 import { config as stack } from "./stack/config";
 import { config as pairs } from "./pairs/config";
 import { config as codeword } from "./codeword/config";
@@ -89,6 +90,7 @@ export const GAME_CONFIG: Record<string, GameConfig> = {
   casefiles,
   lockedroom,
   closest,
+  typerace,
   stack,
   pairs,
   codeword,

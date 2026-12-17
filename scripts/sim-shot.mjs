@@ -13,6 +13,8 @@
 //   { "click": { "player": 1, "selector": "canvas", "x": 0.5, "y": 0.5 } }  click at relative point
 //   { "fill": { "player": 0, "label": "Guess", "text": "apple", "enter": true } }
 //   { "key": { "player": 0, "key": "ArrowUp" } }      focus the frame, then press a key
+//   { "type": { "player": 0, "label": "Answer", "text": "hello", "delay": 40 } }  real keystrokes, one by one
+//   { "type": { "player": 0, "label": "Answer", "eval": "window.__sim.state().text.slice(0, 30)" } }  text from the page
 //   { "key": { "player": 0, "label": "Castle 1", "key": "ArrowUp" } }  press a key in a labelled control
 //   { "drag": { "player": 0, "selector": "canvas", "points": [[0.1,0.1],[0.9,0.9]] } }
 //   { "disconnect": 2 } / { "reconnect": 2 }
@@ -92,6 +94,13 @@ try {
       const input = c.label ? f.getByLabel(c.label).first() : f.locator(c.selector ?? "input").first();
       await input.fill(c.text);
       if (c.enter) await input.press("Enter");
+    } else if ("type" in step) {
+      const c = step.type;
+      const f = frame(c.player ?? 0);
+      const text = c.eval ? await page.evaluate((code) => String((0, eval)(code)), c.eval) : c.text;
+      const input = c.label ? f.getByLabel(c.label).first() : f.locator(c.selector ?? "input").first();
+      await input.focus();
+      await input.pressSequentially(text, { delay: c.delay ?? 30 });
     } else if ("key" in step) {
       const c = step.key;
       const f = frame(c.player ?? 0);

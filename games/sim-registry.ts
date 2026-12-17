@@ -50,6 +50,7 @@ export const SIM_LOADERS: Record<string, () => Promise<Loaded>> = {
   casefiles: () => Promise.all([import("./casefiles/server"), import("./casefiles/client")]),
   lockedroom: () => Promise.all([import("./lockedroom/server"), import("./lockedroom/client")]),
   closest: () => Promise.all([import("./closest/server"), import("./closest/client")]),
+  typerace: () => Promise.all([import("./typerace/server"), import("./typerace/client")]),
   stack: () => Promise.all([import("./stack/server"), import("./stack/client")]),
   pairs: () => Promise.all([import("./pairs/server"), import("./pairs/client")]),
   codeword: () => Promise.all([import("./codeword/server"), import("./codeword/client")]),
