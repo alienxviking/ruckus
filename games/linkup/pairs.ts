@@ -67,7 +67,7 @@ cook book
 corn flakes, corn field, corn flour
 cotton candy
 count down
-court room, court case, court order
+court case, court order
 cream cheese, cream biscuit
 credit card, credit score
 cricket bat, cricket ball, cricket match, cricket team, cricket ground
@@ -134,7 +134,7 @@ hill station, hill top
 home work, home town, home made, home page, home land, home loan, home sick, home ground, home run
 honey bee, honey moon, honey comb
 horse power, horse race, horse shoe, horse riding
-hostel room, hostel warden
+hostel warden
 hot dog, hot spot, hot water, hot chocolate, hot seat
 house work, house wife, house boat, house party, house hold, house keeping
 ice cream, ice cube, ice skating, ice age, ice hockey
@@ -242,7 +242,7 @@ short cut, short film, short story, short circuit
 shot put
 show time, show case, show room, show off, show stopper
 side walk, side effect, side kick, side dish
-sign language, sign board, sign post
+sign language, sign post
 silver medal, silver screen
 sky line, sky scraper, sky diving, sky blue
 slide show
@@ -257,7 +257,6 @@ star fish
 station master
 step mother, step father, step brother
 stop sign, stop watch
-store room
 story book, story line, story teller
 street light, street food, street dog, street smart
 student life, student union
@@ -314,7 +313,7 @@ world cup, world war, world record, world map, world class
 year book
 yellow card
 zebra crossing
-tank top, top secret, secret agent, pool table, pool party, level crossing, bean bag, lamp post, date sheet, staff room
+tank top, top secret, secret agent, pool table, pool party, level crossing, bean bag, lamp post, date sheet
 nut cracker, mark sheet, check post, check list, check mate, check point, alarm clock, prize money, start up, jump rope, rope way
 run way, run out, hockey stick, engine oil, engine room, oil painting, box office, office boy, cycle rickshaw, weight lifting, weight loss
 gate pass, share market, bike ride, organ donor, ticket counter, club house, clip board, frame work, copy paste, copy right, right hand
@@ -344,7 +343,7 @@ marriage hall, marriage proposal, medal tally, media house, media coverage, mill
 mug shot, nap time, noise pollution, off day, off side, off season, off line, opera house, order form, order number, over time
 pad lock, page number, pain killer, pain relief, party hall, party time, party mood, party animal, path finder
 pick up, pick pocket, pick axe, pie chart, pilot project, pilot episode, pit stop, place holder, plane ticket, plane crash, plant pot
-plug point, powder room, press release, press club, press card, print out, print shop, proof reading
+plug point, press release, press club, press card, print out, print shop, proof reading
 quality time, quality check, quality control, rate card, rate list, reaction time, record player, record label, record holder, record book
 rest house, rest room, rest day, rice cooker, rice bowl, rice field, rice plate, rickshaw puller, rickshaw ride, route map
 salad bowl, salad dressing, saw dust, saw mill, score board, score card, set back, set piece, sheep dog, sheet music, shelf life, shell fish
@@ -396,6 +395,324 @@ paper dosa, pani puri, bhel puri, sev puri, vada pav, pav bhaji, dal makhani, da
 filter coffee, aloo paratha, aloo tikki, gulab jamun
 leg spin, off spin, spin bowler, no ball, leg bye
 super over, last over, maiden over, run rate, run chase, master card, master chef
+animal planet, animal lover, animal kingdom, animal rights
+area code, area manager
+barrier reef
+bat man
+bit coin, bit rate
+blast off, blast furnace
+blind spot, blind date, blind fold
+bowler hat
+bridge course
+budget hotel, budget airline, budget phone
+bun maska
+centre stage, centre point, centre table
+china town
+chips packet
+cooker whistle
+crash course, crash landing, crash test, crash diet
+curve ball
+cut off, cut out, cut throat
+desk top, desk job, desk lamp
+diving board
+dosa batter
+dressing table
+education loan, education system
+fee receipt, fee structure
+feed back
+figure skating, figure head
+flour mill
+forward slash
+gap year
+glass house, glass door, glass ceiling
+guide book, guide line
+hold up
+interview panel, interview call
+killer whale, killer app, killer instinct
+knife edge, knife point
+labour day, labour market
+leave letter
+lens cap
+licence plate
+lift off
+mood swings, mood board
+offer letter, offer price
+out door, out side, out field, out put, out line, out look, out come, out fit, out break
+package deal, package tour
+pedal boat
+pipe line, pipe dream
+project manager, project report, project work
+reading glasses, reading list
+release date
+relief fund, relief camp
+result day
+return ticket, return gift, return journey
+ride share
+season ticket, season finale
+shark tank
+song book, song bird
+sting operation
+tally marks
+training session, training camp
+trick question, trick shot
+up date, up load, up grade, up stairs, up hill, up set
+user name, user manual
+wrap up
+raw banana
+sea beach, sea sick
+beer belly
+pot belly
+early bird
+love bird, love life
+black bird, black jack
+jail bird
+happy birthday
+dead body
+hard boiled, hard working
+record breaking
+ground breaking
+red brick, red planet, red chilli
+golden brown
+soap bubble
+speech bubble
+thought bubble
+security camera
+action camera
+digital camera
+holy cow
+cash cow, cash back, cash flow, cash counter, cash prize
+sacred cow
+battle cry
+war cry
+chana dal
+moong dal
+knee deep, knee joint
+skin deep, skin rash
+body fat
+belly fat
+water filter, water fountain, water tap, water supply
+coffee filter
+air filter, air travel
+semi final
+cup final
+parking fine
+late fine
+farm fresh
+jet fuel, jet set
+rocket fuel
+chief guest
+house guest
+union jack
+hip joint
+pizza joint
+first lady
+empty nest
+wide open
+jam packed
+post paid
+guinea pig
+cricket pitch
+sales pitch
+heat rash
+my self
+your self
+it self
+deep sleep
+beauty sleep
+baking soda
+lime soda, lime juice, lime light
+rock solid, rock garden, rock climbing
+power steering
+pony tail
+free trade
+fair trade
+time travel
+space travel
+medu vada
+star light
+fire work
+eye drops
+ear phones
+hair clip
+pass mark
+text book, text message
+school trip
+college canteen
+phone cover, phone charger
+match fixing, match winner
+silver spoon
+ice berg
+tomato ketchup, tomato soup
+masala papad
+dog food, dog show
+bike race
+train journey
+hot line
+green signal
+white house
+day off
+night out
+year end
+mind map, mind reader
+word game, word limit
+game night
+party popper
+movie hall
+film city
+music system
+radio station, radio jockey
+news anchor
+full marks
+half moon
+top up, top floor, top score
+side road
+over coat, over load, over size, over take, over night
+group project
+gas station
+kitchen table, kitchen garden
+fan following
+wall painting
+door man
+bell bottom
+window sill
+seat number
+gate keeper
+taxi driver, taxi stand
+police van, police officer
+work station
+shop lifting
+market price
+money bag
+punch line, punch bag
+shot gun
+gun shot, gun fire, gun point
+face book
+potato wedges
+curd rice
+fork lift
+off shore
+spin off
+slow motion
+motion sickness, motion picture
+picture perfect
+goal line
+net practice
+drive through
+ticket window
+mango pickle, mango season
+pickle jar
+tree top
+top gun
+monkey business, monkey cap
+coconut chutney
+chutney sandwich
+sandwich maker
+space suit
+case file, case law
+file cabinet
+name sake
+plate glass
+glass jar
+cloud nine
+paint ball
+stroke play
+play boy, play store, play date
+ground level
+floor manager
+level best
+best friend, best seller, best man
+friend zone
+zone out
+request letter
+head lice
+cricket stadium
+toy car, toy shop
+car horn, car key, car race, car chase
+horn bill
+bill payment
+desk mate
+chalk piece, chalk dust
+dust jacket
+potato salad
+bowl over
+sugar rush
+cane juice
+hand pump
+pump house
+boat club
+club sandwich
+free fire, free ride, free style
+start line
+style icon
+flash mob
+flood plain
+plain paper, plain rice
+field day, field work
+trip wire
+day pass
+pass out
+spice market, spice box
+silk saree, silk route, silk road
+saree shop
+pointer finger
+tip top
+shop owner
+owner ship
+stick man
+kind hearted
+heart throb
+food coma, food poisoning
+court yard, court martial
+chain mail, chain smoker
+mail order
+form filling
+glow worm, glow stick
+ginger tea, ginger bread
+bread pakora, bread omelette, bread butter
+omelette pav
+butter scotch
+scotch tape
+tape measure, tape recorder
+label maker
+blood moon
+moon cake
+cake pop
+pop up
+up front
+front door, front page, front seat, front row, front line
+row boat
+desi ghee, desi girl, desi boy
+ghee rice
+idli sambar, idli batter
+sambar rice
+rasam rice
+kulfi stick
+samosa chaat, samosa pav
+chaat masala
+masala chips
+pot roast
+chicken biryani, chicken roll
+roll over
+sign up
+in box, in side, in come, in put, in sight
+come back
+back bencher
+tax slab
+rent agreement, rent free
+hostel fees, hostel mess
+mess food, mess bill
+canteen food
+fees receipt
+semester exam, semester break
+break even
+even number
+viva voce
+lab report, lab partner
+partner ship
+topper list
+coaching class, coaching centre
+centre court
+law firm
 `;
 
 /** Every phrase, "first second", in list order. */
