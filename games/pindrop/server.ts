@@ -11,7 +11,10 @@ import {
   SETTLE_MS,
   accuracy,
   inBounds,
+  inPack,
   km,
+  packOf,
+  type PackId,
   type Phase,
   type Pin,
   type PinDropAction,
@@ -33,6 +36,7 @@ export interface PinDropState {
   ids: string[];
   phase: Phase;
   round: number;
+  pack: PackId;
   /** Indexes into PLACES for this game, in order. */
   qs: number[];
   endsAt: number;
@@ -46,25 +50,28 @@ export interface PinDropState {
 
 const apart = (a: number, b: number) => km(PLACES[a].lat, PLACES[a].lon, PLACES[b].lat, PLACES[b].lon) >= MIN_APART_KM;
 
-export function pickPlaces(n: number, ctx: GameCtx): number[] {
+export function pickPlaces(n: number, ctx: GameCtx, pack: PackId = "all"): number[] {
+  const pool = PLACES.map((_, i) => i).filter((i) => inPack(PLACES[i], pack));
   const raw = Array.isArray(ctx.memory.recent) ? (ctx.memory.recent as unknown[]) : [];
-  const recent = raw.filter((x): x is number => Number.isInteger(x) && (x as number) >= 0 && (x as number) < PLACES.length);
+  const recentAll = raw.filter((x): x is number => Number.isInteger(x) && (x as number) >= 0 && (x as number) < PLACES.length);
+  const recent = recentAll.filter((i) => pool.includes(i));
   const fresh = shuffle(
-    PLACES.map((_, i) => i).filter((i) => !recent.includes(i)),
+    pool.filter((i) => !recent.includes(i)),
     ctx.random,
   );
   const picked: number[] = [];
   // Fresh first, then the longest-ago asked. Skip ones too close to a pick, and no more
-  // than two "Drop a pin on <city>" in a row.
+  // than two "Drop a pin on <city>" in a row (unless the pack is all cities).
   for (const i of [...fresh, ...recent]) {
     if (picked.length >= n) break;
     if (picked.includes(i) || !picked.every((j) => apart(i, j))) continue;
     const L = picked.length;
-    if (L >= 2 && PLACES[i].tag === "City" && PLACES[picked[L - 1]].tag === "City" && PLACES[picked[L - 2]].tag === "City") continue;
+    if (pack !== "cities" && L >= 2 && PLACES[i].tag === "City" && PLACES[picked[L - 1]].tag === "City" && PLACES[picked[L - 2]].tag === "City") continue;
     picked.push(i);
   }
-  for (const i of fresh) if (picked.length < n && !picked.includes(i)) picked.push(i);
-  ctx.memory.recent = [...recent.filter((i) => !picked.includes(i)), ...picked].slice(-RECENT);
+  // A small pack may run out of far-apart places: fill up with whatever is left.
+  for (const i of [...fresh, ...recent]) if (picked.length < n && !picked.includes(i)) picked.push(i);
+  ctx.memory.recent = [...recentAll.filter((i) => !picked.includes(i)), ...picked].slice(-RECENT);
   return picked;
 }
 
@@ -157,12 +164,14 @@ export const pindrop: GameDef<PinDropState, PinDropAction> = {
   setup(ctx) {
     const settings = readSettings(config.settings, ctx.settings);
     const ids = ctx.players.map((p) => p.id);
-    const n = Math.max(1, Math.min(PLACES.length, Number(settings.rounds) || 8));
+    const pack = packOf(settings.pack).id;
+    const n = Math.max(1, Number(settings.rounds) || 8);
     const s: PinDropState = {
       ids,
       phase: "ready",
       round: 0,
-      qs: pickPlaces(n, ctx),
+      pack,
+      qs: pickPlaces(n, ctx, pack),
       endsAt: 0,
       phaseMs: 0,
       guessMs: (Number(settings.time) || 25) * 1000,
@@ -224,6 +233,7 @@ export const pindrop: GameDef<PinDropState, PinDropAction> = {
     const asking = s.phase === "guess" || s.phase === "reveal";
     return {
       phase: s.phase,
+      pack: s.pack && s.pack !== "all" ? { label: packOf(s.pack).label, emoji: packOf(s.pack).emoji } : null,
       round: s.round + 1,
       rounds: s.qs.length,
       endsAt: s.endsAt,

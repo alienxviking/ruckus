@@ -3,7 +3,7 @@ import type { Settings } from "../../shared/settings";
 import game, { MIN_APART_KM, RECENT, type PinDropState } from "./server";
 import { PLACES } from "./data";
 import { INDIA, MAP_H, MAP_W } from "./map";
-import { LAT0, LAT1, LON0, LON1, READY_MS, SETTLE_MS, accuracy, inBounds, km, project, unproject, type PinDropView } from "./shared";
+import { LAT0, LAT1, LON0, LON1, PACKS, READY_MS, inPack, SETTLE_MS, accuracy, inBounds, km, project, unproject, type PinDropView } from "./shared";
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -183,6 +183,25 @@ test("recent memory avoids repeats across games", () => {
   const b = start(2, { memory, seed: 9, settings: { rounds: 12 } }).s.qs;
   assert(a.every((q) => !b.includes(q)), "second game has fresh places");
   assert((memory.recent as number[]).length <= RECENT, "memory capped");
+});
+
+test("every pack has enough places and a game stays inside its pack", () => {
+  for (const P of PACKS) {
+    const n = PLACES.filter((x) => inPack(x, P.id)).length;
+    assert(n >= 30, `${P.label} has only ${n} places`);
+    for (let seed = 1; seed <= 10; seed++) {
+      const g = start(2, { seed, settings: { pack: P.id, rounds: 12 } });
+      assert(g.s.qs.length === 12 && new Set(g.s.qs).size === 12, `${P.label}: 12 different places`);
+      assert(g.s.qs.every((q) => inPack(PLACES[q], P.id)), `${P.label}: off-pack place`);
+      const v = view(g, "p0");
+      assert(P.id === "all" ? v.pack === null : v.pack?.label === P.label, `${P.label}: view shows the pack`);
+    }
+  }
+  // Back-to-back games in a small pack still fill every round.
+  const memory: Record<string, unknown> = {};
+  for (let i = 0; i < 6; i++) assert(start(2, { memory, seed: i + 1, settings: { pack: "northeast", rounds: 12 } }).s.qs.length === 12, "refills");
+  // An unknown pack falls back to everything.
+  assert(start(2, { settings: { pack: "nope" } }).s.pack === "all", "bad pack → all");
 });
 
 console.log(`pindrop: ${passed} passed`);

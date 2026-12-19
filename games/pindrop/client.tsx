@@ -199,6 +199,14 @@ function ReadyPhase({ view, serverNow }: PhaseProps) {
         <div className="mt-2 text-muted">
           Get ready{left > 0 ? ` · ${left}` : ""}
         </div>
+        {view.pack && (
+          <div className="mt-3">
+            <span className="pd-tag">
+              <span aria-hidden>{view.pack.emoji}</span>
+              {view.pack.label} pack
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

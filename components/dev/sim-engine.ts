@@ -4,6 +4,7 @@
 
 import type { ComponentType } from "react";
 import type { GameCtx, GameDef } from "@/shared/game";
+import type { Settings } from "@/shared/settings";
 import type { GameClientProps } from "@/shared/client-game";
 import { AVATARS, PLAYER_COLORS, type GameResult, type Player } from "@/shared/types";
 
@@ -37,6 +38,7 @@ export class SimEngine {
     readonly Client: AnyClient,
     n: number,
     private onChange: () => void,
+    settings: Settings = {},
   ) {
     this.players = Array.from({ length: n }, (_, i) => ({
       id: `p${i}`,
@@ -50,7 +52,7 @@ export class SimEngine {
       players: this.players.map((p) => ({ ...p })),
       player: (id) => this.players.find((p) => p.id === id) ?? (id === SPECTATOR.id ? SPECTATOR : undefined),
       random: Math.random,
-      settings: {},
+      settings,
       memory: {},
       emit: (event, opts) => {
         const data = clone(event);

@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 import { CATALOG, CATALOG_BY_ID } from "@/games/catalog";
 import { SIM_LOADERS } from "@/games/sim-registry";
 import type { GameDef } from "@/shared/game";
+import type { Settings } from "@/shared/settings";
 import type { Player } from "@/shared/types";
 import { SimEngine, SPECTATOR, type AnyClient } from "./sim-engine";
 import { Avatar } from "@/components/Avatar";
@@ -24,7 +25,7 @@ import { Avatar } from "@/components/Avatar";
 /** The simulator has no network. */
 const simRtt = () => 0;
 
-export function Simulator({ gameId, initialPlayers }: { gameId: string; initialPlayers: number }) {
+export function Simulator({ gameId, initialPlayers, settings }: { gameId: string; initialPlayers: number; settings?: Settings }) {
   const meta = CATALOG_BY_ID[gameId];
   const router = useRouter();
   const [loaded, setLoaded] = useState<{ def: GameDef; Client: AnyClient } | null>(null);
@@ -42,12 +43,13 @@ export function Simulator({ gameId, initialPlayers }: { gameId: string; initialP
       .then(([s, c]) => {
         if (cancelled) return;
         setLoaded({ def: s.default, Client: c.default });
-        setEngine(new SimEngine(s.default, c.default, initialPlayers, bump));
+        setEngine(new SimEngine(s.default, c.default, initialPlayers, bump, settings));
       })
       .catch((e) => !cancelled && setLoadError(String(e)));
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gameId, initialPlayers]);
 
   // Drive tick() like the room server does.
@@ -57,7 +59,7 @@ export function Simulator({ gameId, initialPlayers }: { gameId: string; initialP
   }, [engine]);
 
   const restart = (n: number) => {
-    if (loaded) setEngine(new SimEngine(loaded.def, loaded.Client, n, bump));
+    if (loaded) setEngine(new SimEngine(loaded.def, loaded.Client, n, bump, settings));
   };
 
   // Expose the scripting hook.

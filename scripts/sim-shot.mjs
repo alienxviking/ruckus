@@ -1,7 +1,7 @@
 // Drive the dev simulator (/dev/<game>) headlessly and take screenshots.
 // Needs `next dev` on localhost:3000 (or BASE_URL). Uses installed Edge.
 //
-//   node scripts/sim-shot.mjs <gameId> [--n 3] [--width 420] [--out .shots/<gameId>] [--steps steps.json]
+//   node scripts/sim-shot.mjs <gameId> [--n 3] [--width 420] [--out .shots/<gameId>] [--steps steps.json] [--settings '{"rounds":5}']
 //
 // steps.json is an array run in order. Supported steps:
 //   { "shot": "name" }                                full-page screenshot -> <out>/<NN>-name.png
@@ -39,6 +39,7 @@ const n = Number(opt("n", 3));
 const width = Number(opt("width", 420));
 const out = opt("out", join(".shots", gameId));
 const stepsFile = opt("steps", null);
+const settingsJson = opt("settings", null);
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 mkdirSync(out, { recursive: true });
 
@@ -62,7 +63,7 @@ const rel = async (loc, x, y) => {
 
 let failed = false;
 try {
-  await page.goto(`${BASE}/dev/${gameId}?n=${n}`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE}/dev/${gameId}?n=${n}${settingsJson ? `&settings=${encodeURIComponent(settingsJson)}` : ""}`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector('[data-sim-ready="1"]', { timeout: 60_000 });
   await page.getByLabel("Frame width").selectOption(String(width));
   await page.waitForTimeout(300);

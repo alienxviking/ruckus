@@ -78,6 +78,44 @@ export type Tag = "City" | "Landmark" | "Nature" | "History" | "Pilgrimage" | "C
 
 export type Phase = "ready" | "guess" | "reveal" | "final";
 
+/** Themed packs the host can pick. "all" plays from every place. */
+export const PACKS = [
+  { id: "all", label: "Everything", emoji: "🗺️" },
+  { id: "cities", label: "Cities", emoji: "🏙️" },
+  { id: "wonders", label: "Monuments & history", emoji: "🏛️" },
+  { id: "wild", label: "Nature & mountains", emoji: "🏔️" },
+  { id: "faith", label: "Pilgrimage", emoji: "🛕" },
+  { id: "northeast", label: "Northeast", emoji: "🌿" },
+  { id: "south", label: "South India", emoji: "🌴" },
+] as const;
+export type PackId = (typeof PACKS)[number]["id"];
+
+const NORTHEAST = ["Assam", "Meghalaya", "Manipur", "Mizoram", "Nagaland", "Arunachal", "Tripura", "Sikkim"];
+const SOUTH = ["Tamil Nadu", "Kerala", "Karnataka", "Andhra Pradesh", "Telangana", "Puducherry", "Lakshadweep", "Andaman", "Nicobar"];
+
+export function packOf(id: unknown): (typeof PACKS)[number] {
+  return PACKS.find((p) => p.id === id) ?? PACKS[0];
+}
+
+export function inPack(p: Place, pack: PackId): boolean {
+  switch (pack) {
+    case "cities":
+      return p.tag === "City";
+    case "wonders":
+      return p.tag === "Landmark" || p.tag === "History" || p.tag === "Famous for";
+    case "wild":
+      return p.tag === "Nature" || p.tag === "Mountains";
+    case "faith":
+      return p.tag === "Pilgrimage";
+    case "northeast":
+      return NORTHEAST.some((s) => p.state.includes(s));
+    case "south":
+      return SOUTH.some((s) => p.state.includes(s));
+    default:
+      return true;
+  }
+}
+
 export interface Pin {
   lat: number;
   lon: number;
@@ -105,6 +143,8 @@ export interface RoundResult {
 
 export interface PinDropView {
   phase: Phase;
+  /** The pack's label and emoji, or null for "Everything". */
+  pack: { label: string; emoji: string } | null;
   round: number;
   rounds: number;
   endsAt: number;

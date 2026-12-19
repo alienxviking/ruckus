@@ -1,7 +1,16 @@
 import type { GameConfig } from "../../shared/settings";
+import { PACKS } from "./shared";
 
 export const config: GameConfig = {
   settings: [
+    {
+      kind: "choice",
+      key: "pack",
+      label: "Pack",
+      options: PACKS.map((p) => ({ value: p.id, label: `${p.emoji} ${p.label}` })),
+      default: "all",
+      hint: "Pick a theme, or play from every place.",
+    },
     {
       kind: "choice",
       key: "rounds",

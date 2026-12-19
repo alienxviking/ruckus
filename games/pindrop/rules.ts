@@ -10,6 +10,7 @@ export const rules: GameRules = {
   goal: "Put your pin as close as you can to the real place, every round.",
   flow: [
     "Each game is 8 places (the host can pick 5 or 12): cities, monuments, lakes, passes, cricket grounds.",
+    "The host can pick a pack: Cities, Monuments & history, Nature & mountains, Pilgrimage, Northeast or South India. Or play from every place.",
     "The map has state borders but no names. Everyone has 25 seconds (the host can pick 15 or 40) to drop a pin.",
     "Move your pin as much as you like, then lock it in. A pin you placed but didn't lock still counts when time runs out.",
     "Pins stay secret until the reveal. Then the real spot appears with everyone's pins and how far off they were.",
