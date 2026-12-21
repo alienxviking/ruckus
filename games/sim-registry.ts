@@ -44,6 +44,7 @@ export const SIM_LOADERS: Record<string, () => Promise<Loaded>> = {
   seeds: () => Promise.all([import("./seeds/server"), import("./seeds/client")]),
   flip: () => Promise.all([import("./flip/server"), import("./flip/client")]),
   ladder: () => Promise.all([import("./ladder/server"), import("./ladder/client")]),
+  doppel: () => Promise.all([import("./doppel/server"), import("./doppel/client")]),
   deepcut: () => Promise.all([import("./deepcut/server"), import("./deepcut/client")]),
   linkup: () => Promise.all([import("./linkup/server"), import("./linkup/client")]),
   miniludo: () => Promise.all([import("./miniludo/server"), import("./miniludo/client")]),
