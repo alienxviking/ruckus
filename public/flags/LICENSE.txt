@@ -1,0 +1,1 @@
+Flag images from flag-icons by Panayiotis Lipiridis (https://github.com/lipis/flag-icons), MIT License.

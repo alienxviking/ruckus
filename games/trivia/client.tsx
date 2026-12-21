@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { GameClientProps } from "@/shared/client-game";
 import type { Player } from "@/shared/types";
-import { Note, StatusBanner, TimerBar, useSecondsLeft } from "@/components/game-ui";
+import { Note, StatusBanner, TimerBar, useSecondsLeft, useTv } from "@/components/game-ui";
 import { feedback, sfx } from "@/lib/feedback";
 import type { PlayerLine, TriviaAction, TriviaView } from "./server";
+import type { PublicPic } from "./shared";
 import { CATEGORIES, LETTERS, STREAK_CAP, fmt } from "./shared";
 import { FinalScreen } from "./final";
 import { Leaderboard, Lineup, LockedIn, SoloStats } from "./standings";
@@ -149,6 +150,7 @@ export default function TriviaRush({
                 <h2 id={questionId} className="font-display text-xl leading-snug font-bold text-balance @lg:text-2xl">
                   {q.text}
                 </h2>
+                {q.pic && <QuestionPic pic={q.pic} accent={accent} />}
                 <div className="mt-3 flex items-center gap-2.5">
                   <div className="min-w-0 flex-1">
                     <TimerBar
@@ -328,7 +330,9 @@ function Intro({
         }}
       >
         <span className="label">
-          {view.total} questions · {Math.min(view.total, CATEGORIES.length)} categories
+          {view.pack
+            ? `${view.pack.emoji} ${view.pack.label} · ${view.total} questions`
+            : `${view.total} questions · ${Math.min(view.total, CATEGORIES.length)} categories`}
         </span>
         <h2 className="font-display text-3xl font-black @lg:text-4xl">Get ready!</h2>
         <div
@@ -385,4 +389,46 @@ function liveText(view: TriviaView, mine: PlayerLine | null, myChoice: number | 
       return `Game over. ${how} ${mine.score} points, ${mine.correct} of ${view.asked} correct.`;
     }
   }
+}
+
+/** The picture for an emoji, flag or state-outline question. */
+function QuestionPic({ pic, accent }: { pic: PublicPic; accent: string }) {
+  const tv = useTv();
+  const h = tv ? "h-56" : "h-32 @lg:h-40";
+  return (
+    <div className="mt-3 grid place-items-center rounded-2xl border border-line bg-panel-2/60 p-3 @lg:p-4">
+      {pic.kind === "emoji" && (
+        <div
+          role="img"
+          aria-label="Emoji clue"
+          className={`text-center leading-tight tracking-widest select-none ${tv ? "text-8xl" : "text-5xl @lg:text-6xl"}`}
+        >
+          {pic.text}
+        </div>
+      )}
+      {pic.kind === "flag" && (
+        // eslint-disable-next-line @next/next/no-img-element -- tiny static SVG, no optimisation needed
+        <img
+          src={`/flags/${pic.code}.svg`}
+          alt="A country's flag"
+          className={`${h} aspect-[4/3] w-auto rounded-md object-cover shadow-lg ring-1 ring-white/15`}
+          draggable={false}
+        />
+      )}
+      {pic.kind === "shape" && (
+        <svg viewBox="-3 -3 106 106" className={`${h} aspect-square w-auto`} role="img" aria-label="An Indian state's outline">
+          <path
+            d={pic.d}
+            transform={`translate(${(100 - pic.w) / 2} ${(100 - pic.h) / 2})`}
+            fill={accent}
+            fillOpacity={0.85}
+            stroke="#fff"
+            strokeWidth={1}
+            strokeLinejoin="round"
+            style={{ filter: `drop-shadow(0 0 12px ${accent}88)` }}
+          />
+        </svg>
+      )}
+    </div>
+  );
 }

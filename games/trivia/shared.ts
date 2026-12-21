@@ -25,6 +25,10 @@ export const CATEGORIES = [
   "Art & Music",
   "Maths & Logic",
   "Film & Books",
+  "Bollywood",
+  "Cricket",
+  "Desi",
+  "Internet & Games",
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
@@ -44,7 +48,39 @@ export const CATEGORY_EMOJI: Record<Category, string> = {
   "Art & Music": "🎨",
   "Maths & Logic": "🧮",
   "Film & Books": "🎬",
+  Bollywood: "💃",
+  Cricket: "🏏",
+  Desi: "🪔",
+  "Internet & Games": "🎮",
 };
+
+/** Themed packs the host picks in the lobby. Mixed draws from every category. */
+export const PACKS = [
+  { id: "mixed", label: "Mixed", emoji: "🎲", cats: [] as readonly Category[] },
+  { id: "bolly", label: "Bolly Night", emoji: "💃", cats: ["Bollywood"] },
+  { id: "cricket", label: "Cricket", emoji: "🏏", cats: ["Cricket"] },
+  { id: "desi", label: "Desi", emoji: "🪔", cats: ["Desi"] },
+  { id: "brainy", label: "Brainy", emoji: "🧠", cats: ["Science", "Space", "Maths & Logic", "History", "Nature & Animals", "Language & Words"] },
+  { id: "world", label: "World & flags", emoji: "🌍", cats: ["Geography"] },
+  { id: "tech", label: "Internet & Tech", emoji: "🎮", cats: ["Technology", "Internet & Games"] },
+] as const satisfies readonly { id: string; label: string; emoji: string; cats: readonly Category[] }[];
+export type PackId = (typeof PACKS)[number]["id"];
+
+export function packOf(id: unknown): (typeof PACKS)[number] {
+  return PACKS.find((p) => p.id === id) ?? PACKS[0];
+}
+
+/** The categories a pack plays from. */
+export function packCats(id: unknown): readonly Category[] {
+  const p = packOf(id);
+  return p.cats.length ? p.cats : CATEGORIES;
+}
+
+/** A picture as the client gets it: a state's outline travels with its question. */
+export type PublicPic = { kind: "emoji"; text: string } | { kind: "flag"; code: string } | { kind: "shape"; d: string; w: number; h: number };
+
+/** A picture shown with a question. Flags and state outlines are drawn by the client. */
+export type Pic = { kind: "emoji"; text: string } | { kind: "flag"; code: string } | { kind: "state"; id: string };
 
 export const LETTERS = ["A", "B", "C", "D"] as const;
 

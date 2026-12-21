@@ -2,13 +2,17 @@ import { pick, shuffle, topScorers, type GameCtx, type GameDef } from "../../sha
 import { readSettings } from "../../shared/settings";
 import { TEAMS, splitTeams } from "../../shared/teams";
 import { config } from "./config";
-import { QUESTIONS } from "./data";
+import { QUESTIONS, type Question } from "./data";
+import { STATE_SHAPES } from "./shapes";
 import {
   ABANDON_MS,
-  CATEGORIES,
   INTRO_MS,
   REVEAL_MS,
   fmt,
+  packCats,
+  packOf,
+  type PackId,
+  type PublicPic,
   speedPoints,
   streakBonus,
   type Category,
@@ -70,6 +74,8 @@ export interface TriviaState {
   emptySince: number | null;
   /** Red vs Blue (host setting, 2+ players): the ids on each team. Null in solo mode. */
   teams: [string[], string[]] | null;
+  /** The host's pack (older saved games have none: mixed). */
+  pack?: PackId;
   /** Team scores before the current reveal (for the "+gain" animation). */
   prevTeamScores: [number, number];
 }
@@ -81,6 +87,7 @@ export interface PublicQuestion {
   choices: string[];
   cat: Category;
   diff: Difficulty;
+  pic?: PublicPic;
 }
 
 export interface PlayerLine {
@@ -120,6 +127,8 @@ export interface TriviaView {
   /** 1-based number of the current (or upcoming) question. */
   qNum: number;
   total: number;
+  /** The pack being played, or null for Mixed. */
+  pack: { label: string; emoji: string } | null;
   endsAt: number;
   phaseMs: number;
   /** Time to answer each question. */
@@ -152,14 +161,16 @@ export function questionKey(text: string): string {
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
   return (h >>> 0).toString(36);
 }
-const KEYS = QUESTIONS.map((qq) => questionKey(qq.q));
+/** A question's memory key: its text, plus its picture when it has one (flag questions share a text). */
+export const keyOf = (qq: Question) => questionKey(qq.pic ? `${qq.q}|${JSON.stringify(qq.pic)}` : qq.q);
+const KEYS = QUESTIONS.map(keyOf);
 const KNOWN = new Set(KEYS);
 /**
  * How many recently asked questions a room remembers (~9 bytes each as JSON, well under the
  * room's memory budget). Bigger than the bank, so a room never sees a repeat until it has
  * been through every question; after that the least recently asked come back first.
  */
-export const MEMORY_CAP = 1500;
+export const MEMORY_CAP = 1800;
 
 /** The room's asked question keys, oldest first (junk and retired questions dropped). */
 function seenList(memory: Record<string, unknown>): string[] {
@@ -175,7 +186,7 @@ function remember(memory: Record<string, unknown>, id: number) {
   memory.seen = list.slice(-MEMORY_CAP);
 }
 
-function pickQuestions(random: () => number, total: number, memory: Record<string, unknown>): Picked[] {
+function pickQuestions(random: () => number, total: number, memory: Record<string, unknown>, pack: PackId = "mixed"): Picked[] {
   // age[id]: -1 = never asked in this room, else its place in the memory (0 = longest ago).
   const seenAt = new Map<string, number>();
   seenList(memory).forEach((k, i) => seenAt.set(k, i));
@@ -185,7 +196,7 @@ function pickQuestions(random: () => number, total: number, memory: Record<strin
 
   // One question per category (shuffled), so a game spans as many categories as possible.
   // A category with nothing new left steps aside for one that still has unseen questions.
-  const order = shuffle([...CATEGORIES], random).filter((c) => BY_CAT[c]?.length);
+  const order = shuffle([...packCats(pack)], random).filter((c) => BY_CAT[c]?.length);
   const usedCats = new Set<string>();
   const out: Picked[] = [];
   for (let i = 0; i < total; i++) {
@@ -209,7 +220,7 @@ function pickQuestions(random: () => number, total: number, memory: Record<strin
       choices = right.length ? right : oldest.slice(0, 3);
     }
     if (!choices.length) {
-      choices = QUESTIONS.map((_, id) => id).filter((id) => !used.has(id));
+      choices = order.flatMap((c) => BY_CAT[c] ?? []).filter((id) => !used.has(id));
       if (!choices.length) break;
     }
     const id = pick(choices, random);
@@ -344,7 +355,12 @@ function advance(s: TriviaState, ctx: GameCtx) {
 
 function publicQuestion(p: Picked): PublicQuestion {
   const src = QUESTIONS[p.id];
-  return { text: src.q, choices: p.order.map((i) => src.choices[i]), cat: src.cat, diff: src.diff };
+  const out: PublicQuestion = { text: src.q, choices: p.order.map((i) => src.choices[i]), cat: src.cat, diff: src.diff };
+  if (src.pic?.kind === "state") {
+    const shape = STATE_SHAPES[src.pic.id];
+    if (shape) out.pic = { kind: "shape", ...shape };
+  } else if (src.pic) out.pic = src.pic;
+  return out;
 }
 
 function teamLines(s: TriviaState, teams: [string[], string[]], revealing: boolean): [TeamLine, TeamLine] {
@@ -366,12 +382,14 @@ export const trivia: GameDef<TriviaState, unknown> = {
     const ids = ctx.players.map((p) => p.id);
     const now = ctx.now();
     const set = readSettings(config.settings, ctx.settings);
-    const qs = pickQuestions(ctx.random, Number(set.questions), ctx.memory);
+    const pack = packOf(set.pack).id;
+    const qs = pickQuestions(ctx.random, Number(set.questions), ctx.memory, pack);
     return {
       phase: "intro",
       ids,
       qs,
       questionMs: Number(set.seconds) * 1000,
+      pack,
       round: 0,
       startedAt: now,
       endsAt: now + INTRO_MS,
@@ -446,6 +464,7 @@ export const trivia: GameDef<TriviaState, unknown> = {
       phase: s.phase,
       qNum: Math.min(s.round + 1, s.qs.length),
       total: s.qs.length,
+      pack: s.pack && s.pack !== "mixed" ? { label: packOf(s.pack).label, emoji: packOf(s.pack).emoji } : null,
       endsAt: s.endsAt,
       phaseMs: s.phase === "question" ? s.questionMs : PHASE_MS[s.phase],
       questionMs: s.questionMs,

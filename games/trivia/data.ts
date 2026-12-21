@@ -8,6 +8,11 @@
 import { q, type Question } from "./question";
 import { BANK_A } from "./bank-a";
 import { BANK_B } from "./bank-b";
+import { BANK_BOLLY } from "./bank-bolly";
+import { BANK_CRICKET } from "./bank-cricket";
+import { BANK_DESI } from "./bank-desi";
+import { BANK_INTERNET } from "./bank-internet";
+import { BANK_PICS } from "./bank-pics";
 
 export type { Question };
 
@@ -231,4 +236,4 @@ const CORE: readonly Question[] = [
 ];
 
 /** Every question: the original set plus the larger banks. */
-export const QUESTIONS: readonly Question[] = [...CORE, ...BANK_A, ...BANK_B];
+export const QUESTIONS: readonly Question[] = [...CORE, ...BANK_A, ...BANK_B, ...BANK_BOLLY, ...BANK_CRICKET, ...BANK_DESI, ...BANK_INTERNET, ...BANK_PICS];

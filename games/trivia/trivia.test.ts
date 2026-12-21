@@ -1,6 +1,6 @@
 import { assert, makeTestCtx } from "../../shared/testing";
 import type { GameResult } from "../../shared/types";
-import game, { MEMORY_CAP, questionKey, teamScores, type Phase, type TriviaState, type TriviaView } from "./server";
+import game, { MEMORY_CAP, keyOf, teamScores, type Phase, type TriviaState, type TriviaView } from "./server";
 import { QUESTIONS } from "./data";
 import {
   ABANDON_MS,
@@ -10,6 +10,8 @@ import {
   QUESTION_MS,
   REVEAL_MS,
   TOTAL_QUESTIONS,
+  PACKS,
+  packCats,
   speedPoints,
   streakBonus,
 } from "./shared";
@@ -86,8 +88,10 @@ const noThrow = <T>(fn: () => T, label: string): T => {
   const texts = new Set<string>();
   for (const q of QUESTIONS) {
     assert(q.q.trim() === q.q && q.q.length >= 10 && q.q.length <= 120, `question length: ${q.q}`);
-    assert(!texts.has(q.q.toLowerCase()), `duplicate question: ${q.q}`);
-    texts.add(q.q.toLowerCase());
+    const key = (q.pic ? `${q.q}|${JSON.stringify(q.pic)}` : q.q).toLowerCase();
+    assert(!texts.has(key), `duplicate question: ${key}`);
+    texts.add(key);
+    if (q.pic?.kind === "emoji") assert(q.pic.text.trim().length > 0 && !/[\u{1F1E6}-\u{1F1FF}]/u.test(q.pic.text), `emoji clue (no flag emojis): ${q.q}`);
     assert(q.choices.length === 4, `4 choices: ${q.q}`);
     const lower = q.choices.map((c) => c.trim().toLowerCase());
     assert(new Set(lower).size === 4, `choices must be distinct: ${q.q}`);
@@ -101,7 +105,11 @@ const noThrow = <T>(fn: () => T, label: string): T => {
   }
   const counts = CATEGORIES.map((c) => QUESTIONS.filter((q) => q.cat === c).length);
   assert(Math.min(...counts) >= 12, "every category has at least 12 questions");
-  assert(Math.max(...counts) - Math.min(...counts) <= 3, "categories are spread evenly");
+  for (const p of PACKS) {
+    const n = QUESTIONS.filter((q) => (packCats(p.id) as readonly string[]).includes(q.cat)).length;
+    assert(n >= 80, `${p.label} pack needs >= 80 questions (has ${n})`);
+  }
+  assert(QUESTIONS.length <= MEMORY_CAP, `memory (${MEMORY_CAP}) must cover the whole bank (${QUESTIONS.length})`);
   for (const c of CATEGORIES) {
     for (const d of DIFFICULTIES) {
       const n = QUESTIONS.filter((q) => q.cat === c && q.diff === d).length;
@@ -537,7 +545,7 @@ function playThrough(t: Harness, s: TriviaState) {
 }
 {
   const memory: Record<string, unknown> = {};
-  const keys = QUESTIONS.map((q) => questionKey(q.q));
+  const keys = QUESTIONS.map(keyOf);
   const distinct = new Set(keys).size;
   const seen = new Set<string>();
   let asked = 0;
@@ -603,7 +611,7 @@ function playThrough(t: Harness, s: TriviaState) {
   playThrough(t, s);
   assert((memory.seen as string[]).length === TOTAL_QUESTIONS, "junk dropped, asked kept");
   const big: Record<string, unknown> = {
-    seen: Array.from({ length: MEMORY_CAP + 50 }, (_, i) => questionKey(QUESTIONS[i % QUESTIONS.length].q)),
+    seen: Array.from({ length: MEMORY_CAP + 50 }, (_, i) => keyOf(QUESTIONS[i % QUESTIONS.length])),
   };
   const u = makeTestCtx(2, 4, {}, 0, big);
   const s2: TriviaState = game.setup(u.ctx);
@@ -695,6 +703,33 @@ function teamRound(t: Harness, s: TriviaState, redRight: boolean, blueRight: boo
   const s: TriviaState = game.setup(t.ctx);
   playThrough(t, s);
   assert(t.result!.winners.length === 0, "0-0: no winners");
+}
+
+// ---------- Packs and pictures ----------
+{
+  for (const p of PACKS) {
+    const t = makeTestCtx(2, 11, { pack: p.id, questions: 15 }, 0, {});
+    const s: TriviaState = game.setup(t.ctx);
+    assert(s.qs.length === 15 && new Set(s.qs.map((x) => x.id)).size === 15, `${p.label}: 15 different questions`);
+    const cats = packCats(p.id) as readonly string[];
+    assert(s.qs.every((x) => cats.includes(QUESTIONS[x.id].cat)), `${p.label}: only its own categories`);
+    const v = game.view(s, "p0", t.ctx) as TriviaView;
+    assert(p.id === "mixed" ? v.pack === null : v.pack?.label === p.label, `${p.label}: view names the pack`);
+  }
+  // A state question sends its outline; a flag sends its code; the client never sees the state id.
+  const stateId = QUESTIONS.findIndex((q) => q.pic?.kind === "state");
+  const flagId = QUESTIONS.findIndex((q) => q.pic?.kind === "flag");
+  for (const id of [stateId, flagId]) {
+    const t = makeTestCtx(2, 5, {}, 0, {});
+    const s: TriviaState = game.setup(t.ctx);
+    s.qs[0] = { id, order: [0, 1, 2, 3], answer: 0 };
+    t.advance(INTRO_MS);
+    game.tick!(s, t.ctx);
+    const v = game.view(s, "p0", t.ctx) as TriviaView;
+    const pic = v.question?.pic;
+    if (id === stateId) assert(pic?.kind === "shape" && pic.d.startsWith("M") && !JSON.stringify(v).includes('"state"'), "state outline sent");
+    else assert(pic?.kind === "flag" && /^[a-z]{2}$/.test(pic.code), "flag code sent");
+  }
 }
 
 console.log("trivia: memory and team tests passed");

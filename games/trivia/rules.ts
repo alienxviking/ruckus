@@ -9,10 +9,12 @@ export const rules: GameRules = {
   win: "Most points after the last question",
   goal: "Score the most points by answering trivia questions correctly and quickly.",
   flow: [
+    "The host picks a pack: Mixed (a bit of everything), Bolly Night, Cricket, Desi, Brainy, World & flags, or Internet & Tech.",
+    "Some questions come with a picture: guess the film or app from emojis, name a country from its flag, or a state from its outline.",
     "After a 3-second countdown, everyone sees the same question with four answers.",
     "You have 15 seconds to lock in one answer (the host can change this). The question closes early once everyone has answered.",
     "The right answer and everyone's points are shown for 5 seconds.",
-    "There are 10 questions by default (the host can pick 5 or 15), each from a different category where possible. They start easy and get harder toward the end.",
+    "There are 10 questions by default (the host can pick 5 or 15), each from a different category where the pack has several. They start easy and get harder toward the end.",
     "After the last question you see the final standings and a recap of every answer.",
     "Red vs Blue (host setting): players are split into two random teams. Everyone still answers for themselves, and the strip at the top shows both team totals live.",
   ],

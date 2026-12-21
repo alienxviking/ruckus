@@ -1,0 +1,161 @@
+// Bollywood questions for Trivia Rush's "Bolly Night" pack (server-only). Correct answer first.
+// Stable, well-established facts only: no box-office numbers, nothing "latest" or "current".
+import { emoji, q, type Question } from "./question";
+
+const B = "Bollywood";
+const FILM = "Which film do these emojis spell out?";
+const SONG = "Which song do these emojis spell out?";
+
+export const BANK_BOLLY: readonly Question[] = [
+  // ── Guess the film / song from emojis ──
+  emoji(B, "easy", "🎓🎓🎓🤪", FILM, "3 Idiots", "Chhichhore", "Student of the Year", "Rang De Basanti"),
+  emoji(B, "easy", "🤼👧👧🥇", FILM, "Dangal", "Sultan", "Mary Kom", "Chak De! India"),
+  emoji(B, "easy", "🏑👩👩🏆", FILM, "Chak De! India", "Dangal", "Mary Kom", "Iqbal"),
+  emoji(B, "easy", "🚂🕺💃🎶", SONG, "Chaiyya Chaiyya", "Tujhe Dekha To", "Kajra Re", "Dola Re Dola"),
+  emoji(B, "easy", "⭐⭐🌍👦🎨", FILM, "Taare Zameen Par", "Stanley Ka Dabba", "I Am Kalam", "Chillar Party"),
+  emoji(B, "easy", "👽☀️👦🖥️", FILM, "Koi... Mil Gaya", "Krrish", "Ra.One", "Mr. India"),
+  emoji(B, "easy", "🚽❤️📖", FILM, "Toilet: Ek Prem Katha", "Pad Man", "Badhaai Ho", "Bala"),
+  emoji(B, "easy", "🩺🤗🔫", FILM, "Munna Bhai M.B.B.S.", "Golmaal", "Dhamaal", "Jolly LLB"),
+  emoji(B, "easy", "🏍️💨🏍️💨🚓", FILM, "Dhoom", "Race", "Don", "Bang Bang!"),
+  emoji(B, "easy", "🏃🏃🏃", FILM, "Bhaag Milkha Bhaag", "Mary Kom", "Gold", "M.S. Dhoni: The Untold Story"),
+  emoji(B, "easy", "🏏🏆1️⃣9️⃣8️⃣3️⃣", FILM, "83", "Lagaan", "Iqbal", "M.S. Dhoni: The Untold Story"),
+  emoji(B, "easy", "😊😢👪🚁", FILM, "Kabhi Khushi Kabhie Gham...", "Hum Saath-Saath Hain", "Baghban", "Kal Ho Naa Ho"),
+  emoji(B, "easy", "💧💧🌧️💃", SONG, "Tip Tip Barsa Paani", "Chaiyya Chaiyya", "Kajra Re", "Sheila Ki Jawani"),
+  emoji(B, "easy", "⬛🕶️💃🕺", SONG, "Kala Chashma", "London Thumakda", "Badtameez Dil", "Gallan Goodiyaan"),
+  emoji(B, "easy", "🏍️👬🤝🎶", SONG, "Yeh Dosti", "Mehbooba Mehbooba", "Mere Sapno Ki Rani", "Pal Pal Dil Ke Paas"),
+  emoji(B, "easy", "1️⃣2️⃣❌➡️👮", FILM, "12th Fail", "Super 30", "Chhichhore", "3 Idiots"),
+  emoji(B, "easy", "❤️🤪", FILM, "Dil To Pagal Hai", "Dil Se..", "Dil Chahta Hai", "Dilwale"),
+  emoji(B, "easy", "🦁👮", FILM, "Singham", "Dabangg", "Rowdy Rathore", "Sooryavanshi"),
+  emoji(B, "easy", "🔥🐴💃🔫👬", FILM, "Sholay", "Deewaar", "Karan Arjun", "Don"),
+
+  emoji(B, "medium", "🏏🌾💰👑", FILM, "Lagaan", "Iqbal", "83", "Jannat"),
+  emoji(B, "medium", "🏰👻🌀💃", FILM, "Bhool Bhulaiyaa", "Stree", "Golmaal Again", "Raaz"),
+  emoji(B, "medium", "👩👻🌙🚪✍️", FILM, "Stree", "Bhoot", "Raaz", "Golmaal Again"),
+  emoji(B, "medium", "🚂🌼🌾💍", FILM, "Dilwale Dulhania Le Jayenge", "Kuch Kuch Hota Hai", "Pardes", "Hum Aapke Hain Koun..!"),
+  emoji(B, "medium", "🏀✉️👧💔", FILM, "Kuch Kuch Hota Hai", "Mohabbatein", "Dil To Pagal Hai", "Kabhi Khushi Kabhie Gham..."),
+  emoji(B, "medium", "👽📻🛕❓", FILM, "PK", "Koi... Mil Gaya", "OMG: Oh My God!", "Krrish"),
+  emoji(B, "medium", "🎹🕶️🐰🔫", FILM, "Andhadhun", "Drishyam", "Badla", "Kahaani"),
+  emoji(B, "medium", "🤰🔍🚕🌉", FILM, "Kahaani", "Andhadhun", "Talaash", "Raazi"),
+  emoji(B, "medium", "🤿🪂🐂🚗", FILM, "Zindagi Na Milegi Dobara", "Dil Chahta Hai", "Yeh Jawaani Hai Deewani", "Dil Dhadakne Do"),
+  emoji(B, "medium", "👰💔✈️🗼", FILM, "Queen", "English Vinglish", "Tanu Weds Manu", "Piku"),
+  emoji(B, "medium", "👩🗽🔤🍬", FILM, "English Vinglish", "Queen", "Piku", "Kahaani"),
+  emoji(B, "medium", "🙏🐒👧🤐", FILM, "Bajrangi Bhaijaan", "Sultan", "Ek Tha Tiger", "Kick"),
+  emoji(B, "medium", "🕉️☮️🕉️", FILM, "Om Shanti Om", "Main Hoon Na", "Karan Arjun", "Rab Ne Bana Di Jodi"),
+  emoji(B, "medium", "🚀👨‍🔬💡🏘️", FILM, "Swades", "Lakshya", "Chak De! India", "Rang De Basanti"),
+  emoji(B, "medium", "🏏🚂🎫🚁", FILM, "M.S. Dhoni: The Untold Story", "83", "Iqbal", "Kai Po Che!"),
+  emoji(B, "medium", "🍬🙉🤐❤️", FILM, "Barfi!", "Black", "Paa", "My Name Is Khan"),
+  emoji(B, "medium", "🍾🪔💔👸", FILM, "Devdas", "Saawariya", "Hum Dil De Chuke Sanam", "Bajirao Mastani"),
+  emoji(B, "medium", "📸🧠📝💪", FILM, "Ghajini", "Andhadhun", "Drishyam", "Talaash"),
+  emoji(B, "medium", "🎂🎉🔁🎶", SONG, "Baar Baar Din Yeh Aaye", "Yeh Dosti", "Mere Sapno Ki Rani", "Pal Pal Dil Ke Paas"),
+  emoji(B, "medium", "👰👰🚂🔀", FILM, "Laapataa Ladies", "Queen", "Badhaai Ho", "Tanu Weds Manu"),
+
+  emoji(B, "hard", "✈️🔫👩🦸‍♀️", FILM, "Neerja", "Raazi", "Mardaani", "Mary Kom"),
+  emoji(B, "hard", "🏔️🎒👓💒", FILM, "Yeh Jawaani Hai Deewani", "Wake Up Sid", "Dil Dhadakne Do", "Kal Ho Naa Ho"),
+  emoji(B, "hard", "🌧️🏚️👹🪙", FILM, "Tumbbad", "Stree", "Bulbbul", "Pari"),
+  emoji(B, "hard", "👟💍💒🐶", FILM, "Hum Aapke Hain Koun..!", "Hum Saath-Saath Hain", "Dilwale Dulhania Le Jayenge", "Vivah"),
+  emoji(B, "hard", "🔥🛣️", FILM, "Agneepath", "Deewaar", "Shahenshah", "Zanjeer"),
+  emoji(B, "hard", "🪁✂️👬👬", FILM, "Kai Po Che!", "Rock On!!", "Dil Chahta Hai", "Chhichhore"),
+
+  // ── Famous dialogues ──
+  q(B, "easy", "Which film has the line 'Kitne aadmi the?'", "Sholay", "Deewaar", "Don", "Shaan"),
+  q(B, "easy", "'Mere paas maa hai' is from which film?", "Deewaar", "Trishul", "Zanjeer", "Namak Halaal"),
+  q(B, "easy", "'Bade bade deshon mein aisi chhoti chhoti baatein...' is from which film?", "Dilwale Dulhania Le Jayenge", "Kuch Kuch Hota Hai", "Dil To Pagal Hai", "Pardes"),
+  q(B, "easy", "'Don ko pakadna mushkil hi nahi, namumkin hai' is from which film?", "Don", "Shaan", "Deewaar", "Dhoom"),
+  q(B, "easy", "Which film made 'Aal izz well' a catchphrase?", "3 Idiots", "Munna Bhai M.B.B.S.", "Chhichhore", "PK"),
+  q(B, "easy", "Which film made 'How's the josh?' a national catchphrase?", "Uri: The Surgical Strike", "Shershaah", "Border", "Raazi"),
+  q(B, "easy", "'Thappad se darr nahi lagta sahab, pyaar se lagta hai' is from which film?", "Dabangg", "Wanted", "Ready", "Singham"),
+  q(B, "easy", "'Main apni favourite hoon!' is from which film?", "Jab We Met", "Cocktail", "Love Aaj Kal", "Queen"),
+  q(B, "easy", "'Mere Karan Arjun aayenge' is from which film?", "Karan Arjun", "Ram Lakhan", "Koyla", "Baazigar"),
+  q(B, "medium", "'Rishte mein toh hum tumhare baap lagte hain' is from which film?", "Shahenshah", "Agneepath", "Coolie", "Deewaar"),
+  q(B, "medium", "Which film has Sunny Deol's 'Tareekh pe tareekh' courtroom outburst?", "Damini", "Ghayal", "Ghatak", "Gadar: Ek Prem Katha"),
+  q(B, "medium", "'Haar kar jeetne wale ko ___ kehte hain.' Fill in the blank.", "Baazigar", "Sikandar", "Khiladi", "Badshah"),
+  q(B, "medium", "'Utha le re baba... mereko nahi, in dono ko' is from which film?", "Hera Pheri", "Welcome", "Golmaal", "Bhagam Bhag"),
+  q(B, "hard", "'Pushpa, I hate tears' is from which film?", "Amar Prem", "Anand", "Kati Patang", "Aradhana"),
+  q(B, "hard", "'Babumoshai, zindagi badi honi chahiye, lambi nahi' is from which film?", "Anand", "Amar Prem", "Namak Haraam", "Safar"),
+  q(B, "hard", "'Hum jahan khade ho jaate hain, line wahin se shuru hoti hai' is from which film?", "Kaalia", "Coolie", "Laawaris", "Muqaddar Ka Sikandar"),
+
+  // ── Songs ──
+  q(B, "easy", "The song 'Tum Hi Ho' is from which film?", "Aashiqui 2", "Rockstar", "Ek Villain", "Kabir Singh"),
+  q(B, "easy", "'Badtameez Dil' is from which film?", "Yeh Jawaani Hai Deewani", "Cocktail", "Ae Dil Hai Mushkil", "Rockstar"),
+  q(B, "easy", "'Lungi Dance' is a song from which film?", "Chennai Express", "Dilwale", "Happy New Year", "Ra.One"),
+  q(B, "easy", "'Apna Time Aayega' is from which film?", "Gully Boy", "Rock On!!", "Rockstar", "Aashiqui 2"),
+  q(B, "easy", "'Jhoome Jo Pathaan' is from which film?", "Pathaan", "Jawan", "War", "Tiger 3"),
+  q(B, "medium", "'Chaiyya Chaiyya' is from which film?", "Dil Se..", "Taal", "Bombay", "Pardes"),
+  q(B, "medium", "'Kajra Re' is from which film?", "Bunty Aur Babli", "Salaam Namaste", "Dhoom", "Kabhi Alvida Naa Kehna"),
+  q(B, "medium", "'Gallan Goodiyaan' is from which film?", "Dil Dhadakne Do", "Zindagi Na Milegi Dobara", "Kapoor & Sons", "Yeh Jawaani Hai Deewani"),
+  q(B, "medium", "Which song from 'RRR' won the Oscar for Best Original Song?", "Naatu Naatu", "Dosti", "Komuram Bheemudo", "Etthara Jenda"),
+  q(B, "medium", "'Kesariya' is from which film?", "Brahmastra", "Shershaah", "Rocky Aur Rani Kii Prem Kahaani", "Animal"),
+  q(B, "hard", "'Pal Pal Dil Ke Paas' is from which 1973 film?", "Blackmail", "Aradhana", "Sharmilee", "Kati Patang"),
+  q(B, "hard", "'Gulabi Aankhen' (1970) is from which Rajesh Khanna film?", "The Train", "Aradhana", "Anand", "Safar"),
+
+  // ── Directors ──
+  q(B, "easy", "Who directed 'Munna Bhai M.B.B.S.', '3 Idiots' and 'PK'?", "Rajkumar Hirani", "Karan Johar", "Aditya Chopra", "Ashutosh Gowariker"),
+  q(B, "easy", "Who directed 'Baahubali' and 'RRR'?", "S. S. Rajamouli", "Prashanth Neel", "Shankar", "Mani Ratnam"),
+  q(B, "easy", "Who directed 'Devdas', 'Bajirao Mastani' and 'Padmaavat'?", "Sanjay Leela Bhansali", "Ashutosh Gowariker", "Karan Johar", "Farah Khan"),
+  q(B, "easy", "Who directed the 'Golmaal' films and 'Singham'?", "Rohit Shetty", "David Dhawan", "Anees Bazmee", "Priyadarshan"),
+  q(B, "medium", "Who directed 'Dilwale Dulhania Le Jayenge' (1995)?", "Aditya Chopra", "Yash Chopra", "Karan Johar", "Sooraj Barjatya"),
+  q(B, "medium", "Which film was Karan Johar's debut as a director?", "Kuch Kuch Hota Hai", "Kabhi Khushi Kabhie Gham...", "Kal Ho Naa Ho", "Kabhi Alvida Naa Kehna"),
+  q(B, "medium", "Who directed 'Sholay' (1975)?", "Ramesh Sippy", "Yash Chopra", "Manmohan Desai", "Prakash Mehra"),
+  q(B, "medium", "Who directed 'Laapataa Ladies'?", "Kiran Rao", "Zoya Akhtar", "Gauri Shinde", "Meghna Gulzar"),
+  q(B, "hard", "Who directed 'Dangal'?", "Nitesh Tiwari", "Ali Abbas Zafar", "Kabir Khan", "Rakeysh Omprakash Mehra"),
+  q(B, "hard", "Who directed the original 'Hera Pheri' (2000)?", "Priyadarshan", "Neeraj Vora", "David Dhawan", "Rohit Shetty"),
+  q(B, "hard", "Who directed 'Andhadhun'?", "Sriram Raghavan", "Sujoy Ghosh", "Neeraj Pandey", "Anurag Kashyap"),
+  q(B, "hard", "Who directed 'English Vinglish'?", "Gauri Shinde", "Kiran Rao", "Zoya Akhtar", "Reema Kagti"),
+
+  // ── Music ──
+  q(B, "easy", "Who composed the music for 'Dil Se..', 'Taal' and 'Rang De Basanti'?", "A. R. Rahman", "Pritam", "Shankar-Ehsaan-Loy", "Vishal-Shekhar"),
+  q(B, "medium", "Composer R. D. Burman was affectionately known by what nickname?", "Pancham", "Dada", "Bappi", "Chintu"),
+  q(B, "medium", "Which composer scored 'Jab We Met', 'Barfi!' and 'Yeh Jawaani Hai Deewani'?", "Pritam", "Amit Trivedi", "Vishal-Shekhar", "Sachin-Jigar"),
+  q(B, "medium", "Who sang the title song of 'Kal Ho Naa Ho'?", "Sonu Nigam", "Udit Narayan", "Shaan", "Kumar Sanu"),
+  q(B, "medium", "Which lyricist shared the Oscar for 'Jai Ho' with A. R. Rahman?", "Gulzar", "Javed Akhtar", "Prasoon Joshi", "Irshad Kamil"),
+  q(B, "hard", "Who composed the music of 'Dilwale Dulhania Le Jayenge'?", "Jatin-Lalit", "Nadeem-Shravan", "Anu Malik", "Shankar-Ehsaan-Loy"),
+
+  // ── Iconic characters & roles ──
+  q(B, "easy", "Who played Baburao Ganpatrao Apte in 'Hera Pheri'?", "Paresh Rawal", "Johnny Lever", "Om Puri", "Rajpal Yadav"),
+  q(B, "easy", "In 'Baahubali', who kills Amarendra Baahubali?", "Kattappa", "Bhallaladeva", "Bijjaladeva", "Shivagami"),
+  q(B, "easy", "Who played Basanti in 'Sholay'?", "Hema Malini", "Jaya Bachchan", "Rekha", "Zeenat Aman"),
+  q(B, "easy", "Who played 'Poo' in 'Kabhi Khushi Kabhie Gham...'?", "Kareena Kapoor", "Kajol", "Rani Mukerji", "Preity Zinta"),
+  q(B, "easy", "Who played Circuit, Munna Bhai's loyal sidekick?", "Arshad Warsi", "Boman Irani", "Paresh Rawal", "Sanjay Mishra"),
+  q(B, "easy", "Which actor played the villain Mogambo?", "Amrish Puri", "Amjad Khan", "Prem Chopra", "Gulshan Grover"),
+  q(B, "easy", "Who played boxer Mary Kom in her 2014 biopic?", "Priyanka Chopra", "Kangana Ranaut", "Anushka Sharma", "Deepika Padukone"),
+  q(B, "easy", "Which actor is nicknamed 'Mr. Perfectionist'?", "Aamir Khan", "Akshay Kumar", "Hrithik Roshan", "Ajay Devgn"),
+  q(B, "medium", "In '3 Idiots', what is Rancho's real name?", "Phunsukh Wangdu", "Ranchoddas Chanchad", "Chatur Ramalingam", "Raju Rastogi"),
+  q(B, "medium", "Which actor played Gabbar Singh in 'Sholay'?", "Amjad Khan", "Amrish Puri", "Pran", "Prem Chopra"),
+  q(B, "medium", "Who played Tina in 'Kuch Kuch Hota Hai'?", "Rani Mukerji", "Kajol", "Preity Zinta", "Karisma Kapoor"),
+  q(B, "medium", "Amitabh Bachchan's 'angry young man' roles were most often named what?", "Vijay", "Raj", "Rahul", "Prem"),
+  q(B, "medium", "The villain 'Crime Master Gogo' appears in which comedy?", "Andaz Apna Apna", "Hera Pheri", "Chupke Chupke", "Gol Maal"),
+  q(B, "hard", "The bald villain Shakaal appears in which 1980 film?", "Shaan", "Karz", "Qurbani", "Dostana"),
+  q(B, "hard", "Anupam Kher's villain Dr. Dang appears in which 1986 film?", "Karma", "Tezaab", "Ram Lakhan", "Hero"),
+
+  // ── Debuts ──
+  q(B, "easy", "Which 2012 film launched Alia Bhatt, Varun Dhawan and Sidharth Malhotra?", "Student of the Year", "2 States", "Highway", "Main Tera Hero"),
+  q(B, "easy", "Hrithik Roshan's debut as a lead came in which 2000 film?", "Kaho Naa... Pyaar Hai", "Fiza", "Mission Kashmir", "Koi... Mil Gaya"),
+  q(B, "medium", "Which 1988 film gave Aamir Khan his first lead role?", "Qayamat Se Qayamat Tak", "Dil", "Raakh", "Jo Jeeta Wohi Sikandar"),
+  q(B, "medium", "Which 1989 film gave Salman Khan his first lead role?", "Maine Pyar Kiya", "Hum Aapke Hain Koun..!", "Saajan", "Baaghi"),
+  q(B, "hard", "Shah Rukh Khan made his film debut in which 1992 film?", "Deewana", "Baazigar", "Darr", "Karan Arjun"),
+  q(B, "hard", "Amitabh Bachchan's first film, released in 1969, was?", "Saat Hindustani", "Anand", "Zanjeer", "Bombay to Goa"),
+
+  // ── Remakes, sources & franchises ──
+  q(B, "easy", "'Kabir Singh' is a Hindi remake of which Telugu film?", "Arjun Reddy", "Geetha Govindam", "Eega", "Magadheera"),
+  q(B, "easy", "'Laal Singh Chaddha' is an adaptation of which Hollywood film?", "Forrest Gump", "Cast Away", "Rain Man", "The Pursuit of Happyness"),
+  q(B, "medium", "Ajay Devgn's 'Drishyam' remade a hit from which language?", "Malayalam", "Tamil", "Telugu", "Marathi"),
+  q(B, "medium", "'Devdas' is based on a novel by which author?", "Sarat Chandra Chattopadhyay", "Rabindranath Tagore", "Bankim Chandra Chattopadhyay", "Munshi Premchand"),
+  q(B, "medium", "'Krrish' (2006) is a sequel to which film?", "Koi... Mil Gaya", "Kaho Naa... Pyaar Hai", "Lakshya", "Ra.One"),
+  q(B, "hard", "'Hera Pheri' (2000) was a remake of which Malayalam film?", "Ramji Rao Speaking", "Manichitrathazhu", "Drishyam", "Premam"),
+  q(B, "hard", "'Bhool Bhulaiyaa' (2007) was a remake of which Malayalam film?", "Manichitrathazhu", "Ramji Rao Speaking", "Drishyam", "Premam"),
+
+  // ── Awards ──
+  q(B, "easy", "India's highest film honour is named after which pioneer?", "Dadasaheb Phalke", "Satyajit Ray", "Raj Kapoor", "V. Shantaram"),
+  q(B, "hard", "Who became the first Indian to win an Oscar, for costume design on 'Gandhi'?", "Bhanu Athaiya", "Satyajit Ray", "A. R. Rahman", "Resul Pookutty"),
+
+  // ── Films & plots ──
+  q(B, "medium", "In 'Mr. India', what colour of light makes the invisible hero visible?", "Red", "Blue", "Green", "Yellow"),
+  q(B, "medium", "In Hrishikesh Mukherjee's 'Gol Maal' (1979), the hero invents a fake what?", "A twin brother", "A rich uncle", "A wife", "A college degree"),
+  q(B, "medium", "Which film tells of a man who cut a path through a hill with a hammer and chisel?", "Manjhi - The Mountain Man", "Swades", "Pad Man", "Lagaan"),
+  q(B, "medium", "'Airlift' (2016) is about evacuating Indians from which country?", "Kuwait", "Iraq", "Yemen", "Libya"),
+  q(B, "medium", "In 'Rang De Basanti', the friends act in a film about which revolutionary?", "Bhagat Singh", "Subhas Chandra Bose", "Mangal Pandey", "Tantia Tope"),
+  q(B, "hard", "In 'Chupke Chupke', Dharmendra's professor poses as what?", "A driver", "A cook", "A gardener", "A postman"),
+  q(B, "hard", "Which 1983 satire has a chaotic 'Mahabharata' stage scene?", "Jaane Bhi Do Yaaro", "Chashme Buddoor", "Angoor", "Katha"),
+  q(B, "hard", "Gulzar's comedy 'Angoor' is based on which Shakespeare play?", "The Comedy of Errors", "Twelfth Night", "Much Ado About Nothing", "A Midsummer Night's Dream"),
+  q(B, "hard", "'Pad Man' is inspired by which real-life inventor?", "Arunachalam Muruganantham", "Anand Kumar", "Dashrath Manjhi", "Nambi Narayanan"),
+];
