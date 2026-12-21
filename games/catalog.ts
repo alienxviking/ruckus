@@ -9,6 +9,7 @@ import { meta as salvoMeta } from "./salvo/meta";
 import { meta as seedsMeta } from "./seeds/meta";
 import { meta as flipMeta } from "./flip/meta";
 import { meta as ladderMeta } from "./ladder/meta";
+import { meta as doppelMeta } from "./doppel/meta";
 import { meta as stackMeta } from "./stack/meta";
 import { meta as pairsMeta } from "./pairs/meta";
 import { meta as codewordMeta } from "./codeword/meta";
@@ -500,6 +501,7 @@ export const CATALOG: GameMeta[] = [
   closestMeta,
   pindropMeta,
   typeraceMeta,
+  doppelMeta,
 ];
 
 export const CATALOG_BY_ID: Record<string, GameMeta> = Object.fromEntries(

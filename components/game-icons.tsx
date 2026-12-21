@@ -43,6 +43,7 @@ import {
   CircleDot,
   ListTree,
   Layers,
+  Repeat2,
   Copy,
   Zap,
 } from "lucide-react";
@@ -177,6 +178,7 @@ const GLYPHS: Record<string, Glyph> = {
   pindrop: MapPin,
   typerace: Keyboard,
   stack: Layers,
+  doppel: Repeat2,
   pairs: Copy,
   codeword: SpellCheck,
   wordwheel: Orbit,

@@ -35,6 +35,7 @@ import { config as salvo } from "./salvo/config";
 import { config as seeds } from "./seeds/config";
 import { config as flip } from "./flip/config";
 import { config as ladder } from "./ladder/config";
+import { config as doppel } from "./doppel/config";
 import { config as deepcut } from "./deepcut/config";
 import { config as linkup } from "./linkup/config";
 import { config as miniludo } from "./miniludo/config";
@@ -85,6 +86,7 @@ export const GAME_CONFIG: Record<string, GameConfig> = {
   seeds,
   flip,
   ladder,
+  doppel,
   deepcut,
   linkup,
   miniludo,

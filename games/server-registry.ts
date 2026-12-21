@@ -34,6 +34,7 @@ import salvo from "./salvo/server";
 import seeds from "./seeds/server";
 import flip from "./flip/server";
 import ladder from "./ladder/server";
+import doppel from "./doppel/server";
 import deepcut from "./deepcut/server";
 import linkup from "./linkup/server";
 import miniludo from "./miniludo/server";
@@ -84,6 +85,7 @@ export const GAME_DEFS: Record<string, GameDef> = {
   seeds,
   flip,
   ladder,
+  doppel,
   deepcut,
   linkup,
   miniludo,

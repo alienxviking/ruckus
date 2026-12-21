@@ -57,6 +57,7 @@ const LOADERS: Record<string, () => Promise<{ default: AnyGameClient }>> = {
   seeds: () => import("./seeds/client"),
   flip: () => import("./flip/client"),
   ladder: () => import("./ladder/client"),
+  doppel: () => import("./doppel/client"),
   deepcut: () => import("./deepcut/client"),
   linkup: () => import("./linkup/client"),
   miniludo: () => import("./miniludo/client"),
