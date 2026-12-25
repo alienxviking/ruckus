@@ -189,6 +189,16 @@ const Word = memo(function Word({ w, done }: { w: string; done: boolean }) {
   );
 });
 
+/**
+ * Undo phone-keyboard "smart" substitutions so what was typed can match the plain-ASCII text:
+ * curly quotes and apostrophes, non-breaking spaces, and iOS's double-space full stop.
+ */
+function plain(value: string, word: string): string {
+  let v = value.replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u00A0\u2007\u202F]/g, " ");
+  if (v.endsWith(". ") && !word.endsWith(".") && v.slice(0, -2) === word) v = word + " ";
+  return v;
+}
+
 /** Index where the word containing `pos` starts (so a refresh resumes on a word boundary). */
 function wordStart(text: string, pos: number): number {
   if (pos <= 0) return 0;
@@ -212,6 +222,8 @@ function TypeBox({ view, act, isPlayer, serverNow, onPos }: PhaseProps & { onPos
   const [start] = useState(() => wordStart(text, view.mine?.pos ?? 0));
   const [wi, setWi] = useState(() => Math.max(0, starts.findIndex((s) => s >= start)));
   const [input, setInput] = useState("");
+  /** Space was pressed on a word with a mistake: show how to fix it. */
+  const [blocked, setBlocked] = useState(false);
   const [finished, setFinished] = useState(() => (view.mine?.pos ?? 0) >= text.length);
   const [doneMs, setDoneMs] = useState<number | null>(null);
   const [counts, setCounts] = useState(() => ({ keys: view.mine?.keys ?? 0, errs: view.mine?.errs ?? 0 }));
@@ -292,8 +304,9 @@ function TypeBox({ view, act, isPlayer, serverNow, onPos }: PhaseProps & { onPos
     el.classList.add("tr-shake");
   }
 
-  function onChange(value: string) {
+  function onChange(raw: string) {
     if (!racing) return;
+    let value = plain(raw, word);
     if (value.length > word.length + 10) return;
     const st = stats.current;
     // Count each new keystroke and whether it was right.
@@ -304,18 +317,33 @@ function TypeBox({ view, act, isPlayer, serverNow, onPos }: PhaseProps & { onPos
     }
     setCounts({ keys: st.keys, errs: st.errs });
     if (value.endsWith(" ")) {
-      const typed = value.slice(0, -1);
-      if (typed === word && !last) {
+      const typed = value.slice(0, -1).trimEnd();
+      // A space on an empty word does nothing (no double-space penalty).
+      if (!typed) {
+        if (input) setInput("");
+        return;
+      }
+      // Right word: move on. Also when it was right a moment ago and the phone keyboard
+      // "autocorrected" it as the space went in (Gboard ignores autocorrect=off: yaar -> year).
+      if ((typed === word || input === word) && !last) {
+        setBlocked(false);
         setWi(wi + 1);
         setInput("");
         report(starts[wi + 1] ?? text.length);
         return;
       }
-      shakeIt();
-      setInput(typed);
-      report(posFor(wi, typed));
-      return;
+      if (input === word && last) {
+        value = word;
+      } else {
+        // A mistake in the word: say so instead of silently refusing the space.
+        shakeIt();
+        setBlocked(true);
+        setInput(typed);
+        report(posFor(wi, typed));
+        return;
+      }
     }
+    if (blocked) setBlocked(false);
     if (last && value === word) {
       setInput(value);
       setFinished(true);
@@ -392,7 +420,7 @@ function TypeBox({ view, act, isPlayer, serverNow, onPos }: PhaseProps & { onPos
         )}
       </div>
       {isPlayer ? (
-        <MyStats view={view} pos={pos} serverNow={serverNow} keys={counts.keys} errs={counts.errs} finished={finished} doneMs={doneMs} />
+        <MyStats view={view} pos={pos} serverNow={serverNow} keys={counts.keys} errs={counts.errs} finished={finished} doneMs={doneMs} blocked={blocked} />
       ) : (
         <SpectatorNote>Watch the track: everyone’s typing the same text.</SpectatorNote>
       )}
@@ -415,7 +443,7 @@ function Countdown({ view, serverNow }: { view: TypeRaceView; serverNow: () => n
   );
 }
 
-function MyStats({ view, pos, serverNow, keys, errs, finished, doneMs }: { view: TypeRaceView; pos: number; serverNow: () => number; keys: number; errs: number; finished: boolean; doneMs: number | null }) {
+function MyStats({ view, pos, serverNow, keys, errs, finished, doneMs, blocked }: { view: TypeRaceView; pos: number; serverNow: () => number; keys: number; errs: number; finished: boolean; doneMs: number | null; blocked: boolean }) {
   useTicker(250);
   const elapsed = doneMs ?? (view.phase === "race" ? Math.max(0, Math.min(serverNow(), view.endsAt) - view.startAt) : 0);
   const items: [string, string][] = [
@@ -436,8 +464,8 @@ function MyStats({ view, pos, serverNow, keys, errs, finished, doneMs }: { view:
           </div>
         ))}
       </div>
-      <div className="text-sm text-muted">
-        {finished ? "🏁 Done! Waiting for the others…" : view.phase === "count" ? "Tap the text, then type when it says Go." : "Space moves to the next word once it’s right."}
+      <div className={`text-sm ${blocked && !finished ? "font-semibold text-rose-300" : "text-muted"}`} aria-live="polite">
+        {finished ? "🏁 Done! Waiting for the others…" : view.phase === "count" ? "Tap the text, then type when it says Go." : blocked ? "Fix the red letters first (Backspace), then Space." : "Space moves to the next word once it’s right."}
       </div>
     </div>
   );

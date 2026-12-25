@@ -93,7 +93,7 @@ try {
       const c = step.fill;
       const f = frame(c.player ?? 0);
       const input = c.label ? f.getByLabel(c.label).first() : f.locator(c.selector ?? "input").first();
-      await input.fill(c.text);
+      await input.fill(c.eval ? await page.evaluate((code) => String((0, eval)(code)), c.eval) : c.text);
       if (c.enter) await input.press("Enter");
     } else if ("type" in step) {
       const c = step.type;
