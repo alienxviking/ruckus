@@ -5,6 +5,7 @@ import type { GameClientProps } from "@/shared/client-game";
 import type { Player } from "@/shared/types";
 import { Note, StatusBanner, TimerBar, useSecondsLeft, useTv } from "@/components/game-ui";
 import { feedback, sfx } from "@/lib/feedback";
+import { sendRatingNote } from "@/lib/rate-game";
 import type { PlayerLine, TriviaAction, TriviaView } from "./server";
 import type { PublicPic } from "./shared";
 import { CATEGORIES, LETTERS, STREAK_CAP, fmt } from "./shared";
@@ -161,7 +162,8 @@ export default function TriviaRush({
                     />
                   </div>
                   {revealing ? (
-                    <span className="shrink-0 text-xs text-muted tabular-nums">
+                    <span className="flex shrink-0 items-center gap-2 text-xs text-muted tabular-nums">
+                      <FlagButton text={q.text} answer={q.choices[view.answer ?? 0] ?? ""} />
                       {qNum < view.total ? "Next in" : "Results in"} {secs}s
                     </span>
                   ) : (
@@ -392,6 +394,31 @@ function liveText(view: TriviaView, mine: PlayerLine | null, myChoice: number | 
 }
 
 /** The picture for an emoji, flag or state-outline question. */
+/** Questions this tab already flagged (so a re-render or a repeat doesn't send twice). */
+const flagged = new Set<string>();
+
+/** "🚩 Wrong?" on the reveal: sends the question to the stats page's notes, anonymously. Not on the TV. */
+function FlagButton({ text, answer }: { text: string; answer: string }) {
+  const tv = useTv();
+  const [sent, setSent] = useState(() => flagged.has(text));
+  if (tv) return null;
+  if (sent) return <span className="text-emerald-300">Thanks, we&apos;ll check it</span>;
+  return (
+    <button
+      type="button"
+      className="rounded-full border border-white/10 px-2 py-0.5 text-muted transition hover:border-rose-300/50 hover:text-rose-200"
+      title="Answer looks wrong? Tell us"
+      onClick={() => {
+        flagged.add(text);
+        setSent(true);
+        sendRatingNote("trivia", `🚩 ${text} → ${answer}`);
+      }}
+    >
+      🚩 Wrong?
+    </button>
+  );
+}
+
 function QuestionPic({ pic, accent }: { pic: PublicPic; accent: string }) {
   const tv = useTv();
   const h = tv ? "h-56" : "h-32 @lg:h-40";
