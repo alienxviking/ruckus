@@ -2,6 +2,7 @@ import { assert, makeTestCtx } from "../../shared/testing";
 import type { Settings } from "../../shared/settings";
 import game, { bank, pickPuzzles, type GroupUpState } from "./server";
 import { BANK } from "./bank";
+import { BANK_MORE } from "./bank-more";
 import { PUZZLE_MS, READY_MS, REVEAL_MS, puzzleScore, type GroupUpView } from "./shared";
 
 function start(n: number, seed = 7, settings: Settings = {}, memory: Record<string, unknown> = {}) {
@@ -42,7 +43,7 @@ function oneAway(g: G, id: string, a = 0, b = 1) {
     assert(new Set(words).size === 16, `16 distinct words in ${p.groups[0].title}`);
     assert(words.every((w) => /^[A-Z]+( [A-Z]+)?$/.test(w) && w.length <= 10), "tile-friendly words");
   }
-  assert(BANK.length === all.length, "parsed everything");
+  assert(BANK.length + BANK_MORE.length === all.length, "parsed everything");
 }
 
 // ---------- puzzle picking: seeded, shuffled, no repeats in a room ----------
@@ -52,13 +53,13 @@ function oneAway(g: G, id: string, a = 0, b = 1) {
   const mem: Record<string, unknown> = {};
   const seen = new Set<string>();
   for (let k = 0; k < 40; k++) for (const p of pickPuzzles(3, r, mem)) {
-    assert(!seen.has(p.id) || seen.size >= 100, "no repeats until the bank runs low");
+    assert(!seen.has(p.id) || seen.size >= 200, "no repeats until the bank runs low");
     seen.add(p.id);
     assert(p.words.length === 16 && p.groups.every((g) => g.w.length === 4), "puzzle shape");
     const all = p.groups.flatMap((g) => g.w).sort((a, b) => a - b);
     assert(all.join(",") === Array.from({ length: 16 }, (_, i) => i).join(","), "groups cover every tile once");
   }
-  assert((mem.used as string[]).length <= 100, "memory capped");
+  assert((mem.used as string[]).length <= 200, "memory capped");
   const a = start(1, 99);
   const b = start(3, 99);
   assert(JSON.stringify(a.s.puzzles) === JSON.stringify(b.s.puzzles), "same seed, same puzzles (daily)");

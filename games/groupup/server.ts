@@ -1,6 +1,7 @@
 import { shuffle, topScorers, type GameCtx, type GameDef } from "../../shared/game";
 import { readSettings } from "../../shared/settings";
 import { BANK } from "./bank";
+import { BANK_MORE } from "./bank-more";
 import { config } from "./config";
 import {
   AWAY_MS,
@@ -57,7 +58,7 @@ export interface GroupUpState {
 
 const GAME = "Group Up";
 /** How many recent puzzle ids a room remembers so it doesn't repeat them. */
-const MEMORY_CAP = 100;
+const MEMORY_CAP = 200;
 
 function hash(s: string): string {
   let h = 2166136261;
@@ -69,7 +70,7 @@ function hash(s: string): string {
 let parsed: { id: string; groups: { title: string; words: string[] }[] }[] | null = null;
 export function bank() {
   if (!parsed)
-    parsed = BANK.map((lines) => {
+    parsed = [...BANK, ...BANK_MORE].map((lines) => {
       const groups = lines.map((line) => {
         const [title, list] = line.split(" | ");
         return { title, words: list.split(", ") };
