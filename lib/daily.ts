@@ -47,15 +47,21 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-/** Today's games: a stable shuffle of DAILY_GAMES keyed by the date. */
+/** The word games people love most: in every daily from DAILY_FIXED_FROM on, before the rotating pick. */
+export const DAILY_FIXED = ["linkup", "groupup"];
+const DAILY_FIXED_FROM = "2026-12-27";
+
+/** Today's games: a stable shuffle of DAILY_GAMES keyed by the date (from 27 Dec 2026: Link Up, Group Up + one more). */
 export function dailyGames(day: string): string[] {
   // Solo games only: the daily runs without bots.
-  const pool = [...new Set(DAILY_GAMES)].filter((id) => (CATALOG_BY_ID[id]?.minPlayers ?? 2) <= 1);
-  return pool
+  const solo = (id: string) => (CATALOG_BY_ID[id]?.minPlayers ?? 2) <= 1;
+  const fixed = day >= DAILY_FIXED_FROM ? DAILY_FIXED.filter(solo) : [];
+  const pool = [...new Set(DAILY_GAMES)].filter((id) => solo(id) && !fixed.includes(id));
+  const rest = pool
     .map((id) => ({ id, k: hash(`${day}|${id}`) }))
     .sort((a, b) => a.k - b.k)
-    .slice(0, DAILY_COUNT)
     .map((x) => x.id);
+  return [...fixed, ...rest].slice(0, DAILY_COUNT);
 }
 
 /** Seed for a game's ctx.random: same puzzle for everyone today. */
