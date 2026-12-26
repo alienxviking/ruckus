@@ -356,7 +356,17 @@ export class RuckusRoom extends Server<Env> {
         night: this.night,
       };
       try {
-        if (JSON.stringify(this.memory).length < 40_000) snap.memory = this.memory;
+        // Keep as many games' memories as fit the budget (storage values max out at 128 KiB).
+        const kept: Record<string, Record<string, unknown>> = {};
+        let room = 80_000;
+        for (const [id, mem] of Object.entries(this.memory)) {
+          const size = JSON.stringify(mem).length;
+          if (size <= room) {
+            kept[id] = mem;
+            room -= size;
+          }
+        }
+        snap.memory = kept;
       } catch {
         /* not saved */
       }

@@ -170,7 +170,7 @@ const KNOWN = new Set(KEYS);
  * room's memory budget). Bigger than the bank, so a room never sees a repeat until it has
  * been through every question; after that the least recently asked come back first.
  */
-export const MEMORY_CAP = 1800;
+export const MEMORY_CAP = 2800;
 
 /** The room's asked question keys, oldest first (junk and retired questions dropped). */
 function seenList(memory: Record<string, unknown>): string[] {

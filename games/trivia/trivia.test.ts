@@ -569,7 +569,7 @@ function playThrough(t: Harness, s: TriviaState) {
   const list = memory.seen as string[];
   assert(Array.isArray(list) && list.length === Math.min(distinct, MEMORY_CAP), "memory holds every asked key");
   const bytes = JSON.stringify(memory).length;
-  assert(bytes < 20_000, `memory stays small (${bytes} bytes)`);
+  assert(bytes < 32_000, `memory stays small (${bytes} bytes)`);
 
   // Bank exhausted: the next game recycles the least recently asked questions first.
   const oldest = new Set(list.slice(0, Math.ceil(list.length / 3)));

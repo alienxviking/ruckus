@@ -13,6 +13,12 @@ import { BANK_CRICKET } from "./bank-cricket";
 import { BANK_DESI } from "./bank-desi";
 import { BANK_INTERNET } from "./bank-internet";
 import { BANK_PICS } from "./bank-pics";
+import { BANK_BOLLY2 } from "./bank-bolly2";
+import { BANK_BRAINY } from "./bank-brainy";
+import { BANK_CRICKET2 } from "./bank-cricket2";
+import { BANK_DESI2 } from "./bank-desi2";
+import { BANK_TECH2 } from "./bank-tech2";
+import { BANK_WORLD } from "./bank-world";
 
 export type { Question };
 
@@ -236,4 +242,5 @@ const CORE: readonly Question[] = [
 ];
 
 /** Every question: the original set plus the larger banks. */
-export const QUESTIONS: readonly Question[] = [...CORE, ...BANK_A, ...BANK_B, ...BANK_BOLLY, ...BANK_CRICKET, ...BANK_DESI, ...BANK_INTERNET, ...BANK_PICS];
+export const QUESTIONS: readonly Question[] = [...CORE, ...BANK_A, ...BANK_B, ...BANK_BOLLY, ...BANK_CRICKET, ...BANK_DESI, ...BANK_INTERNET, ...BANK_PICS,
+  ...BANK_BOLLY2, ...BANK_BRAINY, ...BANK_CRICKET2, ...BANK_DESI2, ...BANK_TECH2, ...BANK_WORLD];
