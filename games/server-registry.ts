@@ -47,6 +47,7 @@ import stack from "./stack/server";
 import pairs from "./pairs/server";
 import codeword from "./codeword/server";
 import wordwheel from "./wordwheel/server";
+import anagram from "./anagram/server";
 import ninebox from "./ninebox/server";
 import groupup from "./groupup/server";
 
@@ -98,6 +99,7 @@ export const GAME_DEFS: Record<string, GameDef> = {
   pairs,
   codeword,
   wordwheel,
+  anagram,
   ninebox,
   groupup,
 };

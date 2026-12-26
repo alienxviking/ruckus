@@ -57,6 +57,7 @@ export const SIM_LOADERS: Record<string, () => Promise<Loaded>> = {
   pairs: () => Promise.all([import("./pairs/server"), import("./pairs/client")]),
   codeword: () => Promise.all([import("./codeword/server"), import("./codeword/client")]),
   wordwheel: () => Promise.all([import("./wordwheel/server"), import("./wordwheel/client")]),
+  anagram: () => Promise.all([import("./anagram/server"), import("./anagram/client")]),
   ninebox: () => Promise.all([import("./ninebox/server"), import("./ninebox/client")]),
   groupup: () => Promise.all([import("./groupup/server"), import("./groupup/client")]),
 };

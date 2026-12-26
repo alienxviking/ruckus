@@ -2,6 +2,7 @@
 // with the same stroke, so the whole set reads as one family. Keyed by catalog id.
 import {
   ALargeSmall,
+  Shuffle,
   Gem,
   Link2,
   Dice5,
@@ -182,6 +183,7 @@ const GLYPHS: Record<string, Glyph> = {
   pairs: Copy,
   codeword: SpellCheck,
   wordwheel: Orbit,
+  anagram: Shuffle,
   ninebox: Grid3x3,
   groupup: LayoutGrid,
 };

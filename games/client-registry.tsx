@@ -70,6 +70,7 @@ const LOADERS: Record<string, () => Promise<{ default: AnyGameClient }>> = {
   pairs: () => import("./pairs/client"),
   codeword: () => import("./codeword/client"),
   wordwheel: () => import("./wordwheel/client"),
+  anagram: () => import("./anagram/client"),
   ninebox: () => import("./ninebox/client"),
   groupup: () => import("./groupup/client"),
 };

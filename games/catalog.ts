@@ -14,6 +14,7 @@ import { meta as stackMeta } from "./stack/meta";
 import { meta as pairsMeta } from "./pairs/meta";
 import { meta as codewordMeta } from "./codeword/meta";
 import { meta as wordwheelMeta } from "./wordwheel/meta";
+import { meta as anagramMeta } from "./anagram/meta";
 import { meta as nineboxMeta } from "./ninebox/meta";
 import { meta as groupupMeta } from "./groupup/meta";
 import { meta as deepcutMeta } from "./deepcut/meta";
@@ -499,6 +500,7 @@ export const ALL_GAMES: GameMeta[] = [
   pairsMeta,
   codewordMeta,
   wordwheelMeta,
+  anagramMeta,
   nineboxMeta,
   groupupMeta,
   deepcutMeta,

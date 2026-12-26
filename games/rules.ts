@@ -52,6 +52,7 @@ export const RULES: Record<string, Loader> = {
   pairs: () => import("./pairs/rules"),
   codeword: () => import("./codeword/rules"),
   wordwheel: () => import("./wordwheel/rules"),
+  anagram: () => import("./anagram/rules"),
   ninebox: () => import("./ninebox/rules"),
   groupup: () => import("./groupup/rules"),
 };
