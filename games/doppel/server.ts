@@ -177,10 +177,11 @@ export const doppel: GameDef<DoppelState, unknown> = {
     mix(count).forEach((want, t) => {
       const all = PHRASES.map((p, i) => ({ p, i })).filter((x) => x.p.tier === t + 1);
       const fresh = all.filter((x) => !recent.includes(x.i));
-      const pool = shuffle(fresh.length >= want ? fresh : all, ctx.random);
+      // Unseen phrases first; only when a tier runs dry do older ones come back.
+      const pool = [...shuffle(fresh, ctx.random), ...shuffle(all.filter((x) => recent.includes(x.i)), ctx.random)];
       phrases.push(...pool.slice(0, want).map((x) => x.i));
     });
-    ctx.memory.recent = [...phrases, ...recent].slice(0, 16);
+    ctx.memory.recent = [...phrases, ...recent].slice(0, 100);
     const startsAt = ctx.now() + READY_MS;
     const ids = ctx.players.map((p) => p.id);
     const runs: Record<string, Run> = {};
