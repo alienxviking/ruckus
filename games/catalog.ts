@@ -51,7 +51,15 @@ export interface GameMeta {
   call?: boolean;
 }
 
-export const CATALOG: GameMeta[] = [
+/**
+ * Archived games: their code stays in the repo (and their tests still run), but they're off the
+ * site: no listing, no page, no sitemap entry, and rooms can't start them. Delete an id here to
+ * bring a game back.
+ */
+export const ARCHIVED: ReadonlySet<string> = new Set(["sketch", "letters", "snakes", "fib", "pixels", "outbreak", "snowball", "flags"]);
+
+/** Every game ever built, archived ones included. Use CATALOG for anything players see. */
+export const ALL_GAMES: GameMeta[] = [
   {
     id: "sketch",
     name: "Sketch Storm",
@@ -503,6 +511,9 @@ export const CATALOG: GameMeta[] = [
   typeraceMeta,
   doppelMeta,
 ];
+
+/** The games on the site. */
+export const CATALOG: GameMeta[] = ALL_GAMES.filter((g) => !ARCHIVED.has(g.id));
 
 export const CATALOG_BY_ID: Record<string, GameMeta> = Object.fromEntries(
   CATALOG.map((g) => [g.id, g]),

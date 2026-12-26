@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 
 // Stickers for "play one of these instead": [id, tilt].
 const PICKS: [string, string][] = [
-  ["snakes", "-6deg"],
-  ["sketch", "4deg"],
+  ["trivia", "-6deg"],
+  ["linkup", "4deg"],
   ["emojicharades", "-3deg"],
 ];
 

@@ -33,7 +33,7 @@ type Where = (typeof WHERE)[number]["id"];
 type Time = (typeof TIME)[number]["id"];
 
 /** Talking-friendly games that also shine on a video call. */
-const CALL_FRIENDLY = new Set(["impostor", "fib", "dial", "emojicharades", "mindmeld", "trivia", "letters", "sketch"]);
+const CALL_FRIENDLY = new Set(["impostor", "dial", "emojicharades", "mindmeld", "trivia", "doppel", "linkup"]);
 
 function picks(n: number, where: Where, time: Time, salt: number): GameMeta[] {
   const fits = CATALOG.filter((g) => n >= g.minPlayers && n <= g.maxPlayers && (time === "any" || g.minutes <= 5));
