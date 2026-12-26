@@ -713,6 +713,547 @@ topper list
 coaching class, coaching centre
 centre court
 law firm
+for ever
+dum aloo, dum biryani
+jeera aloo, jeera rice
+aloo samosa, aloo chaat, aloo gobi, aloo methi
+share auto
+auto stand, auto driver
+dance battle
+rap battle
+sleeping beauty
+natural beauty
+ginger beer
+root beer, root canal
+hard cash, hard ware
+petty cash
+police chief
+army chief
+head cook, head coach
+pure cotton, pure silk, pure gold, pure veg
+sweet curd, sweet lime, sweet lassi, sweet tooth
+fruit custard, fruit punch, fruit basket, fruit stall
+family dinner, family drama
+team dinner, team lead, team jersey
+farewell dinner, farewell party, farewell speech
+dragon fly
+high fashion, high tension, high profile, high speed, high tech, high drama, high energy
+fast fashion, fast bowling, fast charging
+pitch fork
+after glow, after thought, after noon
+feel good
+rock hard
+summer heat
+body heat
+hip hop
+party host
+rava idli, rava dosa
+malai kulfi, malai kofta
+pencil lead, pencil sharpener
+chicken leg, chicken momo, chicken kebab, chicken cutlet, chicken burger, chicken lollipop
+honey mustard
+cheese pizza, cheese slice, cheese toast, cheese sandwich
+veg pizza, veg thali, veg noodles, veg momo, veg pulao, veg biryani, veg cutlet, veg burger, veg sandwich
+laser pointer, laser printer
+car radio, car battery, car insurance
+fm radio
+tomato rasam, tomato sauce, tomato chutney
+tv remote, tv show, tv serial, tv channel
+ac remote, ac coach, ac bus
+house rent, house fly
+room rent, room heater
+job security, job search
+food security, food delivery
+odd semester
+even semester
+goal setting
+movie shooting, movie poster
+film shooting, film poster
+rough sketch
+dry skin, dry cough
+oily skin
+free speech, free period, free wifi
+victory speech
+full steam, full speed, full volume
+bar tender
+plain text
+second thought
+cherry tomato
+class topper, class notes, class average
+school topper, school crush, school tiffin
+world wide, world peace
+nation wide
+airline ticket
+biscuit packet
+business class, business plan, business trip
+cabinet minister
+ceiling fan
+charger cable
+deal breaker
+diet plan, diet chart
+filling station
+flow chart
+fund raiser
+garden party
+hat trick
+hotel lobby
+ketchup bottle
+landing page
+operation theatre
+payment gateway
+practice match, practice session
+question paper, question bank, question mark
+store manager
+supply chain
+take away, take off, take over
+whistle blower
+cable car, cable tv
+chief minister
+prime minister
+square root, square feet
+smart tv, smart casual
+colour tv
+serial killer, serial number
+paneer roll, paneer pakora, paneer pizza, paneer bhurji
+shahi paneer
+palak paneer
+matar paneer
+kadai paneer, kadai chicken
+chana masala
+chole bhature, chole kulche, chole chawal
+dal chawal
+rajma chawal, rajma rice
+mango lassi
+hakka noodles
+egg noodles, egg bhurji, egg yolk
+fried rice, fried chicken, fried egg
+deep fried
+pan fried
+momo stall
+tandoori roti, tandoori chicken
+rumali roti
+roti maker, roti sabzi
+sabzi mandi
+seekh kebab
+carrot halwa, carrot cake, carrot juice
+gajar halwa
+suji halwa
+moong halwa
+onion rings, onion dosa, onion pakora, onion raita
+red onion, red sauce
+spring onion
+cutting chai
+kulhad chai
+chai patti
+soy sauce
+chilli sauce
+hot sauce
+sauce bottle, sauce pan
+frying pan
+curry powder
+electric kettle, electric scooter, electric shock
+tea kettle, tea estate
+tawa pulao
+mixed veg, mixed fruit
+non veg
+mutton curry, mutton biryani
+prawn curry
+tiger prawn, tiger reserve
+french toast
+butter toast, butter paper
+masala toast
+bread jam, bread slice
+hostel life, hostel food, hostel wifi
+college library, college campus, college crush
+public library
+library fine
+lecture notes
+placement season, placement cell
+campus placement, campus life, campus tour
+senior citizen
+doubt session, doubt class
+tuition fees, tuition class
+home tuition, home delivery, home address, home gym, home stay, home baking, home screen
+notice period
+short notice
+grace period, grace marks
+saving grace
+bunk bed
+bucket list, bucket bath
+water bucket, water cooler, water heater, water mark, water sports
+ice bucket, ice breaker, ice candy
+steam iron
+iron rod
+cast iron
+wifi password
+battery life, battery low
+phone battery, phone stand
+touch screen, touch pad, touch wood
+final touch, final year, final exam
+status bar, status symbol
+social status, social network
+real life, real estate, real hero, real leather
+estate agent
+online class, online shopping, online payment, online exam, online gaming, online dating
+leather wallet, leather jacket, leather bag, leather strap
+fake leather, fake profile
+laptop bag, laptop charger
+gaming laptop
+mobile gaming, mobile network, mobile recharge, mobile internet
+search engine, search bar
+voice search, voice note, voice call, voice message, voice over
+inner voice, inner peace
+photo album, photo booth
+album cover
+loud speaker
+guest speaker
+speaker phone
+bluetooth speaker
+network issue
+recharge plan
+coupon code
+discount coupon
+student discount, student visa
+flash sale
+clearance sale
+sale price
+delivery date, delivery address
+email address, email id
+address proof
+id proof
+cricket kit
+kit bag
+tool kit
+sleeper coach, sleeper class, sleeper bus
+bowling alley
+spin bowling
+alley cat
+batting order, batting average
+penalty kick, penalty corner
+corner kick, corner shop, corner stone
+street corner
+badminton court, badminton racket
+chess club
+gym bag, gym trainer
+personal trainer
+yoga mat, yoga class
+power yoga, power tool, power saver
+half marathon, half century
+marathon runner
+front runner, front bench
+fitness band
+physical fitness
+control freak
+freak show
+protein shake, protein bar, protein powder
+mountain bike, mountain range
+price range, price hike
+lake side, lake view
+sea view, sea lion
+rear view
+beach party
+grass hopper
+lemon grass, lemon soda, lemon pickle
+bird watching, bird cage, bird nest
+rib cage
+white tiger, white elephant, white sauce
+peacock feather, peacock blue
+feather weight
+winter break, winter jacket, winter vacation
+fridge magnet
+mini fridge, mini bus, mini series
+sofa set, sofa bed, sofa cover, sofa cushion
+shower curtain
+curtain rod, curtain call
+mirror image
+side mirror, side berth
+roof top
+sun roof, sun stroke
+tin roof
+air cooler
+mixer grinder
+coffee grinder
+stainless steel
+steel bottle
+platform ticket, platform number
+railway platform
+upper berth
+lower berth
+luggage bag, luggage rack, luggage trolley
+hand luggage, hand over
+flight ticket, flight mode, flight attendant
+first flight, first cousin
+silent mode
+dark mode
+beast mode
+tourist visa, tourist spot, tourist trap
+visa interview
+foreign trip
+toll plaza, toll booth, toll free
+petrol pump, petrol price
+diesel engine
+flat tyre
+spare tyre
+tyre puncture
+bike helmet
+cab driver, cab ride
+taxi cab
+salary slip, salary hike
+monthly salary
+casual leave
+paid leave
+sales target
+target audience
+stress buster, stress ball
+exam stress, exam duty
+work stress, work culture
+stage fear
+secret crush, secret society
+crocodile tears
+happy tears
+mid night
+night fall, night canteen, night bus, night market, night lamp, night suit, night dress, night duty, night watch
+every day
+news letter
+basket ball
+shopping basket, shopping trolley
+volley ball
+lady bug
+gold smith
+sleep over, sleep mode, sleep cycle
+hang over
+cliff hanger
+left over, left hand
+turn over
+make over
+push cart, push button
+panic button, panic attack
+belly button
+button mushroom
+mushroom soup, mushroom cloud
+ration shop
+medical store
+general store, general knowledge
+bus pass, bus conductor
+late night
+spam call, spam mail, spam folder
+biryani masala
+chase scene
+cylinder booking
+split ac
+window ac
+ever after
+give away
+far away
+polling booth
+circuit breaker
+cold feet
+bare feet
+kebab roll
+straw berry, straw hat
+drinking straw
+paper straw, paper kite, paper napkin
+answer key
+right answer
+wrong answer, wrong number, wrong side
+profile picture
+low profile, low volume
+dating app
+speed dating, speed breaker, speed limit
+top speed
+internet speed
+milk chocolate, milk packet
+soda water
+cough syrup, cough drops
+sugar syrup, sugar candy
+hospital bed, hospital bill
+private hospital
+eye clinic
+dental clinic, dental floss, dental care
+health care, health insurance, health drink
+mental health, mental block, mental maths
+life insurance, life saver
+insurance policy
+privacy policy
+policy maker
+server down
+memory lane, memory loss
+muscle memory, muscle pull
+drone shot, drone camera
+printer ink
+ink pen, ink bottle
+pen stand, pen pal
+xerox shop, xerox copy
+cultural fest, cultural night
+tech fest, tech support, tech giant
+customer support, customer care
+support staff
+debate club
+quiz master, quiz night, quiz show
+pop quiz, pop culture
+drama club, drama queen
+beauty queen
+queen bee, queen size
+king size, king cobra
+batch mate, batch topper
+seminar hall
+snack bar
+evening snack, evening walk, evening show
+good evening
+missed call
+trend setter
+viral video, viral fever
+temple town, temple bell
+morning prayer, morning assembly, morning dew
+prayer hall
+kurta pyjama
+cotton kurta
+pyjama party
+blue jeans
+denim jacket
+formal shirt, formal wear, formal dress
+shirt button
+perfume bottle
+shampoo bottle
+catch phrase
+relay race
+skate park
+dew drop
+smoke alarm, smoke break, smoke screen
+ocean view, ocean floor
+jungle safari
+concrete jungle
+safari park
+stone age
+lotus pond
+branch manager
+energy drink
+solar energy, solar eclipse
+joy ride
+fun fact, fun fair
+fact check
+trust fund
+culture shock
+surprise party, surprise test
+birthday surprise, birthday wish
+client meeting
+joining bonus, joining date, joining letter
+bonus round
+remote work
+boondi raita, boondi ladoo
+dahi puri, dahi vada
+papdi chaat
+banana chips, banana shake
+almond milk, almond oil
+aisle seat
+cushion cover
+trash bin, trash talk
+small talk
+pep talk
+talk show
+garbage truck
+microwave oven
+rain storm
+sand stone
+lime stone
+mile stone
+extra mile, extra cheese
+wish list
+self study, self control, self defence, self respect, self made
+sandal wood
+kitchen ware
+pizza dough, pizza party, pizza slice
+dough nut
+nut shell
+grape juice, grape fruit
+musk melon
+goose berry, goose bumps
+dj night
+karaoke night
+cake cutting
+dumb charades
+card trick
+shock wave
+heat wave, heat stroke
+brain wave
+web server
+game server
+grilled sandwich, grilled chicken, grilled cheese
+pasta sauce
+screen guard
+back cover
+data plan
+charging cable
+volume button
+last bench
+sports day, sports meet, sports car
+annual day, annual function
+function hall
+alumni meet
+degree college
+vice principal, vice captain
+local train
+kite flying, kite festival
+flying fish, flying kiss, flying squad
+housing society, housing loan
+lift button
+vegetable market, vegetable oil
+jersey number
+cheer leader
+boxing ring
+kick boxing
+karate class
+lunar eclipse
+climate change
+loose change
+plastic bag, plastic bottle, plastic chair
+recycle bin
+cousin brother, cousin sister
+big sister
+attitude problem
+maths problem, maths teacher, maths exam
+problem solving
+chemistry lab
+physics lab, physics teacher
+history teacher
+gobi paratha
+methi paratha
+ferry ride
+camel ride, camel safari
+elephant ride
+bubble wrap, bubble tea, bubble gum
+chewing gum
+rubber band, rubber stamp
+stamp paper, stamp duty
+duty free
+heavy duty
+super glue
+glue gun
+marker pen
+permanent marker
+master stroke
+bullet proof, bullet train
+fool proof
+set dosa
+idli vada
+puri bhaji
+baby corn
+green salad, green chutney
+mint chutney, mint leaves
+pepper mint
+instant coffee, instant noodles
+quick reply
+passport photo
+lab exam, lab viva, lab record
+practical exam, practical file
+juice centre
+napkin holder
+tissue paper
+wet tissue
+watch strap
+cycle stand
+mic check, mic drop
+open mic
 `;
 
 /** Every phrase, "first second", in list order. */
