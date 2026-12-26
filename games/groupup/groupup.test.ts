@@ -1,6 +1,6 @@
 import { assert, makeTestCtx } from "../../shared/testing";
 import type { Settings } from "../../shared/settings";
-import game, { bank, pickPuzzles, type GroupUpState } from "./server";
+import game, { bank, fitsLevel, pickPuzzles, type GroupUpState } from "./server";
 import { BANK } from "./bank";
 import { BANK_MORE } from "./bank-more";
 import { PUZZLE_MS, READY_MS, REVEAL_MS, puzzleScore, type GroupUpView } from "./shared";
@@ -60,6 +60,13 @@ function oneAway(g: G, id: string, a = 0, b = 1) {
     assert(all.join(",") === Array.from({ length: 16 }, (_, i) => i).join(","), "groups cover every tile once");
   }
   assert((mem.used as string[]).length <= 200, "memory capped");
+  // Levels: each has plenty of boards, and picks stay inside the level.
+  for (const level of ["easy", "tricky"] as const) {
+    assert(bank().filter((p) => fitsLevel(p, level)).length >= 60, `${level}: enough boards`);
+    const picked = pickPuzzles(3, r, {}, level);
+    const ids = new Set(bank().filter((p) => fitsLevel(p, level)).map((p) => p.id));
+    assert(picked.every((p) => ids.has(p.id)), `${level}: picks stay in the level`);
+  }
   const a = start(1, 99);
   const b = start(3, 99);
   assert(JSON.stringify(a.s.puzzles) === JSON.stringify(b.s.puzzles), "same seed, same puzzles (daily)");

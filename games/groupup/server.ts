@@ -80,9 +80,21 @@ export function bank() {
   return parsed;
 }
 
+export type Level = "easy" | "normal" | "tricky";
+/** Wordplay groups (hidden words, anagrams, sound-alikes...): the sneaky ones. */
+const WORDPLAY = /^(Hidden|Starts? with|Ends? (with|in)|Anagrams|Rhymes|Sound like|Backwards|Add |Silent|Palindromes|One letter from)/i;
+
+/** Easy: plain categories (at most one "___ X" group). Tricky: at least one wordplay group. Normal: anything. */
+export function fitsLevel(p: { groups: { title: string }[] }, level: Level): boolean {
+  if (level === "normal") return true;
+  const wordplay = p.groups.filter((g) => WORDPLAY.test(g.title)).length;
+  if (level === "tricky") return wordplay > 0;
+  return wordplay === 0 && p.groups.filter((g) => g.title.includes("___")).length <= 1;
+}
+
 /** Picks `count` puzzles not played recently in this room (memory), shuffling the tiles. */
-export function pickPuzzles(count: number, random: () => number, memory: Record<string, unknown>): Puzzle[] {
-  const all = bank();
+export function pickPuzzles(count: number, random: () => number, memory: Record<string, unknown>, level: Level = "normal"): Puzzle[] {
+  const all = bank().filter((p) => fitsLevel(p, level));
   const used = new Set(Array.isArray(memory.used) ? (memory.used as unknown[]).filter((x): x is string => typeof x === "string") : []);
   let pool = all.filter((p) => !used.has(p.id));
   if (pool.length < count) {
@@ -203,7 +215,8 @@ export const groupup: GameDef<GroupUpState, unknown> = {
     const set = readSettings(config.settings, ctx.settings);
     const count = [1, 2, 3].includes(Number(set.puzzles)) ? Number(set.puzzles) : 1;
     const maxMistakes = [3, 4, 5].includes(Number(set.mistakes)) ? Number(set.mistakes) : 4;
-    const puzzles = pickPuzzles(count, ctx.random, ctx.memory);
+    const level: Level = set.level === "easy" || set.level === "tricky" ? set.level : "normal";
+    const puzzles = pickPuzzles(count, ctx.random, ctx.memory, level);
     const startsAt = ctx.now() + READY_MS;
     const ids = ctx.players.map((p) => p.id);
     const runs: Record<string, Run> = {};

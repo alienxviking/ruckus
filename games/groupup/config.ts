@@ -26,5 +26,17 @@ export const config: GameConfig = {
       default: 4,
       hint: "Per puzzle. Run out and the rest of that puzzle is revealed.",
     },
+    {
+      kind: "choice",
+      key: "level",
+      label: "Puzzles to play",
+      options: [
+        { value: "easy", label: "Easy · plain groups" },
+        { value: "normal", label: "Normal · a mix" },
+        { value: "tricky", label: "Tricky · wordplay" },
+      ],
+      default: "normal",
+      hint: "Tricky boards always hide a wordplay group: hidden words, anagrams, sound-alikes.",
+    },
   ],
 };
