@@ -149,7 +149,9 @@ export type ClientMsg =
   /** Host adds or removes a practice bot. */
   | { t: "bot"; add: boolean }
   /** Clock sync / latency probe; the server answers with "pong" right away. */
-  | { t: "ping"; c: number };
+  | { t: "ping"; c: number }
+  /** Host hands a game's remembered content (e.g. seen questions) to a fresh room, so new rooms don't repeat. */
+  | { t: "mem"; gameId: string; mem: Record<string, unknown> };
 
 /** The room as sent over the wire: `chat` only on a socket's first sync. */
 export type RoomWire = Omit<RoomView, "chat"> & { chat?: ChatMsg[] };
@@ -166,7 +168,9 @@ export type ServerMsg =
   | { t: "words"; gameId: string; words: Record<string, string[]>; now: number }
   | { t: "err"; msg: string; now: number }
   /** The server refused this socket (room full, identity clash). Don't reconnect. */
-  | { t: "rejected"; msg: string; now: number };
+  | { t: "rejected"; msg: string; now: number }
+  /** A game's memory after it ends, for players to keep on their device. */
+  | { t: "mem"; gameId: string; mem: Record<string, unknown>; now: number };
 
 export const PLAYER_COLORS = [
   "#ff5d73",

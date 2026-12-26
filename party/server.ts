@@ -498,7 +498,8 @@ export class RuckusRoom extends Server<Env> {
 
   onMessage(sender: Conn, raw: string | ArrayBuffer | ArrayBufferView) {
     this.usage.messages++;
-    if (typeof raw !== "string" || raw.length > 20_000) return;
+    // Memory hand-offs from the host can be bigger than ordinary messages.
+    if (typeof raw !== "string" || raw.length > (raw.startsWith('{"t":"mem"') ? 66_000 : 20_000)) return;
     if (!this.allowMessage(sender.id)) {
       const n = (this.dropped.get(sender.id) ?? 0) + 1;
       this.dropped.set(sender.id, n);
@@ -530,6 +531,8 @@ export class RuckusRoom extends Server<Env> {
         return this.handleChat(player, msg.text);
       case "pick":
         return this.handlePick(player, msg.gameId);
+      case "mem":
+        return this.handleMem(player, msg.gameId, msg.mem);
       case "start":
         return this.handleStart(player, sender, msg.gameId, msg.surprise);
       case "wish":
@@ -1011,6 +1014,7 @@ export class RuckusRoom extends Server<Env> {
           }
         }, 1500);
         this.broadcastRoom();
+        this.shareMemory(this.gameId);
       },
     };
     return ctx;
@@ -1103,6 +1107,33 @@ export class RuckusRoom extends Server<Env> {
       wishes: Object.fromEntries([...this.wishes].filter(([id]) => this.players.get(id)?.connected)),
       night: this.night,
     };
+  }
+
+  /**
+   * The host's device remembers what its earlier rooms already played (seen questions, phrases).
+   * A fresh room adopts it once per game, so starting a new room doesn't replay the same content.
+   */
+  handleMem(player: Player, gameId: unknown, mem: unknown) {
+    if (player.id !== this.hostId || typeof gameId !== "string" || !CATALOG_BY_ID[gameId]) return;
+    if (!mem || typeof mem !== "object" || Array.isArray(mem)) return;
+    if (this.game && this.gameId === gameId) return; // never swap memory under a running game
+    const cur = this.memory[gameId];
+    if (cur && Object.keys(cur).length) return; // this room already has its own
+    try {
+      if (JSON.stringify(mem).length > 64_000) return;
+    } catch {
+      return;
+    }
+    this.memory[gameId] = mem as Record<string, unknown>;
+  }
+
+  /** Hands a finished game's memory to the players' devices (see handleMem). */
+  shareMemory(gameId: string) {
+    const mem = this.memory[gameId];
+    if (!mem || !Object.keys(mem).length) return;
+    const msg = JSON.stringify({ t: "mem", gameId, mem, now: Date.now() } satisfies ServerMsg);
+    if (msg.length > 66_000) return;
+    for (const c of this.verifiedConnections()) if (!c.state?.tv) c.send(msg);
   }
 
   /** This game's memory; dropped if a game lets it grow past ~64 KB. */

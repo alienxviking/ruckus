@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import usePartySocket from "partysocket/react";
 import type { ChatMsg, ClientMsg, RoomView, RoomWire, ServerMsg } from "@/shared/types";
 import { partyHost, type Identity } from "./identity";
+import { saveMemory } from "./local-engine";
 
 export type ConnStatus = "connecting" | "open" | "closed";
 
@@ -171,6 +172,10 @@ export function useRoom(code: string, identity: Identity, tv = false) {
         case "err":
           setError(msg.msg);
           setTimeout(() => setError((cur) => (cur === msg.msg ? null : cur)), 4000);
+          break;
+        case "mem":
+          // Remember what this game already showed, so the next room this device hosts doesn't repeat it.
+          if (msg.mem && typeof msg.mem === "object") saveMemory(msg.gameId, msg.mem);
           break;
         case "rejected":
           // Stop the auto-reconnect loop; the server won't change its mind.

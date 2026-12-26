@@ -9,6 +9,7 @@ import { preloadGame } from "@/games/client-registry";
 import type { Identity } from "@/lib/identity";
 import { useRoom, type PingStore } from "@/lib/useRoom";
 import { forgetRoom, rememberRoom } from "@/lib/last-room";
+import { loadMemory } from "@/lib/local-engine";
 import type { Player } from "@/shared/types";
 import { Logo } from "../Logo";
 import { RuxCheer } from "./RuxCheer";
@@ -53,6 +54,24 @@ export function Room({
   const room = r.room;
   const isHost = room?.hostId === r.me;
   const gameId = room?.gameId;
+
+  // The host's device hands the room what its earlier rooms already played, so a new room doesn't repeat questions.
+  const memSent = useRef(new Set<string>());
+  const lineup = room?.night?.lineup.join(",") ?? "";
+  const send = r.send;
+  useEffect(() => {
+    if (r.status !== "open") {
+      memSent.current.clear();
+      return;
+    }
+    if (!isHost) return;
+    for (const id of [gameId, ...lineup.split(",")]) {
+      if (!id || memSent.current.has(id)) continue;
+      memSent.current.add(id);
+      const mem = loadMemory(id);
+      if (Object.keys(mem).length) send({ t: "mem", gameId: id, mem });
+    }
+  }, [r.status, isHost, gameId, lineup, send]);
   // Unread = a message from another player (not system lines) since the drawer was last toggled.
   const chat = room?.chat ?? [];
   let lastFromOthers: string | undefined;

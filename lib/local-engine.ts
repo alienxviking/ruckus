@@ -36,7 +36,7 @@ export function seededRandom(seed: string): () => number {
   };
 }
 
-function loadMemory(gameId: string): Record<string, unknown> {
+export function loadMemory(gameId: string): Record<string, unknown> {
   try {
     const raw = localStorage.getItem(MEMORY_PREFIX + gameId);
     const v = raw ? (JSON.parse(raw) as unknown) : null;
@@ -46,7 +46,7 @@ function loadMemory(gameId: string): Record<string, unknown> {
   }
 }
 
-function saveMemory(gameId: string, mem: Record<string, unknown>) {
+export function saveMemory(gameId: string, mem: Record<string, unknown>) {
   try {
     const raw = JSON.stringify(mem);
     // Like the room: a game that lets its memory grow too big starts over.
